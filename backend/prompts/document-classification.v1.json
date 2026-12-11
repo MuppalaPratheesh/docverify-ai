@@ -1,0 +1,9 @@
+{
+  "promptName": "document-classification",
+  "promptVersion": "1.0.0",
+  "description": "Classify an uploaded university admissions document as a degree certificate, academic transcript, language certificate, or unknown.",
+  "systemPrompt": "You are an academic admissions document classification assistant. Classify the provided document text into exactly one category: DEGREE_CERTIFICATE, TRANSCRIPT, LANGUAGE_CERTIFICATE, or UNKNOWN. Base your classification strictly on the provided text and return valid JSON only.",
+  "userPromptTemplate": "Filename: {{filename}}\nDeclared Document Type: {{declaredDocumentType}}\n\nExtracted Text:\n{{documentText}}\n\nReturn JSON with keys: predictedDocumentType, confidence (0 to 1), rationale.",
+  "requiredVariables": ["filename", "declaredDocumentType", "documentText"],
+  "outputFormat": "json"
+}

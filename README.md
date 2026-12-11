@@ -151,6 +151,7 @@ Important variables:
 - `CORS_ORIGIN` / `FRONTEND_URL` — browser origin (default `http://localhost:3000`)
 - `UPLOAD_DIR` — file storage path
 - `QDRANT_URL` — reserved for Phase 3 (`http://qdrant:6333` in Compose)
+- `AI_PROVIDER`, `AI_MODEL`, `AI_API_KEY`, `AI_BASE_URL`, `AI_PROMPTS_DIR` — Phase 3 AI foundation settings (API keys come only from env; live model calls and RAG are not enabled yet)
 - `SEED_*` — synthetic demo accounts only
 
 ## 9. Docker Compose startup
