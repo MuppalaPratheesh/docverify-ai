@@ -8,6 +8,7 @@ import {
   createReviewerCorrectionSchema,
   recordDecisionSchema,
   reviewerApplicationQuerySchema,
+  reviewerQuestionSchema,
   updateReviewerNotesSchema,
 } from '../validators/reviewerValidators';
 import {
@@ -21,6 +22,7 @@ import {
   recordReviewDecision,
   updateReviewerNotes,
 } from '../services/reviewerService';
+import { reviewerQaService } from '../services/qa/reviewerQaService';
 import { ragVerificationService } from '../services/verification/ragVerificationService';
 
 const router = Router();
@@ -216,5 +218,42 @@ router.get('/reference-sources/:id', async (req, res, next) => {
     next(error);
   }
 });
+
+router.get('/applications/:id/questions', async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError('Authentication required', 401);
+    }
+
+    const questions = await reviewerQaService.listQuestionHistory(
+      req.user,
+      String(req.params.id),
+    );
+    res.status(200).json({ success: true, data: { questions } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post(
+  '/applications/:id/questions',
+  validateBody(reviewerQuestionSchema),
+  async (req, res, next) => {
+    try {
+      if (!req.user) {
+        throw new AppError('Authentication required', 401);
+      }
+
+      const qa = await reviewerQaService.askQuestion(
+        req.user,
+        String(req.params.id),
+        req.body.question,
+      );
+      res.status(201).json({ success: true, data: { qa } });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 export default router;
