@@ -21,6 +21,44 @@ export const recordDecisionSchema = z
       ReviewDecision.REJECTED,
     ]),
     comment: z.string().trim().max(5000, 'Comment must be at most 5000 characters').optional(),
+    verificationReportId: z.string().trim().min(1).optional(),
+    aiSuggestedStatus: z.string().trim().min(1).max(64).optional(),
+    overrideAction: z.enum(['ACCEPTED_AI', 'OVERRIDDEN_AI']).optional(),
+    overrideReason: z.string().trim().max(5000).optional(),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.overrideAction === 'OVERRIDDEN_AI') {
+      if (!value.overrideReason || value.overrideReason.trim().length < 5) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['overrideReason'],
+          message: 'An override justification of at least 5 characters is required when overriding the AI suggestion',
+        });
+      }
+    }
+
+    if (value.verificationReportId && (!value.comment || value.comment.trim().length < 5)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['comment'],
+        message: 'A decision justification of at least 5 characters is required',
+      });
+    }
+  });
+
+export const createReviewerCorrectionSchema = z
+  .object({
+    fieldName: z.string().trim().min(1, 'fieldName is required').max(120),
+    originalAiValue: z.string().trim().max(2000).nullable().optional(),
+    correctedValue: z.string().trim().min(1, 'correctedValue is required').max(2000),
+    reason: z
+      .string()
+      .trim()
+      .min(5, 'Provide a correction reason of at least 5 characters')
+      .max(2000),
+    documentId: z.string().trim().min(1).optional(),
+    verificationReportId: z.string().trim().min(1).optional(),
   })
   .strict();
 
@@ -49,3 +87,4 @@ export type ReviewerApplicationQuery = z.infer<typeof reviewerApplicationQuerySc
 export type RecordDecisionInput = z.infer<typeof recordDecisionSchema>;
 export type CreateDocumentRequestInput = z.infer<typeof createDocumentRequestSchema>;
 export type UpdateReviewerNotesInput = z.infer<typeof updateReviewerNotesSchema>;
+export type CreateReviewerCorrectionInput = z.infer<typeof createReviewerCorrectionSchema>;

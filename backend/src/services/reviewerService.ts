@@ -9,6 +9,7 @@ import { AppError } from '../middleware/errorHandler';
 import type { AuthUser } from '../types/express';
 import type {
   CreateDocumentRequestInput,
+  CreateReviewerCorrectionInput,
   RecordDecisionInput,
   ReviewerApplicationQuery,
   UpdateReviewerNotesInput,
@@ -262,6 +263,10 @@ export async function recordReviewDecision(
         reviewerId: user.id,
         decision: input.decision,
         comment: input.comment,
+        verificationReportId: input.verificationReportId,
+        aiSuggestedStatus: input.aiSuggestedStatus,
+        overrideAction: input.overrideAction,
+        overrideReason: input.overrideReason,
       },
       include: {
         reviewer: {
@@ -288,6 +293,10 @@ export async function recordReviewDecision(
       decision: input.decision,
       nextStatus,
       reviewActionId: result.reviewAction.id,
+      verificationReportId: input.verificationReportId ?? null,
+      aiSuggestedStatus: input.aiSuggestedStatus ?? null,
+      overrideAction: input.overrideAction ?? null,
+      overrideReason: input.overrideReason ?? null,
     },
   });
 
@@ -382,4 +391,101 @@ export async function createDocumentRequest(
   });
 
   return result;
+}
+
+export async function createReviewerCorrection(
+  user: AuthUser,
+  applicationId: string,
+  input: CreateReviewerCorrectionInput,
+) {
+  ensureReviewer(user);
+  assertCanRecordReview(user);
+  await assertCanAccessApplication(user, applicationId);
+
+  const existing = await prisma.application.findUnique({
+    where: { id: applicationId },
+    select: { id: true, status: true },
+  });
+
+  if (!existing || existing.status === ApplicationStatus.DRAFT) {
+    throw new AppError('Application not found', 404);
+  }
+
+  const correction = await prisma.reviewerCorrection.create({
+    data: {
+      applicationId,
+      verificationReportId: input.verificationReportId ?? null,
+      documentId: input.documentId ?? null,
+      reviewerId: user.id,
+      fieldName: input.fieldName,
+      originalAiValue: input.originalAiValue ?? null,
+      correctedValue: input.correctedValue,
+      reason: input.reason,
+    },
+    include: {
+      reviewer: {
+        select: { id: true, name: true, email: true },
+      },
+    },
+  });
+
+  await writeAuditLog({
+    actorId: user.id,
+    action: 'REVIEWER_FIELD_CORRECTED',
+    entityType: 'Application',
+    entityId: applicationId,
+    metadata: {
+      correctionId: correction.id,
+      fieldName: correction.fieldName,
+      originalAiValue: correction.originalAiValue,
+      correctedValue: correction.correctedValue,
+      reason: correction.reason,
+      documentId: correction.documentId,
+      verificationReportId: correction.verificationReportId,
+    },
+  });
+
+  return correction;
+}
+
+export async function listReviewerCorrections(user: AuthUser, applicationId: string) {
+  ensureReviewer(user);
+  await assertCanAccessApplication(user, applicationId);
+
+  return prisma.reviewerCorrection.findMany({
+    where: { applicationId },
+    include: {
+      reviewer: {
+        select: { id: true, name: true, email: true },
+      },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+}
+
+export async function getCitedReferenceSource(user: AuthUser, referenceSourceId: string) {
+  ensureReviewer(user);
+
+  const source = await prisma.referenceSource.findUnique({
+    where: { id: referenceSourceId },
+    include: {
+      chunks: {
+        select: {
+          id: true,
+          chunkIndex: true,
+          pageNumber: true,
+          sectionTitle: true,
+          locationLabel: true,
+          content: true,
+        },
+        orderBy: { chunkIndex: 'asc' },
+      },
+    },
+  });
+
+  if (!source) {
+    throw new AppError('Cited reference source not found', 404);
+  }
+
+  return source;
 }

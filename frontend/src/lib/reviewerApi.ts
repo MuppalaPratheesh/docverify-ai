@@ -1,10 +1,13 @@
 import { apiRequest } from './api';
 import type {
+  CitedReferenceSourceDetail,
   ReviewDecision,
   ReviewerApplicationDetail,
   ReviewerApplicationSummary,
+  ReviewerCorrectionItem,
   ReviewerDashboardData,
   ReviewActionItem,
+  VerificationReportItem,
 } from '../types/reviewer';
 import type { DocumentRequestItem } from '../types/applications';
 
@@ -68,7 +71,14 @@ export function updateReviewerNotes(id: string, reviewerNotes: string | null) {
 
 export function recordReviewDecision(
   id: string,
-  payload: { decision: ReviewDecision; comment?: string },
+  payload: {
+    decision: ReviewDecision;
+    comment?: string;
+    verificationReportId?: string;
+    aiSuggestedStatus?: string;
+    overrideAction?: 'ACCEPTED_AI' | 'OVERRIDDEN_AI';
+    overrideReason?: string;
+  },
 ) {
   return apiRequest<DecisionResponse>(`/reviewer/applications/${id}/decisions`, {
     method: 'POST',
@@ -84,4 +94,49 @@ export function createReviewerDocumentRequest(
     method: 'POST',
     body: payload,
   });
+}
+
+export function runApplicationVerification(id: string) {
+  return apiRequest<{
+    success: true;
+    data: { verification: VerificationReportItem & { reportId: string } };
+  }>(`/reviewer/applications/${id}/verify`, { method: 'POST' });
+}
+
+export function getLatestApplicationVerification(id: string) {
+  return apiRequest<{ success: true; data: { report: VerificationReportItem | null } }>(
+    `/reviewer/applications/${id}/verification`,
+  );
+}
+
+export function listReviewerCorrections(id: string) {
+  return apiRequest<{ success: true; data: { corrections: ReviewerCorrectionItem[] } }>(
+    `/reviewer/applications/${id}/corrections`,
+  );
+}
+
+export function createReviewerCorrection(
+  id: string,
+  payload: {
+    fieldName: string;
+    originalAiValue?: string | null;
+    correctedValue: string;
+    reason: string;
+    documentId?: string;
+    verificationReportId?: string;
+  },
+) {
+  return apiRequest<{ success: true; data: { correction: ReviewerCorrectionItem } }>(
+    `/reviewer/applications/${id}/corrections`,
+    {
+      method: 'POST',
+      body: payload,
+    },
+  );
+}
+
+export function getCitedReferenceSource(referenceSourceId: string) {
+  return apiRequest<{ success: true; data: { source: CitedReferenceSourceDetail } }>(
+    `/reviewer/reference-sources/${referenceSourceId}`,
+  );
 }

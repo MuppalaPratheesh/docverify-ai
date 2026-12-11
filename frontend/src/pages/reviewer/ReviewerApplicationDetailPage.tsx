@@ -5,6 +5,7 @@ import {
   DocumentStatusBadge,
   RequestStatusBadge,
 } from '../../components/StatusBadge';
+import { ReviewerVerificationPanel } from '../../components/ReviewerVerificationPanel';
 import { ApiError } from '../../lib/api';
 import { downloadDocument, listDocumentTypes } from '../../lib/applicationsApi';
 import { getDocumentDownloadUrl } from '../../lib/applicationsApi';
@@ -454,6 +455,13 @@ export function ReviewerApplicationDetailPage() {
           </div>
         )}
       </section>
+
+      <ReviewerVerificationPanel
+        application={application}
+        canAct={Boolean(canAct)}
+        onApplicationUpdated={(updated) => setApplication(updated)}
+        onPreviewDocument={(docId, filename) => void openPreview(docId, filename)}
+      />
 
       <section className="panel">
         <h3>Review history</h3>

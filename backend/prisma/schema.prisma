@@ -59,11 +59,12 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  applications     Application[]     @relation("ApplicantApplications")
-  uploadedDocuments Document[]       @relation("DocumentUploader")
-  reviewActions    ReviewAction[]    @relation("ReviewerActions")
-  documentRequests DocumentRequest[] @relation("ReviewerDocumentRequests")
-  auditLogs        AuditLog[]        @relation("AuditActor")
+  applications        Application[]        @relation("ApplicantApplications")
+  uploadedDocuments   Document[]           @relation("DocumentUploader")
+  reviewActions       ReviewAction[]       @relation("ReviewerActions")
+  documentRequests    DocumentRequest[]    @relation("ReviewerDocumentRequests")
+  reviewerCorrections ReviewerCorrection[] @relation("ReviewerFieldCorrections")
+  auditLogs           AuditLog[]           @relation("AuditActor")
 
   @@index([role])
   @@index([createdAt])
@@ -85,6 +86,7 @@ model Application {
   reviewActions       ReviewAction[]
   documentRequests    DocumentRequest[]
   verificationReports VerificationReport[]
+  reviewerCorrections ReviewerCorrection[]
 
   @@index([applicantId])
   @@index([status])
@@ -161,12 +163,16 @@ model DocumentExtraction {
 }
 
 model ReviewAction {
-  id            String         @id @default(cuid())
-  applicationId String
-  reviewerId    String
-  decision      ReviewDecision
-  comment       String?
-  createdAt     DateTime       @default(now())
+  id                   String         @id @default(cuid())
+  applicationId        String
+  reviewerId           String
+  decision             ReviewDecision
+  comment              String?
+  verificationReportId String?
+  aiSuggestedStatus    String?
+  overrideAction       String?
+  overrideReason       String?
+  createdAt            DateTime       @default(now())
 
   application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
   reviewer    User        @relation("ReviewerActions", fields: [reviewerId], references: [id], onDelete: Restrict)
@@ -285,9 +291,33 @@ model VerificationReport {
   checks              Json
   createdAt           DateTime @default(now())
 
-  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  application Application          @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  corrections ReviewerCorrection[]
 
   @@index([applicationId])
   @@index([createdAt])
   @@map("verification_reports")
+}
+
+model ReviewerCorrection {
+  id                   String   @id @default(cuid())
+  applicationId        String
+  verificationReportId String?
+  documentId           String?
+  reviewerId           String
+  fieldName            String
+  originalAiValue      String?
+  correctedValue       String
+  reason               String
+  createdAt            DateTime @default(now())
+
+  application        Application         @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  verificationReport VerificationReport? @relation(fields: [verificationReportId], references: [id], onDelete: SetNull)
+  reviewer           User                @relation("ReviewerFieldCorrections", fields: [reviewerId], references: [id], onDelete: Restrict)
+
+  @@index([applicationId])
+  @@index([verificationReportId])
+  @@index([reviewerId])
+  @@index([createdAt])
+  @@map("reviewer_corrections")
 }
