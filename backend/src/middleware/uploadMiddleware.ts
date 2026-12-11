@@ -7,6 +7,7 @@ import { env } from '../config/env';
 import { AppError } from './errorHandler';
 import { ALLOWED_MIME_TYPES, isAllowedMimeType } from '../utils/fileValidation';
 import { getUploadRoot } from '../utils/storage';
+import { inferReferenceMimeType } from '../services/rag/referenceTextExtractor';
 
 const storage = multer.diskStorage({
   destination(_req, _file, callback) {
@@ -53,6 +54,33 @@ function fileFilter(
 export const uploadDocument = multer({
   storage,
   fileFilter,
+  limits: {
+    fileSize: env.MAX_FILE_SIZE_BYTES,
+    files: 1,
+  },
+}).single('file');
+
+function referenceFileFilter(
+  _req: Request,
+  file: Express.Multer.File,
+  callback: multer.FileFilterCallback,
+): void {
+  if (!inferReferenceMimeType(file.mimetype, file.originalname)) {
+    callback(
+      new AppError(
+        `Unsupported reference file type "${file.mimetype}". Allowed: PDF, TXT, Markdown`,
+        400,
+      ),
+    );
+    return;
+  }
+
+  callback(null, true);
+}
+
+export const uploadReferenceDocument = multer({
+  storage,
+  fileFilter: referenceFileFilter,
   limits: {
     fileSize: env.MAX_FILE_SIZE_BYTES,
     files: 1,

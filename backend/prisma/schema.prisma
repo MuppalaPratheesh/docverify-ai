@@ -225,9 +225,31 @@ model ReferenceSource {
   sourceDescription String?
   createdAt         DateTime @default(now())
 
+  chunks KnowledgeChunk[]
+
   @@unique([title, version])
   @@index([effectiveDate])
   @@map("reference_sources")
+}
+
+model KnowledgeChunk {
+  id                String   @id @default(uuid())
+  referenceSourceId String
+  chunkIndex        Int
+  content           String
+  pageNumber        Int?
+  sectionTitle      String?
+  locationLabel     String
+  charStart         Int
+  charEnd           Int
+  embeddingModel    String
+  createdAt         DateTime @default(now())
+
+  referenceSource ReferenceSource @relation(fields: [referenceSourceId], references: [id], onDelete: Cascade)
+
+  @@unique([referenceSourceId, chunkIndex])
+  @@index([referenceSourceId])
+  @@map("knowledge_chunks")
 }
 
 model AuditLog {

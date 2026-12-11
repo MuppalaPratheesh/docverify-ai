@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { UserRole } from '@prisma/client';
 import { requireAuth, requireRoles } from '../middleware/authMiddleware';
 import { validateBody } from '../middleware/validateRequest';
+import { uploadReferenceDocument } from '../middleware/uploadMiddleware';
 import { AppError } from '../middleware/errorHandler';
 import {
   adminUserQuerySchema,
@@ -9,11 +10,13 @@ import {
   changeRoleSchema,
   documentTypeCreateSchema,
   documentTypeUpdateSchema,
+  knowledgeRetrieveSchema,
   referenceSourceCreateSchema,
   referenceSourceUpdateSchema,
   verificationRuleCreateSchema,
   verificationRuleUpdateSchema,
 } from '../validators/adminValidators';
+import { knowledgeBaseService } from '../services/rag/knowledgeBaseService';
 import {
   adminChangeUserRole,
   createDocumentType,
@@ -172,6 +175,64 @@ router.patch(
       if (!req.user) throw new AppError('Authentication required', 401);
       const source = await updateReferenceSource(req.user, String(req.params.id), req.body);
       res.status(200).json({ success: true, data: { source } });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.post('/reference-sources/:id/ingest', (req, res, next) => {
+  uploadReferenceDocument(req, res, (uploadError) => {
+    void (async () => {
+      try {
+        if (uploadError) {
+          if (uploadError instanceof AppError) {
+            throw uploadError;
+          }
+          const message =
+            uploadError instanceof Error ? uploadError.message : 'Reference upload failed';
+          throw new AppError(message, 400);
+        }
+
+        if (!req.user) {
+          throw new AppError('Authentication required', 401);
+        }
+
+        const inlineText =
+          typeof req.body?.content === 'string' ? req.body.content : undefined;
+
+        const ingestion = await knowledgeBaseService.ingestReferenceDocument(req.user, {
+          referenceSourceId: String(req.params.id),
+          file: req.file
+            ? {
+                path: req.file.path,
+                mimeType: req.file.mimetype,
+                originalFilename: req.file.originalname,
+              }
+            : undefined,
+          inlineText,
+        });
+
+        res.status(201).json({ success: true, data: { ingestion } });
+      } catch (error) {
+        next(error);
+      }
+    })();
+  });
+});
+
+router.post(
+  '/knowledge-base/retrieve',
+  validateBody(knowledgeRetrieveSchema),
+  async (req, res, next) => {
+    try {
+      if (!req.user) throw new AppError('Authentication required', 401);
+      const chunks = await knowledgeBaseService.retrieveRelevantChunks(req.body.query, {
+        limit: req.body.limit,
+        minScore: req.body.minScore,
+        referenceSourceId: req.body.referenceSourceId,
+      });
+      res.status(200).json({ success: true, data: { chunks } });
     } catch (error) {
       next(error);
     }
