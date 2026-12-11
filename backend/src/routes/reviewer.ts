@@ -5,15 +5,19 @@ import { validateBody } from '../middleware/validateRequest';
 import { AppError } from '../middleware/errorHandler';
 import {
   createDocumentRequestSchema,
+  createReviewerCorrectionSchema,
   recordDecisionSchema,
   reviewerApplicationQuerySchema,
   updateReviewerNotesSchema,
 } from '../validators/reviewerValidators';
 import {
   createDocumentRequest,
+  createReviewerCorrection,
+  getCitedReferenceSource,
   getReviewerApplication,
   getReviewerDashboardStats,
   listReviewerApplications,
+  listReviewerCorrections,
   recordReviewDecision,
   updateReviewerNotes,
 } from '../services/reviewerService';
@@ -161,6 +165,53 @@ router.get('/applications/:id/verification', async (req, res, next) => {
       String(req.params.id),
     );
     res.status(200).json({ success: true, data: { report } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get('/applications/:id/corrections', async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError('Authentication required', 401);
+    }
+
+    const corrections = await listReviewerCorrections(req.user, String(req.params.id));
+    res.status(200).json({ success: true, data: { corrections } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post(
+  '/applications/:id/corrections',
+  validateBody(createReviewerCorrectionSchema),
+  async (req, res, next) => {
+    try {
+      if (!req.user) {
+        throw new AppError('Authentication required', 401);
+      }
+
+      const correction = await createReviewerCorrection(
+        req.user,
+        String(req.params.id),
+        req.body,
+      );
+      res.status(201).json({ success: true, data: { correction } });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.get('/reference-sources/:id', async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError('Authentication required', 401);
+    }
+
+    const source = await getCitedReferenceSource(req.user, String(req.params.id));
+    res.status(200).json({ success: true, data: { source } });
   } catch (error) {
     next(error);
   }
