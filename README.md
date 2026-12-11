@@ -1,13 +1,11 @@
 # DocVerify AI
 
-### Academic Document Verification Platform (Phase 2)
+### Academic Document Verification Platform (Phase 2 & Phase 3)
 
 **MIT 5.2 – Senior IT Project | Winter Semester 2026/27**  
 **Repository:** https://github.com/MuppalaPratheesh/docverify-ai
 
-DocVerify AI is a web application that helps educational institutions collect, review and administer academic documents submitted by applicants. Phase 2 delivers the core platform: authentication, applications, document uploads, manual reviewer workflows, administration, Docker packaging, automated tests and CI.
-
-OCR, LLM extraction, RAG and vector search are **not** implemented in Phase 2. Those capabilities are planned for Phase 3. Qdrant is included in Docker Compose so the Phase 3 vector store can be connected later without redesigning the stack.
+DocVerify AI is a web application that helps educational institutions collect, review, verify, and administer academic documents submitted by applicants. Phase 2 delivers authentication, applications, document uploads, manual reviewer workflows, administration, Docker packaging, automated tests, and CI. Phase 3 adds Member 1's admissions AI & RAG workflow: versioned prompt templates, configurable AI & embedding services, digital PDF text extraction + local OCR adapter interface, Qdrant RAG knowledge base ingestion/retrieval, RAG-based application verification with citations, reviewer field corrections/overrides, and grounded reviewer Q&A (US-10).
 
 ---
 
@@ -187,7 +185,6 @@ cd backend
 npx prisma migrate dev          # local development
 npx prisma migrate deploy       # Docker / CI
 npx prisma db seed
-npx prisma studio               # optional UI
 ```
 
 Seeded synthetic users (passwords come from env):
@@ -273,24 +270,64 @@ https://github.com/MuppalaPratheesh/docverify-ai/actions/runs/44698784811
 Inspect: GitHub → **Actions** → **CI** → open a run → expand job logs.  
 CLI: `gh run list --branch main` then `gh run view <id>`.
 
-## 15. Known limitations and Phase 3
+## 15. Phase 3 AI & RAG setup (Member 1)
 
-**Phase 2 limitations**
+### Phase 3 environment variables
 
-- No OCR, PDF text extraction or automatic classification.
-- No LLM prompts, structured AI extraction or verification reports.
-- No RAG, embeddings or Qdrant queries from the application.
-- Review is manual only.
-- File storage is local/volume-based (not object storage).
-- Email notifications are not implemented.
+All API keys must come strictly from environment variables (`.env` and `backend/.env` are gitignored; `.env.example` contains placeholders only):
 
-**Planned Phase 3 (not started)**
+| Variable | Default | Purpose |
+|---|---|---|
+| `AI_PROVIDER` | `stub` | `stub` or `openai-compatible` |
+| `AI_MODEL` | `unconfigured-stub-model` | Model identifier recorded on AI operations |
+| `AI_API_KEY` | *(empty)* | API key for live provider (never committed) |
+| `AI_BASE_URL` | *(empty)* | Optional OpenAI-compatible base URL |
+| `AI_PROMPTS_DIR` | `./prompts` (`/app/prompts` in Docker) | External versioned prompt templates directory |
+| `OCR_ADAPTER` | `tesseract-local` | Local OCR adapter (`tesseract-local` or `disabled`; never uses external AI services) |
+| `OCR_TESSERACT_PATH` | `tesseract` | Path to local `tesseract` binary |
+| `OCR_MIN_CONFIDENCE` | `0.65` | Minimum OCR confidence before flagging `LOW_CONFIDENCE` |
+| `QDRANT_URL` | `http://qdrant:6333` | Existing Qdrant Docker service URL |
+| `QDRANT_API_KEY` | *(empty)* | Optional Qdrant API key |
+| `QDRANT_COLLECTION` | `admissions_knowledge_base` | Qdrant collection name for admissions rules |
+| `EMBEDDING_PROVIDER` | `stub` | `stub` or `openai-compatible` |
+| `EMBEDDING_MODEL` | `unconfigured-embedding-model` | Embedding model name |
+| `EMBEDDING_API_KEY` | *(empty)* | Embedding API key (falls back to `AI_API_KEY`) |
+| `EMBEDDING_DIMENSIONS` | `384` | Vector size for Qdrant collection |
 
-- OCR and document text extraction  
-- LLM-assisted field extraction  
-- Embeddings + Qdrant semantic search  
-- RAG-backed explainable findings with references  
-- Versioned prompts and evaluation  
+### Synthetic sample-data setup
+
+- Run `npx prisma migrate deploy && npx prisma db seed` in `backend/` to seed synthetic `ADMIN`, `REVIEWER`, and `APPLICANT` accounts plus the three supported admissions document types: `DEGREE_CERTIFICATE`, `TRANSCRIPT`, and `LANGUAGE_CERTIFICATE`.
+- An approved synthetic admissions policy document is provided at `backend/data/synthetic-admissions-rules.v1.md` (strictly synthetic; no real university or personal data).
+
+### Administrator RAG ingestion steps
+
+1. Start PostgreSQL and Qdrant: `docker compose up -d postgres qdrant` (or full stack `docker compose up --build`).
+2. Configure `EMBEDDING_PROVIDER=openai-compatible` and `EMBEDDING_API_KEY` in `.env` / `backend/.env`.
+3. Log in as an `ADMIN` user (`POST /api/auth/login`).
+4. Create a reference source (`POST /api/admin/reference-sources`) with `title`, `version`, and `effectiveDate`.
+5. Ingest the synthetic policy file or inline text (`POST /api/admin/reference-sources/:id/ingest` with multipart `file` for `.pdf`/`.txt`/`.md` or JSON `{ "content": "..." }`).
+6. Verify retrieval (`POST /api/admin/knowledge-base/retrieve` with `{ "query": "minimum IELTS score", "limit": 5 }`).
+7. Reviewers can then trigger `POST /api/documents/:id/extract`, `POST /api/reviewer/applications/:id/verify`, record field corrections (`POST /api/reviewer/applications/:id/corrections`), ask grounded questions (`POST /api/reviewer/applications/:id/questions`), and record a final human decision (`POST /api/reviewer/applications/:id/decisions`).
+
+### Phase 3 test commands
+
+```bash
+cd backend
+npm run test:unit           # Offline unit tests (no API keys or external services required)
+npm run test:integration    # PostgreSQL-backed integration tests (requires docverify_test)
+npm test                    # Full backend test suite
+npm run lint && npm run typecheck && npm run build
+
+cd ../frontend
+npm run lint && npm run typecheck && npm run build
+```
+
+### Known limitations
+
+- **Advisory AI only:** RAG verification and Q&A never certify document authenticity and never automatically approve or reject an applicant; a human reviewer must record the final decision with justification.
+- **Local OCR dependency:** Image uploads and scanned PDFs require a local `tesseract` binary when `OCR_ADAPTER=tesseract-local`; scanned PDFs also require page rasterization before CLI OCR.
+- **Live embeddings / LLM calls:** Default `stub` providers keep local development and CI offline with zero API keys. Live semantic embeddings require configuring `EMBEDDING_PROVIDER=openai-compatible` and `EMBEDDING_API_KEY`.
+- **Storage & notifications:** File storage is local/volume-based (not object storage), and email notifications are not implemented.
 
 ---
 
