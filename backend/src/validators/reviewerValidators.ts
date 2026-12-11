@@ -62,6 +62,16 @@ export const createReviewerCorrectionSchema = z
   })
   .strict();
 
+export const reviewerQuestionSchema = z
+  .object({
+    question: z
+      .string()
+      .trim()
+      .min(3, 'Question must be at least 3 characters')
+      .max(1000, 'Question must be at most 1000 characters'),
+  })
+  .strict();
+
 export const createDocumentRequestSchema = z
   .object({
     documentTypeId: z.string().min(1, 'Document type is required'),

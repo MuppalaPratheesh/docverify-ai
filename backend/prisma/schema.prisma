@@ -64,6 +64,7 @@ model User {
   reviewActions       ReviewAction[]       @relation("ReviewerActions")
   documentRequests    DocumentRequest[]    @relation("ReviewerDocumentRequests")
   reviewerCorrections ReviewerCorrection[] @relation("ReviewerFieldCorrections")
+  reviewerQuestions   ReviewerQuestionLog[] @relation("ReviewerQuestions")
   auditLogs           AuditLog[]           @relation("AuditActor")
 
   @@index([role])
@@ -87,6 +88,7 @@ model Application {
   documentRequests    DocumentRequest[]
   verificationReports VerificationReport[]
   reviewerCorrections ReviewerCorrection[]
+  reviewerQuestions   ReviewerQuestionLog[]
 
   @@index([applicantId])
   @@index([status])
@@ -320,4 +322,27 @@ model ReviewerCorrection {
   @@index([reviewerId])
   @@index([createdAt])
   @@map("reviewer_corrections")
+}
+
+model ReviewerQuestionLog {
+  id                   String   @id @default(cuid())
+  applicationId        String
+  reviewerId           String
+  question             String
+  answer               String
+  insufficientEvidence Boolean  @default(false)
+  retrievedSourceIds   Json
+  citations            Json
+  modelName            String
+  promptName           String
+  promptVersion        String
+  createdAt            DateTime @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  reviewer    User        @relation("ReviewerQuestions", fields: [reviewerId], references: [id], onDelete: Restrict)
+
+  @@index([applicationId])
+  @@index([reviewerId])
+  @@index([createdAt])
+  @@map("reviewer_question_logs")
 }

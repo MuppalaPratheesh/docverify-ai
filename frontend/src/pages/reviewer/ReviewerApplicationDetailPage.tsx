@@ -6,6 +6,7 @@ import {
   RequestStatusBadge,
 } from '../../components/StatusBadge';
 import { ReviewerVerificationPanel } from '../../components/ReviewerVerificationPanel';
+import { ReviewerQaPanel } from '../../components/ReviewerQaPanel';
 import { ApiError } from '../../lib/api';
 import { downloadDocument, listDocumentTypes } from '../../lib/applicationsApi';
 import { getDocumentDownloadUrl } from '../../lib/applicationsApi';
@@ -462,6 +463,8 @@ export function ReviewerApplicationDetailPage() {
         onApplicationUpdated={(updated) => setApplication(updated)}
         onPreviewDocument={(docId, filename) => void openPreview(docId, filename)}
       />
+
+      <ReviewerQaPanel applicationId={application.id} />
 
       <section className="panel">
         <h3>Review history</h3>

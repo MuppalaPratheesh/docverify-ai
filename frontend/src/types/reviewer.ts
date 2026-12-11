@@ -105,6 +105,45 @@ export type CitedReferenceSourceDetail = {
   }>;
 };
 
+export type QaCitationItem =
+  | {
+      sourceType: 'KNOWLEDGE_BASE';
+      chunkId: string;
+      documentId: string;
+      sourceTitle: string;
+      sourceVersion: string;
+      locationLabel: string;
+      excerpt: string;
+      score: number;
+    }
+  | {
+      sourceType: 'APPLICATION_DOCUMENT';
+      documentId: string;
+      documentTypeCode: string;
+      originalFilename: string;
+      excerpt: string;
+    };
+
+export type ReviewerQaLogItem = {
+  id: string;
+  applicationId: string;
+  question: string;
+  answer: string;
+  insufficientEvidence: boolean;
+  retrievedSourceIds: string[];
+  citations: QaCitationItem[];
+  modelName: string;
+  promptName: string;
+  promptVersion: string;
+  createdAt?: string;
+  askedAt?: string;
+  reviewer?: {
+    id: string;
+    name: string;
+    email: string;
+  };
+};
+
 export type ReviewerApplicationSummary = {
   id: string;
   applicationNumber: string;
