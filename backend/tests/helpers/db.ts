@@ -14,6 +14,7 @@ export async function resetTransactionalData(): Promise<void> {
   await prisma.$transaction([
     prisma.reviewAction.deleteMany(),
     prisma.documentRequest.deleteMany(),
+    prisma.documentExtraction.deleteMany(),
     prisma.document.deleteMany(),
     prisma.application.deleteMany(),
     prisma.auditLog.deleteMany(),
@@ -29,7 +30,7 @@ export async function resetTransactionalData(): Promise<void> {
       where: {
         NOT: {
           code: {
-            in: ['TRANSCRIPT', 'LANGUAGE_CERTIFICATE'],
+            in: ['DEGREE_CERTIFICATE', 'TRANSCRIPT', 'LANGUAGE_CERTIFICATE'],
           },
         },
       },

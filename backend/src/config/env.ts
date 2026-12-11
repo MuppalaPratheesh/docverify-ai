@@ -72,6 +72,10 @@ const envSchema = z.object({
     .pipe(z.string().url().optional()),
   AI_TIMEOUT_MS: z.coerce.number().int().positive().default(30_000),
   AI_PROMPTS_DIR: z.string().min(1).default('./prompts'),
+  OCR_ADAPTER: z.enum(['tesseract-local', 'disabled']).default('tesseract-local'),
+  OCR_TESSERACT_PATH: z.string().min(1).default('tesseract'),
+  OCR_MIN_CONFIDENCE: z.coerce.number().min(0).max(1).default(0.65),
+  OCR_TIMEOUT_MS: z.coerce.number().int().positive().default(30_000),
   LOG_LEVEL: z.enum(['error', 'warn', 'info', 'debug']).default('info'),
 });
 

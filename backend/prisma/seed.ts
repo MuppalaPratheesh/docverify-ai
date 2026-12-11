@@ -63,6 +63,11 @@ function requireSeedPassword(envName: string, role: UserRole): string {
 async function upsertDocumentTypes() {
   const types = [
     {
+      code: 'DEGREE_CERTIFICATE',
+      name: 'Degree Certificate',
+      description: 'Official degree certificate or diploma confirming academic qualification.',
+    },
+    {
       code: 'TRANSCRIPT',
       name: 'Academic Transcript',
       description: 'Official academic transcript listing completed coursework and grades.',
