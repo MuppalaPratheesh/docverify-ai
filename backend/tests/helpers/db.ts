@@ -19,6 +19,7 @@ export async function resetTransactionalData(): Promise<void> {
     prisma.application.deleteMany(),
     prisma.auditLog.deleteMany(),
     prisma.verificationRule.deleteMany(),
+    prisma.knowledgeChunk.deleteMany(),
     prisma.referenceSource.deleteMany({
       where: {
         NOT: {

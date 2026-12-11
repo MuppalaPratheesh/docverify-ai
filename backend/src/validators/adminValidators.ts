@@ -88,6 +88,15 @@ export const auditLogQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(200).optional(),
 });
 
+export const knowledgeRetrieveSchema = z
+  .object({
+    query: z.string().trim().min(1, 'query is required').max(1000),
+    limit: z.coerce.number().int().min(1).max(20).optional(),
+    minScore: z.coerce.number().min(0).max(1).optional(),
+    referenceSourceId: z.string().trim().min(1).optional(),
+  })
+  .strict();
+
 export type AdminUserQuery = z.infer<typeof adminUserQuerySchema>;
 export type DocumentTypeCreateInput = z.infer<typeof documentTypeCreateSchema>;
 export type DocumentTypeUpdateInput = z.infer<typeof documentTypeUpdateSchema>;
@@ -96,3 +105,4 @@ export type VerificationRuleUpdateInput = z.infer<typeof verificationRuleUpdateS
 export type ReferenceSourceCreateInput = z.infer<typeof referenceSourceCreateSchema>;
 export type ReferenceSourceUpdateInput = z.infer<typeof referenceSourceUpdateSchema>;
 export type AuditLogQuery = z.infer<typeof auditLogQuerySchema>;
+export type KnowledgeRetrieveInput = z.infer<typeof knowledgeRetrieveSchema>;

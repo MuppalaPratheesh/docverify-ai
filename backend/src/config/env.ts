@@ -62,6 +62,17 @@ const envSchema = z.object({
   MAX_FILE_SIZE_BYTES: z.coerce.number().int().positive().default(10_485_760),
   QDRANT_URL: z.string().url().optional(),
   QDRANT_API_KEY: z.string().optional(),
+  QDRANT_COLLECTION: z.string().min(1).default('admissions_knowledge_base'),
+  EMBEDDING_PROVIDER: z.enum(['stub', 'openai-compatible']).default('stub'),
+  EMBEDDING_MODEL: z.string().min(1).default('unconfigured-embedding-model'),
+  EMBEDDING_API_KEY: z.string().optional(),
+  EMBEDDING_BASE_URL: z
+    .string()
+    .optional()
+    .transform((value) => (value && value.trim().length > 0 ? value.trim() : undefined))
+    .pipe(z.string().url().optional()),
+  EMBEDDING_DIMENSIONS: z.coerce.number().int().positive().default(384),
+  EMBEDDING_TIMEOUT_MS: z.coerce.number().int().positive().default(30_000),
   AI_PROVIDER: z.enum(['stub', 'openai-compatible']).default('stub'),
   AI_MODEL: z.string().min(1).default('unconfigured-stub-model'),
   AI_API_KEY: z.string().optional(),
