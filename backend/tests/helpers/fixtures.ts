@@ -58,7 +58,9 @@ export async function loginAs(
   return { session, response, ...credentials };
 }
 
-export async function getActiveDocumentType(code: 'TRANSCRIPT' | 'LANGUAGE_CERTIFICATE') {
+export async function getActiveDocumentType(
+  code: 'DEGREE_CERTIFICATE' | 'TRANSCRIPT' | 'LANGUAGE_CERTIFICATE',
+) {
   return prisma.documentType.findUniqueOrThrow({
     where: { code },
   });

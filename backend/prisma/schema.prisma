@@ -37,6 +37,19 @@ enum DocumentRequestStatus {
   RESOLVED
 }
 
+enum ExtractionStatus {
+  PENDING
+  COMPLETED
+  LOW_CONFIDENCE
+  FAILED
+}
+
+enum ExtractionMethod {
+  PDF_EMBEDDED_TEXT
+  OCR_IMAGE
+  OCR_SCANNED_PDF
+}
+
 model User {
   id           String   @id @default(cuid())
   name         String
@@ -108,11 +121,12 @@ model Document {
   uploadedById         String
   supersededDocumentId String?
 
-  application        Application  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  documentType       DocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Restrict)
-  uploadedBy         User         @relation("DocumentUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
-  supersededDocument Document?    @relation("DocumentReplacementHistory", fields: [supersededDocumentId], references: [id], onDelete: SetNull)
-  replacements       Document[]   @relation("DocumentReplacementHistory")
+  application        Application         @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  documentType       DocumentType        @relation(fields: [documentTypeId], references: [id], onDelete: Restrict)
+  uploadedBy         User                @relation("DocumentUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+  supersededDocument Document?           @relation("DocumentReplacementHistory", fields: [supersededDocumentId], references: [id], onDelete: SetNull)
+  replacements       Document[]          @relation("DocumentReplacementHistory")
+  extraction         DocumentExtraction?
 
   @@index([applicationId])
   @@index([documentTypeId])
@@ -121,6 +135,28 @@ model Document {
   @@index([uploadedAt])
   @@index([supersededDocumentId])
   @@map("documents")
+}
+
+model DocumentExtraction {
+  id             String            @id @default(cuid())
+  documentId     String            @unique
+  status         ExtractionStatus  @default(PENDING)
+  method         ExtractionMethod?
+  extractedText  String?
+  confidence     Float?
+  ocrEngine      String?
+  pageCount      Int?
+  characterCount Int?
+  failureReason  String?
+  extractedAt    DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([extractedAt])
+  @@map("document_extractions")
 }
 
 model ReviewAction {
