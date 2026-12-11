@@ -6,6 +6,7 @@ import type {
   ReviewerApplicationSummary,
   ReviewerCorrectionItem,
   ReviewerDashboardData,
+  ReviewerQaLogItem,
   ReviewActionItem,
   VerificationReportItem,
 } from '../types/reviewer';
@@ -138,5 +139,21 @@ export function createReviewerCorrection(
 export function getCitedReferenceSource(referenceSourceId: string) {
   return apiRequest<{ success: true; data: { source: CitedReferenceSourceDetail } }>(
     `/reviewer/reference-sources/${referenceSourceId}`,
+  );
+}
+
+export function listReviewerQuestions(applicationId: string) {
+  return apiRequest<{ success: true; data: { questions: ReviewerQaLogItem[] } }>(
+    `/reviewer/applications/${applicationId}/questions`,
+  );
+}
+
+export function askReviewerQuestion(applicationId: string, question: string) {
+  return apiRequest<{ success: true; data: { qa: ReviewerQaLogItem } }>(
+    `/reviewer/applications/${applicationId}/questions`,
+    {
+      method: 'POST',
+      body: { question },
+    },
   );
 }
