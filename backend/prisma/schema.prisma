@@ -80,10 +80,11 @@ model Application {
   createdAt         DateTime          @default(now())
   updatedAt         DateTime          @updatedAt
 
-  applicant        User              @relation("ApplicantApplications", fields: [applicantId], references: [id], onDelete: Restrict)
-  documents        Document[]
-  reviewActions    ReviewAction[]
-  documentRequests DocumentRequest[]
+  applicant           User                 @relation("ApplicantApplications", fields: [applicantId], references: [id], onDelete: Restrict)
+  documents           Document[]
+  reviewActions       ReviewAction[]
+  documentRequests    DocumentRequest[]
+  verificationReports VerificationReport[]
 
   @@index([applicantId])
   @@index([status])
@@ -268,4 +269,25 @@ model AuditLog {
   @@index([action])
   @@index([createdAt])
   @@map("audit_logs")
+}
+
+model VerificationReport {
+  id                  String   @id @default(cuid())
+  applicationId       String
+  runById             String?
+  overallStatus       String
+  advisoryNotice      String
+  authenticityClaimed Boolean  @default(false)
+  autoDecisionApplied Boolean  @default(false)
+  modelName           String
+  promptName          String
+  promptVersion       String
+  checks              Json
+  createdAt           DateTime @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@index([createdAt])
+  @@map("verification_reports")
 }

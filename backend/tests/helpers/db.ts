@@ -12,6 +12,7 @@ const SEED_EMAILS = [
  */
 export async function resetTransactionalData(): Promise<void> {
   await prisma.$transaction([
+    prisma.verificationReport.deleteMany(),
     prisma.reviewAction.deleteMany(),
     prisma.documentRequest.deleteMany(),
     prisma.documentExtraction.deleteMany(),

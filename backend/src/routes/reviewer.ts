@@ -17,6 +17,7 @@ import {
   recordReviewDecision,
   updateReviewerNotes,
 } from '../services/reviewerService';
+import { ragVerificationService } from '../services/verification/ragVerificationService';
 
 const router = Router();
 
@@ -132,5 +133,37 @@ router.post(
     }
   },
 );
+
+router.post('/applications/:id/verify', async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError('Authentication required', 401);
+    }
+
+    const verification = await ragVerificationService.verifyApplication(
+      req.user,
+      String(req.params.id),
+    );
+    res.status(200).json({ success: true, data: { verification } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get('/applications/:id/verification', async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError('Authentication required', 401);
+    }
+
+    const report = await ragVerificationService.getLatestVerificationReport(
+      req.user,
+      String(req.params.id),
+    );
+    res.status(200).json({ success: true, data: { report } });
+  } catch (error) {
+    next(error);
+  }
+});
 
 export default router;
