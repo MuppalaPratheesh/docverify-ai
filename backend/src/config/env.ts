@@ -62,6 +62,16 @@ const envSchema = z.object({
   MAX_FILE_SIZE_BYTES: z.coerce.number().int().positive().default(10_485_760),
   QDRANT_URL: z.string().url().optional(),
   QDRANT_API_KEY: z.string().optional(),
+  AI_PROVIDER: z.enum(['stub', 'openai-compatible']).default('stub'),
+  AI_MODEL: z.string().min(1).default('unconfigured-stub-model'),
+  AI_API_KEY: z.string().optional(),
+  AI_BASE_URL: z
+    .string()
+    .optional()
+    .transform((value) => (value && value.trim().length > 0 ? value.trim() : undefined))
+    .pipe(z.string().url().optional()),
+  AI_TIMEOUT_MS: z.coerce.number().int().positive().default(30_000),
+  AI_PROMPTS_DIR: z.string().min(1).default('./prompts'),
   LOG_LEVEL: z.enum(['error', 'warn', 'info', 'debug']).default('info'),
 });
 
