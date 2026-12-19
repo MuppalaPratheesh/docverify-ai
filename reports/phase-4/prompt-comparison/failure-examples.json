@@ -1,0 +1,151 @@
+[
+  {
+    "configuration": "A",
+    "task": "classification",
+    "id": "TRN-EDGE-SCANPDF-01",
+    "outcome": "failure",
+    "expected": "TRANSCRIPT",
+    "actual": "UNKNOWN",
+    "notes": "Predicted class did not match the gold label."
+  },
+  {
+    "configuration": "A",
+    "task": "verification",
+    "id": "APP-OK-TRANSCRIPT",
+    "outcome": "failure",
+    "expected": "PASSED",
+    "actual": "FAIL",
+    "notes": "Mapped overall status did not match the scenario gold label."
+  },
+  {
+    "configuration": "A",
+    "task": "questionAnswering",
+    "id": "QA-DEG-01",
+    "outcome": "failure",
+    "expected": {
+      "insufficient": false,
+      "question": "Which undergraduate qualifications are accepted for the Synthetic Master of Information Technology program?"
+    },
+    "actual": "Jordan Synthetic is accepted for the Synthetic Master of Information Technology program as he holds a Bachelor of Science in Software Engineering from Synthetic University.",
+    "notes": "Recovered 1/2 required facts."
+  },
+  {
+    "configuration": "B",
+    "task": "classification",
+    "id": "TRN-EVAL-INCOMPLETE-01",
+    "outcome": "failure",
+    "expected": "TRANSCRIPT",
+    "actual": "UNKNOWN",
+    "notes": "Predicted class did not match the gold label."
+  },
+  {
+    "configuration": "B",
+    "task": "verification",
+    "id": "APP-OK-TRANSCRIPT",
+    "outcome": "failure",
+    "expected": "PASSED",
+    "actual": "NEEDS_REVIEW",
+    "notes": "Mapped overall status did not match the scenario gold label."
+  },
+  {
+    "configuration": "B",
+    "task": "findings",
+    "id": "APP-MISSING-TRANSCRIPT",
+    "outcome": "failure",
+    "expected": "FAILED",
+    "actual": "{\"executiveSummary\":\"The application for APP-MISSING-TRANSCRIPT has been reviewed against the Synthetic University Graduate Admissions Verification Policy (v1.0.0). The review indicates that all required documents are present and consistent, except for the academic transcript whi…",
+    "notes": "At least one finding was not supported by the supplied evidence."
+  },
+  {
+    "configuration": "B",
+    "task": "questionAnswering",
+    "id": "QA-MISS-LANG-01",
+    "outcome": "failure",
+    "expected": {
+      "insufficient": false,
+      "question": "Which required documents are missing?"
+    },
+    "actual": "The required language certificate is missing.",
+    "notes": "Recovered 0/1 required facts."
+  },
+  {
+    "configuration": "C",
+    "task": "extraction",
+    "id": "TRN-EVAL-NONAME-01",
+    "outcome": "failure",
+    "expected": {
+      "applicantName": null,
+      "institutionName": "Synthetic Harbor Institute",
+      "registrationOrCertificateId": "SYN-EVAL-2002",
+      "documentDate": "2025-07-01",
+      "qualification": null,
+      "courses": [
+        {
+          "code": "CS101",
+          "title": "Algorithms",
+          "marks": "78",
+          "grade": "B"
+        },
+        {
+          "code": "CS202",
+          "title": "Databases",
+          "marks": "85",
+          "grade": "A"
+        },
+        {
+          "code": "MA110",
+          "title": "DiscreteMath",
+          "marks": "73",
+          "grade": "B"
+        }
+      ],
+      "marksGradesScores": {
+        "value": 3.4,
+        "scale": 4
+      },
+      "proficiencyLevel": null,
+      "expiryDate": null
+    },
+    "actual": "{\"applicantName\":null,\"institutionName\":\"Synthetic Harbor Institute\",\"registrationOrCertificateId\":\"SYN-EVAL-2002\",\"documentDate\":\"2025-07-01\",\"qualification\":null,\"courses\":[\"CS101 Algorithms\",\"CS202 Databases\",\"MA110 DiscreteMath\"],\"marksGradesScores\":3.4,\"languageTestName\":nul…",
+    "notes": "Structured extraction output was missing required keys or was unparsable."
+  },
+  {
+    "configuration": "C",
+    "task": "classification",
+    "id": "TRN-EVAL-BADDATE-01",
+    "outcome": "failure",
+    "expected": "TRANSCRIPT",
+    "actual": "UNKNOWN",
+    "notes": "Predicted class did not match the gold label."
+  },
+  {
+    "configuration": "C",
+    "task": "verification",
+    "id": "APP-OK-TRANSCRIPT",
+    "outcome": "failure",
+    "expected": "PASSED",
+    "actual": "UNKNOWN",
+    "notes": "Mapped overall status did not match the scenario gold label."
+  },
+  {
+    "configuration": "C",
+    "task": "findings",
+    "id": "APP-GPA-LOW",
+    "outcome": "failure",
+    "expected": "FAILED",
+    "actual": "{\"executiveSummary\":\"The application for APP-GPA-LOW has been reviewed against the Synthetic University Graduate Admissions Verification Policy (v1.0.0). The review indicates that the applicant meets the language certificate requirement but fails to meet the academic transcript a…",
+    "notes": "At least one finding was not supported by the supplied evidence."
+  },
+  {
+    "configuration": "C",
+    "task": "questionAnswering",
+    "id": "QA-MISS-LANG-01",
+    "outcome": "failure",
+    "expected": {
+      "insufficient": false,
+      "question": "Which required documents are missing?"
+    },
+    "actual": "The required documents are missing.",
+    "notes": "Recovered 0/1 required facts."
+  }
+]

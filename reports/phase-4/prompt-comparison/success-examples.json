@@ -1,0 +1,301 @@
+[
+  {
+    "configuration": "A",
+    "task": "extraction",
+    "id": "TRN-EVAL-VALID-01",
+    "outcome": "success",
+    "expected": {
+      "applicantName": "Jordan Synthetic",
+      "institutionName": "Synthetic Harbor Institute",
+      "registrationOrCertificateId": "SYN-EVAL-2002",
+      "documentDate": "2025-07-01",
+      "qualification": "Bachelor of Science in Software Engineering",
+      "courses": [
+        {
+          "code": "CS101",
+          "title": "Algorithms",
+          "marks": "78",
+          "grade": "B"
+        },
+        {
+          "code": "CS202",
+          "title": "Databases",
+          "marks": "85",
+          "grade": "A"
+        },
+        {
+          "code": "MA110",
+          "title": "DiscreteMath",
+          "marks": "73",
+          "grade": "B"
+        }
+      ],
+      "marksGradesScores": {
+        "value": 3.55,
+        "scale": 4
+      },
+      "proficiencyLevel": null,
+      "expiryDate": null
+    },
+    "actual": {
+      "applicantName": "Jordan Synthetic",
+      "institutionName": "Synthetic Harbor Institute",
+      "registrationOrCertificateId": "SYN-EVAL-2002",
+      "documentDate": "2025-07-01",
+      "qualification": "Bachelor of Science in Software Engineering",
+      "courses": null,
+      "marksGradesScores": 3.55,
+      "languageTestName": null,
+      "languageScore": null,
+      "proficiencyLevel": null,
+      "expiryDate": null
+    },
+    "notes": "Structured extraction recovered 8/9 gold fields."
+  },
+  {
+    "configuration": "A",
+    "task": "classification",
+    "id": "TRN-EVAL-VALID-01",
+    "outcome": "success",
+    "expected": "TRANSCRIPT",
+    "actual": "TRANSCRIPT",
+    "notes": "Predicted class matched the gold label."
+  },
+  {
+    "configuration": "A",
+    "task": "verification",
+    "id": "APP-GPA-LOW",
+    "outcome": "success",
+    "expected": "FAILED",
+    "actual": "FAILED",
+    "notes": "Mapped overall status matched the scenario gold label."
+  },
+  {
+    "configuration": "A",
+    "task": "findings",
+    "id": "APP-OK-TRANSCRIPT",
+    "outcome": "success",
+    "expected": "PASSED",
+    "actual": "{\"executiveSummary\":\"The application for APP-OK-TRANSCRIPT has been reviewed against the Synthetic University Graduate Admissions Verification Policy. The review identified two critical failures and one warning that require further action from a reviewer.\",\"findings\":[{\"severity\"…",
+    "notes": "Finding JSON had the required keys and cited supported evidence."
+  },
+  {
+    "configuration": "A",
+    "task": "questionAnswering",
+    "id": "QA-TRN-01",
+    "outcome": "success",
+    "expected": {
+      "insufficient": false,
+      "question": "What must an official academic transcript list for submission?"
+    },
+    "actual": "An official academic transcript must list all completed undergraduate courses, credit weights, individual course grades, and the cumulative Grade Point Average (GPA).",
+    "notes": "Answer recovered the required gold facts."
+  },
+  {
+    "configuration": "B",
+    "task": "extraction",
+    "id": "TRN-EVAL-VALID-01",
+    "outcome": "success",
+    "expected": {
+      "applicantName": "Jordan Synthetic",
+      "institutionName": "Synthetic Harbor Institute",
+      "registrationOrCertificateId": "SYN-EVAL-2002",
+      "documentDate": "2025-07-01",
+      "qualification": "Bachelor of Science in Software Engineering",
+      "courses": [
+        {
+          "code": "CS101",
+          "title": "Algorithms",
+          "marks": "78",
+          "grade": "B"
+        },
+        {
+          "code": "CS202",
+          "title": "Databases",
+          "marks": "85",
+          "grade": "A"
+        },
+        {
+          "code": "MA110",
+          "title": "DiscreteMath",
+          "marks": "73",
+          "grade": "B"
+        }
+      ],
+      "marksGradesScores": {
+        "value": 3.55,
+        "scale": 4
+      },
+      "proficiencyLevel": null,
+      "expiryDate": null
+    },
+    "actual": {
+      "applicantName": "Jordan Synthetic",
+      "institutionName": "Synthetic Harbor Institute",
+      "registrationOrCertificateId": "SYN-EVAL-2002",
+      "documentDate": "2025-07-01",
+      "qualification": "Bachelor of Science in Software Engineering",
+      "courses": [
+        {
+          "code": "CS101",
+          "title": "Algorithms",
+          "marks": 78,
+          "grade": "B"
+        },
+        {
+          "code": "CS202",
+          "title": "Databases",
+          "marks": 85,
+          "grade": "A"
+        },
+        {
+          "code": "MA110",
+          "title": "Discrete Math",
+          "marks": 73,
+          "grade": "B"
+        }
+      ],
+      "marksGradesScores": 3.55,
+      "languageTestName": null,
+      "languageScore": null,
+      "proficiencyLevel": null,
+      "expiryDate": null
+    },
+    "notes": "Structured extraction recovered 9/9 gold fields."
+  },
+  {
+    "configuration": "B",
+    "task": "classification",
+    "id": "TRN-EVAL-VALID-01",
+    "outcome": "success",
+    "expected": "TRANSCRIPT",
+    "actual": "TRANSCRIPT",
+    "notes": "Predicted class matched the gold label."
+  },
+  {
+    "configuration": "B",
+    "task": "verification",
+    "id": "APP-GPA-LOW",
+    "outcome": "success",
+    "expected": "FAILED",
+    "actual": "FAILED",
+    "notes": "Mapped overall status matched the scenario gold label."
+  },
+  {
+    "configuration": "B",
+    "task": "findings",
+    "id": "APP-OK-TRANSCRIPT",
+    "outcome": "success",
+    "expected": "PASSED",
+    "actual": "{\"executiveSummary\":\"The application for APP-OK-TRANSCRIPT has been reviewed against the Synthetic University Graduate Admissions Verification Policy (v1.0.0). The review indicates that all required documents are present and the applicant's identity is consistent across documents…",
+    "notes": "Finding JSON had the required keys and cited supported evidence."
+  },
+  {
+    "configuration": "B",
+    "task": "questionAnswering",
+    "id": "QA-TRN-01",
+    "outcome": "success",
+    "expected": {
+      "insufficient": false,
+      "question": "What must an official academic transcript list for submission?"
+    },
+    "actual": "An official academic transcript must list all completed undergraduate courses, credit weights, individual course grades, and the cumulative Grade Point Average (GPA).",
+    "notes": "Answer recovered the required gold facts."
+  },
+  {
+    "configuration": "C",
+    "task": "extraction",
+    "id": "TRN-EVAL-VALID-01",
+    "outcome": "success",
+    "expected": {
+      "applicantName": "Jordan Synthetic",
+      "institutionName": "Synthetic Harbor Institute",
+      "registrationOrCertificateId": "SYN-EVAL-2002",
+      "documentDate": "2025-07-01",
+      "qualification": "Bachelor of Science in Software Engineering",
+      "courses": [
+        {
+          "code": "CS101",
+          "title": "Algorithms",
+          "marks": "78",
+          "grade": "B"
+        },
+        {
+          "code": "CS202",
+          "title": "Databases",
+          "marks": "85",
+          "grade": "A"
+        },
+        {
+          "code": "MA110",
+          "title": "DiscreteMath",
+          "marks": "73",
+          "grade": "B"
+        }
+      ],
+      "marksGradesScores": {
+        "value": 3.55,
+        "scale": 4
+      },
+      "proficiencyLevel": null,
+      "expiryDate": null
+    },
+    "actual": {
+      "applicantName": "Jordan Synthetic",
+      "institutionName": "Synthetic Harbor Institute",
+      "registrationOrCertificateId": "SYN-EVAL-2002",
+      "documentDate": "2025-07-01",
+      "qualification": "Bachelor of Science in Software Engineering",
+      "courses": [
+        "CS101 Algorithms",
+        "CS202 Databases",
+        "MA110 DiscreteMath"
+      ],
+      "marksGradesScores": 3.55,
+      "languageTestName": null,
+      "languageScore": null,
+      "proficiencyLevel": null,
+      "expiryDate": null
+    },
+    "notes": "Structured extraction recovered 8/9 gold fields."
+  },
+  {
+    "configuration": "C",
+    "task": "classification",
+    "id": "TRN-EVAL-VALID-01",
+    "outcome": "success",
+    "expected": "TRANSCRIPT",
+    "actual": "TRANSCRIPT",
+    "notes": "Predicted class matched the gold label."
+  },
+  {
+    "configuration": "C",
+    "task": "verification",
+    "id": "APP-GPA-LOW",
+    "outcome": "success",
+    "expected": "FAILED",
+    "actual": "FAILED",
+    "notes": "Mapped overall status matched the scenario gold label."
+  },
+  {
+    "configuration": "C",
+    "task": "findings",
+    "id": "APP-OK-TRANSCRIPT",
+    "outcome": "success",
+    "expected": "PASSED",
+    "actual": "{\"executiveSummary\":\"The application for the Synthetic Master of Information Technology program has been reviewed based on the provided documents and policy requirements. The degree certificate and academic transcript meet the requirements, but there are issues with the language …",
+    "notes": "Finding JSON had the required keys and cited supported evidence."
+  },
+  {
+    "configuration": "C",
+    "task": "questionAnswering",
+    "id": "QA-TRN-01",
+    "outcome": "success",
+    "expected": {
+      "insufficient": false,
+      "question": "What must an official academic transcript list for submission?"
+    },
+    "actual": "An official academic transcript must list all completed undergraduate courses, credit weights, individual course grades, and the cumulative Grade Point Average (GPA).",
+    "notes": "Answer recovered the required gold facts."
+  }
+]

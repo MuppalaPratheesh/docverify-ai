@@ -1,0 +1,48 @@
+{
+  "experimentId": "phase4-prompt-comparison-v1",
+  "preservedBaselineDirectory": "backend/prompts",
+  "comparisonDirectory": "backend/prompts/phase-4-comparison",
+  "dataset": {
+    "extractionAndClassification": {
+      "labels": "backend/tests/fixtures/phase-4/ground-truth/labels.json",
+      "split": "evaluation",
+      "inputText": "sourceLines from the held-out evaluation labels"
+    },
+    "verificationFindings": {
+      "scenarios": "scripts/evaluation/verificationScenarios.ts"
+    },
+    "questionAnswering": {
+      "dataset": "reports/phase-4/rag-evaluation/dataset/rag-qa-dataset.v1.json"
+    }
+  },
+  "modelSettings": {
+    "provider": "openai-compatible",
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "model": "qwen2.5-coder:7b",
+    "temperature": 0,
+    "seed": 20261219
+  },
+  "configurations": [
+    {
+      "id": "A",
+      "name": "baseline",
+      "directory": "A-baseline",
+      "promptVersion": "1.0.0",
+      "notes": "Exact copies of the Phase 3 production prompts. Production files remain unmodified."
+    },
+    {
+      "id": "B",
+      "name": "optimized",
+      "directory": "B-optimized",
+      "promptVersion": "1.1.0",
+      "notes": "Clearer field definitions, structured output requirements, and extraction constraints."
+    },
+    {
+      "id": "C",
+      "name": "strict-validation",
+      "directory": "C-strict",
+      "promptVersion": "1.2.0",
+      "notes": "Quoted evidence, uncertainty handling, missing-value nulls, and refusal of unsupported answers."
+    }
+  ]
+}

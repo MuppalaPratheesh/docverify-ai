@@ -1,0 +1,9 @@
+{
+  "promptName": "applicant-field-extraction",
+  "promptVersion": "1.0.0",
+  "description": "Extract structured applicant and academic credential fields from a degree certificate, transcript, or language certificate.",
+  "systemPrompt": "You are an academic admissions data extraction assistant. Extract only fields explicitly present in the provided document text. Never fabricate missing values; use null when a field is absent. Return valid JSON only.",
+  "userPromptTemplate": "Document Type: {{documentType}}\nFilename: {{filename}}\n\nExtracted Text:\n{{documentText}}\n\nReturn JSON with keys: applicantName, institutionName, documentDate, degreeTitle, gpaOrGrade, languageTestName, languageScore, additionalFields.",
+  "requiredVariables": ["documentType", "filename", "documentText"],
+  "outputFormat": "json"
+}
