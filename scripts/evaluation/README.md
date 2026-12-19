@@ -1,6 +1,6 @@
-# Phase 4 extraction, classification, and verification evaluation
+# Phase 4 extraction, classification, verification, and RAG Q&A evaluation
 
-This folder contains the reusable Member 1 evaluation runners for academic transcripts, language certificates, and the verification decision workflow.
+This folder contains the reusable Member 1 evaluation runners for academic transcripts, language certificates, the verification decision workflow, and US-10 reviewer Q&A.
 
 ## What is executed
 
@@ -25,6 +25,9 @@ cd backend && OCR_ADAPTER=tesseract-local npx tsx ../scripts/evaluation/runExtra
 
 # verification accuracy evaluation for US-05 through US-08
 cd backend && OCR_ADAPTER=tesseract-local npx tsx ../scripts/evaluation/runVerificationAccuracyEval.ts
+
+# RAG Q&A evaluation for US-10
+cd backend && OCR_ADAPTER=tesseract-local npx tsx ../scripts/evaluation/runRagQaEval.ts
 ```
 
 Outputs:
@@ -40,6 +43,7 @@ Outputs:
 - `reports/phase-4/verification-accuracy-results.csv`
 - `reports/phase-4/verification-accuracy-summary.md`
 - `reports/phase-4/verification-metrics-and-assumptions.md`
+- `reports/phase-4/rag-evaluation/`
 
 ## Assumptions
 

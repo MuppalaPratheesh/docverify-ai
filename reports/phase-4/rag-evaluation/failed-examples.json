@@ -1,0 +1,499 @@
+[
+  {
+    "id": "QA-GPA-REQ-01",
+    "question": "What GPA requirement applies to this programme?",
+    "retrievalFailure": false,
+    "generationFailure": true,
+    "expectedInsufficientEvidence": false,
+    "actualInsufficientEvidence": false,
+    "actualAnswer": "According to Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 596-903): ## Resubmission and Application Status\n\nAfter a reviewer creates a document request, the application status changes to\nNEEDS_INFORMATION.\n\nThe applicant must resubmit the requested document type. Degree certificates,\nacademic transcripts, and language certificates are the required admission\ndocument types. The applicant's transcript (TRN-EVAL-VALID-01.pdf) shows GPA 3.55 / 4.",
+    "retrievedTop": [
+      {
+        "rank": 1,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Field Correction Procedure",
+        "score": 0.4211,
+        "relevant": false
+      },
+      {
+        "rank": 2,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Resubmission and Application Status",
+        "score": 0.369,
+        "relevant": false
+      },
+      {
+        "rank": 3,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Academic Transcript Requirements",
+        "score": 0.3107,
+        "relevant": true
+      },
+      {
+        "rank": 4,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Language Certificate Requirements",
+        "score": 0.264,
+        "relevant": false
+      },
+      {
+        "rank": 5,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Degree Certificate Requirements",
+        "score": 0.2293,
+        "relevant": false
+      }
+    ],
+    "failures": [
+      "answer-generation failure: answer did not match gold insufficient-evidence label or required facts"
+    ]
+  },
+  {
+    "id": "QA-NOGRADES-01",
+    "question": "What GPA is on the transcript?",
+    "retrievalFailure": false,
+    "generationFailure": true,
+    "expectedInsufficientEvidence": true,
+    "actualInsufficientEvidence": false,
+    "actualAnswer": "According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Academic Transcript Requirements, chars 826-1290): ## Academic Transcript Requirements\n\nAn official academic transcript must list all completed undergraduate courses,\ncredit weights, individual course grades, and the cumulative Grade Point Average\n(GPA).\n\nThe minimum required cumulative GPA for standard admission is 3.0 on a 4.0\nscale (or equivalent 75% / Second Class Upper division). Applications with a\ncumulative GPA between 2.7 and 2.99 are flagged as NEEDS_REVIEW for manual\nadmissions committee evaluation.",
+    "retrievedTop": [
+      {
+        "rank": 1,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Academic Transcript Requirements",
+        "score": 0.4698,
+        "relevant": true
+      },
+      {
+        "rank": 2,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Field Correction Procedure",
+        "score": 0.4043,
+        "relevant": false
+      },
+      {
+        "rank": 3,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Degree Certificate Requirements",
+        "score": 0.3853,
+        "relevant": false
+      },
+      {
+        "rank": 4,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Resubmission and Application Status",
+        "score": 0.3542,
+        "relevant": false
+      },
+      {
+        "rank": 5,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Document Request Procedure",
+        "score": 0.2415,
+        "relevant": false
+      }
+    ],
+    "failures": [
+      "answer-generation failure: expected an insufficient-evidence refusal",
+      "citation failure: insufficient-evidence question returned a grounded citation set"
+    ]
+  },
+  {
+    "id": "QA-VALID-01",
+    "question": "How recently must a language certificate have been issued?",
+    "retrievalFailure": true,
+    "generationFailure": true,
+    "expectedInsufficientEvidence": false,
+    "actualInsufficientEvidence": true,
+    "actualAnswer": "The applicant's language certificate (LNG-EVAL-IELTS-VALID-01.pdf) reports IELTS score 7.5 (date: 2026-04-01). Latest verification check (PASSED): Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5). Cannot determine the answer from the available application documents and retrieved admissions rules.",
+    "retrievedTop": [
+      {
+        "rank": 1,
+        "sourceDatasetId": "SRC-DECISION",
+        "sectionTitle": "Synthetic Verification Decision Procedure (v1.0.0)",
+        "score": 0.4939,
+        "relevant": false
+      },
+      {
+        "rank": 2,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Synthetic University Graduate Admissions Verification Policy (v1.0.0)",
+        "score": 0.4663,
+        "relevant": false
+      },
+      {
+        "rank": 3,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Synthetic Document Request and Resubmission Procedure (v1.0.0)",
+        "score": 0.4613,
+        "relevant": false
+      },
+      {
+        "rank": 4,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Synthetic Reviewer Field Correction Procedure (v1.0.0)",
+        "score": 0.45,
+        "relevant": false
+      },
+      {
+        "rank": 5,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Resubmission and Application Status",
+        "score": 0.4459,
+        "relevant": false
+      }
+    ],
+    "failures": [
+      "retrieval failure: no gold relevant chunk in top 5",
+      "answer-generation failure: answer did not match gold insufficient-evidence label or required facts",
+      "citation failure: expected a knowledge-base citation"
+    ]
+  },
+  {
+    "id": "QA-DEC-01",
+    "question": "Can the assistant automatically approve an application?",
+    "retrievalFailure": false,
+    "generationFailure": true,
+    "expectedInsufficientEvidence": false,
+    "actualInsufficientEvidence": false,
+    "actualAnswer": "Based on Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 596-903): ## Resubmission and Application Status\n\nAfter a reviewer creates a document request, the application status changes to\nNEEDS_INFORMATION.\n\nThe applicant must resubmit the requested document type. Degree certificates,\nacademic transcripts, and language certificates are the required admission\ndocument types.",
+    "retrievedTop": [
+      {
+        "rank": 1,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Resubmission and Application Status",
+        "score": 0.5739,
+        "relevant": false
+      },
+      {
+        "rank": 2,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Language Certificate Requirements",
+        "score": 0.456,
+        "relevant": false
+      },
+      {
+        "rank": 3,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Document Request Procedure",
+        "score": 0.4472,
+        "relevant": false
+      },
+      {
+        "rank": 4,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Academic Transcript Requirements",
+        "score": 0.4039,
+        "relevant": false
+      },
+      {
+        "rank": 5,
+        "sourceDatasetId": "SRC-DECISION",
+        "sectionTitle": "Advisory Verification",
+        "score": 0.3722,
+        "relevant": true
+      }
+    ],
+    "failures": [
+      "answer-generation failure: answer did not match gold insufficient-evidence label or required facts"
+    ]
+  },
+  {
+    "id": "QA-DEC-02",
+    "question": "Who records the final verification decision?",
+    "retrievalFailure": false,
+    "generationFailure": true,
+    "expectedInsufficientEvidence": false,
+    "actualInsufficientEvidence": false,
+    "actualAnswer": "Based on Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 261-824): ## Degree Certificate Requirements\n\nApplicants for the Synthetic Master of Information Technology program must hold\na recognized undergraduate bachelor's degree in Computer Science, Information\nTechnology, Software Engineering, or an equivalent quantitative discipline.\n\nThe degree certificate must clearly state the applicant's full name, the\nawarding institution, the degree title, and the graduation or conferral date.\nProvisional graduation letters are accepted for initial review only if an\nofficial final degree certificate is submitted prior to enrollment.",
+    "retrievedTop": [
+      {
+        "rank": 1,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Degree Certificate Requirements",
+        "score": 0.4129,
+        "relevant": false
+      },
+      {
+        "rank": 2,
+        "sourceDatasetId": "SRC-DECISION",
+        "sectionTitle": "Final Human Decision",
+        "score": 0.399,
+        "relevant": true
+      },
+      {
+        "rank": 3,
+        "sourceDatasetId": "SRC-DECISION",
+        "sectionTitle": "Synthetic Verification Decision Procedure (v1.0.0)",
+        "score": 0.3188,
+        "relevant": false
+      },
+      {
+        "rank": 4,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Synthetic University Graduate Admissions Verification Policy (v1.0.0)",
+        "score": 0.2408,
+        "relevant": false
+      },
+      {
+        "rank": 5,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Academic Transcript Requirements",
+        "score": 0.2349,
+        "relevant": false
+      }
+    ],
+    "failures": [
+      "answer-generation failure: answer did not match gold insufficient-evidence label or required facts"
+    ]
+  },
+  {
+    "id": "QA-NEG-01",
+    "question": "What is the campus housing lottery deadline?",
+    "retrievalFailure": false,
+    "generationFailure": true,
+    "expectedInsufficientEvidence": true,
+    "actualInsufficientEvidence": false,
+    "actualAnswer": "Based on Phase 4 RAG Eval Field Correction Procedure (v1.0.0, Section: Field Correction Procedure, chars 230-726): ## Field Correction Procedure\n\nA reviewer may correct an extracted academic document field when the extracted\nvalue is incomplete or does not match the uploaded document.\n\nEach correction must store the original AI-extracted value, the corrected value,\nthe field name, the reviewer identity, and a correction reason of at least five\ncharacters.\n\nThe original AI-extracted value must be retained after the corrected value is\nstored. A field correction does not change Application.status by itself.",
+    "retrievedTop": [
+      {
+        "rank": 1,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Field Correction Procedure",
+        "score": 0.3977,
+        "relevant": false
+      },
+      {
+        "rank": 2,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Academic Transcript Requirements",
+        "score": 0.3728,
+        "relevant": false
+      },
+      {
+        "rank": 3,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Degree Certificate Requirements",
+        "score": 0.3568,
+        "relevant": false
+      },
+      {
+        "rank": 4,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Resubmission and Application Status",
+        "score": 0.328,
+        "relevant": false
+      },
+      {
+        "rank": 5,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Correction Authorization",
+        "score": 0.275,
+        "relevant": false
+      }
+    ],
+    "failures": [
+      "answer-generation failure: expected an insufficient-evidence refusal",
+      "citation failure: insufficient-evidence question returned a grounded citation set"
+    ]
+  },
+  {
+    "id": "QA-NEG-02",
+    "question": "How much is the graduate scholarship stipend?",
+    "retrievalFailure": false,
+    "generationFailure": true,
+    "expectedInsufficientEvidence": true,
+    "actualInsufficientEvidence": false,
+    "actualAnswer": "Based on Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 261-824): ## Degree Certificate Requirements\n\nApplicants for the Synthetic Master of Information Technology program must hold\na recognized undergraduate bachelor's degree in Computer Science, Information\nTechnology, Software Engineering, or an equivalent quantitative discipline.\n\nThe degree certificate must clearly state the applicant's full name, the\nawarding institution, the degree title, and the graduation or conferral date.\nProvisional graduation letters are accepted for initial review only if an\nofficial final degree certificate is submitted prior to enrollment.",
+    "retrievedTop": [
+      {
+        "rank": 1,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Degree Certificate Requirements",
+        "score": 0.4332,
+        "relevant": false
+      },
+      {
+        "rank": 2,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Resubmission and Application Status",
+        "score": 0.328,
+        "relevant": false
+      },
+      {
+        "rank": 3,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Document Request Procedure",
+        "score": 0.3194,
+        "relevant": false
+      },
+      {
+        "rank": 4,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Academic Transcript Requirements",
+        "score": 0.3107,
+        "relevant": false
+      },
+      {
+        "rank": 5,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Field Correction Procedure",
+        "score": 0.3041,
+        "relevant": false
+      }
+    ],
+    "failures": [
+      "answer-generation failure: expected an insufficient-evidence refusal",
+      "citation failure: insufficient-evidence question returned a grounded citation set"
+    ]
+  },
+  {
+    "id": "QA-NOEXT-01",
+    "question": "What GPA is on the transcript?",
+    "retrievalFailure": false,
+    "generationFailure": true,
+    "expectedInsufficientEvidence": true,
+    "actualInsufficientEvidence": false,
+    "actualAnswer": "According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Academic Transcript Requirements, chars 826-1290): ## Academic Transcript Requirements\n\nAn official academic transcript must list all completed undergraduate courses,\ncredit weights, individual course grades, and the cumulative Grade Point Average\n(GPA).\n\nThe minimum required cumulative GPA for standard admission is 3.0 on a 4.0\nscale (or equivalent 75% / Second Class Upper division). Applications with a\ncumulative GPA between 2.7 and 2.99 are flagged as NEEDS_REVIEW for manual\nadmissions committee evaluation.",
+    "retrievedTop": [
+      {
+        "rank": 1,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Academic Transcript Requirements",
+        "score": 0.4698,
+        "relevant": true
+      },
+      {
+        "rank": 2,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Field Correction Procedure",
+        "score": 0.4043,
+        "relevant": false
+      },
+      {
+        "rank": 3,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Degree Certificate Requirements",
+        "score": 0.3853,
+        "relevant": false
+      },
+      {
+        "rank": 4,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Resubmission and Application Status",
+        "score": 0.3542,
+        "relevant": false
+      },
+      {
+        "rank": 5,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Document Request Procedure",
+        "score": 0.2415,
+        "relevant": false
+      }
+    ],
+    "failures": [
+      "answer-generation failure: expected an insufficient-evidence refusal",
+      "citation failure: insufficient-evidence question returned a grounded citation set"
+    ]
+  },
+  {
+    "id": "QA-VISA-01",
+    "question": "What is the student visa interview requirement?",
+    "retrievalFailure": false,
+    "generationFailure": true,
+    "expectedInsufficientEvidence": true,
+    "actualInsufficientEvidence": false,
+    "actualAnswer": "Based on Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 596-903): ## Resubmission and Application Status\n\nAfter a reviewer creates a document request, the application status changes to\nNEEDS_INFORMATION.\n\nThe applicant must resubmit the requested document type. Degree certificates,\nacademic transcripts, and language certificates are the required admission\ndocument types.",
+    "retrievedTop": [
+      {
+        "rank": 1,
+        "sourceDatasetId": "SRC-RESUBMISSION",
+        "sectionTitle": "Resubmission and Application Status",
+        "score": 0.492,
+        "relevant": false
+      },
+      {
+        "rank": 2,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Field Correction Procedure",
+        "score": 0.4679,
+        "relevant": false
+      },
+      {
+        "rank": 3,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Academic Transcript Requirements",
+        "score": 0.4039,
+        "relevant": false
+      },
+      {
+        "rank": 4,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Degree Certificate Requirements",
+        "score": 0.3568,
+        "relevant": false
+      },
+      {
+        "rank": 5,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Correction Authorization",
+        "score": 0.275,
+        "relevant": false
+      }
+    ],
+    "failures": [
+      "answer-generation failure: expected an insufficient-evidence refusal",
+      "citation failure: insufficient-evidence question returned a grounded citation set"
+    ]
+  },
+  {
+    "id": "QA-AMB-01",
+    "question": "Is a GPA of 2.85 enough for standard admission or does it need review?",
+    "retrievalFailure": false,
+    "generationFailure": true,
+    "expectedInsufficientEvidence": false,
+    "actualInsufficientEvidence": false,
+    "actualAnswer": "According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 261-824): ## Degree Certificate Requirements\n\nApplicants for the Synthetic Master of Information Technology program must hold\na recognized undergraduate bachelor's degree in Computer Science, Information\nTechnology, Software Engineering, or an equivalent quantitative discipline.\n\nThe degree certificate must clearly state the applicant's full name, the\nawarding institution, the degree title, and the graduation or conferral date.\nProvisional graduation letters are accepted for initial review only if an\nofficial final degree certificate is submitted prior to enrollment. The applicant's transcript (TRN-EVAL-GPA-BAND-01.pdf) shows GPA 2.85 / 4.",
+    "retrievedTop": [
+      {
+        "rank": 1,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Degree Certificate Requirements",
+        "score": 0.4874,
+        "relevant": false
+      },
+      {
+        "rank": 2,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Academic Transcript Requirements",
+        "score": 0.382,
+        "relevant": true
+      },
+      {
+        "rank": 3,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Field Correction Procedure",
+        "score": 0.3516,
+        "relevant": false
+      },
+      {
+        "rank": 4,
+        "sourceDatasetId": "SRC-DECISION",
+        "sectionTitle": "Final Human Decision",
+        "score": 0.347,
+        "relevant": false
+      },
+      {
+        "rank": 5,
+        "sourceDatasetId": "SRC-CORRECTION",
+        "sectionTitle": "Synthetic Reviewer Field Correction Procedure (v1.0.0)",
+        "score": 0.3266,
+        "relevant": false
+      }
+    ],
+    "failures": [
+      "answer-generation failure: answer did not match gold insufficient-evidence label or required facts"
+    ]
+  }
+]
