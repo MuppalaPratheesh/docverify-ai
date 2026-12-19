@@ -344,7 +344,7 @@ npm run lint && npm run typecheck && npm run build
 
 ## 16. Phase 4 evaluation (Member 1)
 
-Phase 4 defines how US-01 through US-10 are evaluated. It does not publish measured accuracy percentages.
+Phase 4 evaluates US-01 through US-10 with synthetic academic data. Measured results are recorded in [`docs/phase-4/evaluation-report.md`](docs/phase-4/evaluation-report.md). That report publishes only figures taken from evaluation artifacts or executed tests. It does not invent accuracy percentages.
 
 | Document | Content |
 |---|---|
@@ -353,6 +353,7 @@ Phase 4 defines how US-01 through US-10 are evaluated. It does not publish measu
 | [`docs/phase-4/test-strategy.md`](docs/phase-4/test-strategy.md) | Unit, integration, API, E2E requirements and US-01–US-10 coverage matrix |
 | [`docs/phase-4/dataset-design.md`](docs/phase-4/dataset-design.md) | Transcript, language-certificate, and supporting dataset design |
 | [`docs/phase-4/prompt-optimization.md`](docs/phase-4/prompt-optimization.md) | Prompt comparison method, measured A/B/C results, and recommendations |
+| [`docs/phase-4/evaluation-report.md`](docs/phase-4/evaluation-report.md) | Final Member 1 evaluation report with measured results, traceability, and outstanding tasks |
 
 Configuration and gold labels (expected values, not measured results):
 
@@ -388,6 +389,7 @@ Measured prompt-comparison results for baseline, optimized, and strict templates
 | [`docs/admin.md`](docs/admin.md) | Admin panel |
 | [`docs/phase-4/evaluation-plan.md`](docs/phase-4/evaluation-plan.md) | Phase 4 Member 1 evaluation plan |
 | [`docs/phase-4/prompt-optimization.md`](docs/phase-4/prompt-optimization.md) | Phase 4 prompt optimization and comparative evaluation |
+| [`docs/phase-4/evaluation-report.md`](docs/phase-4/evaluation-report.md) | Phase 4 Member 1 final evaluation report |
 
 ---
 

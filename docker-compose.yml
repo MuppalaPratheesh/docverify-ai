@@ -78,11 +78,11 @@ services:
       QDRANT_URL: ${QDRANT_URL:-http://qdrant:6333}
       QDRANT_API_KEY: ${QDRANT_API_KEY:-}
       QDRANT_COLLECTION: ${QDRANT_COLLECTION:-admissions_knowledge_base}
-      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-stub}
-      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-unconfigured-embedding-model}
+      EMBEDDING_PROVIDER: local
+      EMBEDDING_MODEL: local-lexical-v1
       EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
       EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
-      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-384}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-64}
       EMBEDDING_TIMEOUT_MS: ${EMBEDDING_TIMEOUT_MS:-30000}
       AI_PROVIDER: ${AI_PROVIDER:-stub}
       AI_MODEL: ${AI_MODEL:-unconfigured-stub-model}
@@ -90,6 +90,8 @@ services:
       AI_BASE_URL: ${AI_BASE_URL:-}
       AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-30000}
       AI_PROMPTS_DIR: /app/prompts
+      OCR_ADAPTER: tesseract-local
+      OCR_TESSERACT_PATH: tesseract
       LOG_LEVEL: ${LOG_LEVEL:-info}
       BCRYPT_SALT_ROUNDS: ${BCRYPT_SALT_ROUNDS:-12}
       SEED_ON_START: ${SEED_ON_START:-true}
@@ -105,7 +107,7 @@ services:
     ports:
       - '${BACKEND_HOST_PORT:-4000}:4000'
     volumes:
-      - backend_uploads:/app/uploads
+      - ./backend/uploads:/app/uploads
     networks:
       - docverify_net
 

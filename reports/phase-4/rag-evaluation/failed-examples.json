@@ -6,7 +6,7 @@
     "generationFailure": true,
     "expectedInsufficientEvidence": false,
     "actualInsufficientEvidence": false,
-    "actualAnswer": "According to Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 596-903): ## Resubmission and Application Status\n\nAfter a reviewer creates a document request, the application status changes to\nNEEDS_INFORMATION.\n\nThe applicant must resubmit the requested document type. Degree certificates,\nacademic transcripts, and language certificates are the required admission\ndocument types. The applicant's transcript (TRN-EVAL-VALID-01.pdf) shows GPA 3.55 / 4.",
+    "actualAnswer": "According to Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 588-895): ## Resubmission and Application Status\n\nAfter a reviewer creates a document request, the application status changes to\nNEEDS_INFORMATION.\n\nThe applicant must resubmit the requested document type. Degree certificates,\nacademic transcripts, and language certificates are the required admission\ndocument types. The applicant's transcript (TRN-EVAL-VALID-01.pdf) shows GPA 3.55 / 4.",
     "retrievedTop": [
       {
         "rank": 1,
@@ -55,7 +55,7 @@
     "generationFailure": true,
     "expectedInsufficientEvidence": true,
     "actualInsufficientEvidence": false,
-    "actualAnswer": "According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Academic Transcript Requirements, chars 826-1290): ## Academic Transcript Requirements\n\nAn official academic transcript must list all completed undergraduate courses,\ncredit weights, individual course grades, and the cumulative Grade Point Average\n(GPA).\n\nThe minimum required cumulative GPA for standard admission is 3.0 on a 4.0\nscale (or equivalent 75% / Second Class Upper division). Applications with a\ncumulative GPA between 2.7 and 2.99 are flagged as NEEDS_REVIEW for manual\nadmissions committee evaluation.",
+    "actualAnswer": "According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Academic Transcript Requirements, chars 818-1282): ## Academic Transcript Requirements\n\nAn official academic transcript must list all completed undergraduate courses,\ncredit weights, individual course grades, and the cumulative Grade Point Average\n(GPA).\n\nThe minimum required cumulative GPA for standard admission is 3.0 on a 4.0\nscale (or equivalent 75% / Second Class Upper division). Applications with a\ncumulative GPA between 2.7 and 2.99 are flagged as NEEDS_REVIEW for manual\nadmissions committee evaluation.",
     "retrievedTop": [
       {
         "rank": 1,
@@ -111,28 +111,28 @@
         "rank": 1,
         "sourceDatasetId": "SRC-DECISION",
         "sectionTitle": "Synthetic Verification Decision Procedure (v1.0.0)",
-        "score": 0.4939,
+        "score": 0.5,
         "relevant": false
       },
       {
         "rank": 2,
         "sourceDatasetId": "SRC-POLICY",
         "sectionTitle": "Synthetic University Graduate Admissions Verification Policy (v1.0.0)",
-        "score": 0.4663,
+        "score": 0.4714,
         "relevant": false
       },
       {
         "rank": 3,
         "sourceDatasetId": "SRC-RESUBMISSION",
         "sectionTitle": "Synthetic Document Request and Resubmission Procedure (v1.0.0)",
-        "score": 0.4613,
+        "score": 0.4663,
         "relevant": false
       },
       {
         "rank": 4,
         "sourceDatasetId": "SRC-CORRECTION",
         "sectionTitle": "Synthetic Reviewer Field Correction Procedure (v1.0.0)",
-        "score": 0.45,
+        "score": 0.4557,
         "relevant": false
       },
       {
@@ -156,7 +156,7 @@
     "generationFailure": true,
     "expectedInsufficientEvidence": false,
     "actualInsufficientEvidence": false,
-    "actualAnswer": "Based on Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 596-903): ## Resubmission and Application Status\n\nAfter a reviewer creates a document request, the application status changes to\nNEEDS_INFORMATION.\n\nThe applicant must resubmit the requested document type. Degree certificates,\nacademic transcripts, and language certificates are the required admission\ndocument types.",
+    "actualAnswer": "Based on Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 588-895): ## Resubmission and Application Status\n\nAfter a reviewer creates a document request, the application status changes to\nNEEDS_INFORMATION.\n\nThe applicant must resubmit the requested document type. Degree certificates,\nacademic transcripts, and language certificates are the required admission\ndocument types.",
     "retrievedTop": [
       {
         "rank": 1,
@@ -205,7 +205,7 @@
     "generationFailure": true,
     "expectedInsufficientEvidence": false,
     "actualInsufficientEvidence": false,
-    "actualAnswer": "Based on Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 261-824): ## Degree Certificate Requirements\n\nApplicants for the Synthetic Master of Information Technology program must hold\na recognized undergraduate bachelor's degree in Computer Science, Information\nTechnology, Software Engineering, or an equivalent quantitative discipline.\n\nThe degree certificate must clearly state the applicant's full name, the\nawarding institution, the degree title, and the graduation or conferral date.\nProvisional graduation letters are accepted for initial review only if an\nofficial final degree certificate is submitted prior to enrollment.",
+    "actualAnswer": "Based on Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 253-816): ## Degree Certificate Requirements\n\nApplicants for the Synthetic Master of Information Technology program must hold\na recognized undergraduate bachelor's degree in Computer Science, Information\nTechnology, Software Engineering, or an equivalent quantitative discipline.\n\nThe degree certificate must clearly state the applicant's full name, the\nawarding institution, the degree title, and the graduation or conferral date.\nProvisional graduation letters are accepted for initial review only if an\nofficial final degree certificate is submitted prior to enrollment.",
     "retrievedTop": [
       {
         "rank": 1,
@@ -225,14 +225,14 @@
         "rank": 3,
         "sourceDatasetId": "SRC-DECISION",
         "sectionTitle": "Synthetic Verification Decision Procedure (v1.0.0)",
-        "score": 0.3188,
+        "score": 0.3227,
         "relevant": false
       },
       {
         "rank": 4,
         "sourceDatasetId": "SRC-POLICY",
         "sectionTitle": "Synthetic University Graduate Admissions Verification Policy (v1.0.0)",
-        "score": 0.2408,
+        "score": 0.2434,
         "relevant": false
       },
       {
@@ -254,7 +254,7 @@
     "generationFailure": true,
     "expectedInsufficientEvidence": true,
     "actualInsufficientEvidence": false,
-    "actualAnswer": "Based on Phase 4 RAG Eval Field Correction Procedure (v1.0.0, Section: Field Correction Procedure, chars 230-726): ## Field Correction Procedure\n\nA reviewer may correct an extracted academic document field when the extracted\nvalue is incomplete or does not match the uploaded document.\n\nEach correction must store the original AI-extracted value, the corrected value,\nthe field name, the reviewer identity, and a correction reason of at least five\ncharacters.\n\nThe original AI-extracted value must be retained after the corrected value is\nstored. A field correction does not change Application.status by itself.",
+    "actualAnswer": "Based on Phase 4 RAG Eval Field Correction Procedure (v1.0.0, Section: Field Correction Procedure, chars 222-718): ## Field Correction Procedure\n\nA reviewer may correct an extracted academic document field when the extracted\nvalue is incomplete or does not match the uploaded document.\n\nEach correction must store the original AI-extracted value, the corrected value,\nthe field name, the reviewer identity, and a correction reason of at least five\ncharacters.\n\nThe original AI-extracted value must be retained after the corrected value is\nstored. A field correction does not change Application.status by itself.",
     "retrievedTop": [
       {
         "rank": 1,
@@ -304,7 +304,7 @@
     "generationFailure": true,
     "expectedInsufficientEvidence": true,
     "actualInsufficientEvidence": false,
-    "actualAnswer": "Based on Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 261-824): ## Degree Certificate Requirements\n\nApplicants for the Synthetic Master of Information Technology program must hold\na recognized undergraduate bachelor's degree in Computer Science, Information\nTechnology, Software Engineering, or an equivalent quantitative discipline.\n\nThe degree certificate must clearly state the applicant's full name, the\nawarding institution, the degree title, and the graduation or conferral date.\nProvisional graduation letters are accepted for initial review only if an\nofficial final degree certificate is submitted prior to enrollment.",
+    "actualAnswer": "Based on Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 253-816): ## Degree Certificate Requirements\n\nApplicants for the Synthetic Master of Information Technology program must hold\na recognized undergraduate bachelor's degree in Computer Science, Information\nTechnology, Software Engineering, or an equivalent quantitative discipline.\n\nThe degree certificate must clearly state the applicant's full name, the\nawarding institution, the degree title, and the graduation or conferral date.\nProvisional graduation letters are accepted for initial review only if an\nofficial final degree certificate is submitted prior to enrollment.",
     "retrievedTop": [
       {
         "rank": 1,
@@ -354,7 +354,7 @@
     "generationFailure": true,
     "expectedInsufficientEvidence": true,
     "actualInsufficientEvidence": false,
-    "actualAnswer": "According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Academic Transcript Requirements, chars 826-1290): ## Academic Transcript Requirements\n\nAn official academic transcript must list all completed undergraduate courses,\ncredit weights, individual course grades, and the cumulative Grade Point Average\n(GPA).\n\nThe minimum required cumulative GPA for standard admission is 3.0 on a 4.0\nscale (or equivalent 75% / Second Class Upper division). Applications with a\ncumulative GPA between 2.7 and 2.99 are flagged as NEEDS_REVIEW for manual\nadmissions committee evaluation.",
+    "actualAnswer": "According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Academic Transcript Requirements, chars 818-1282): ## Academic Transcript Requirements\n\nAn official academic transcript must list all completed undergraduate courses,\ncredit weights, individual course grades, and the cumulative Grade Point Average\n(GPA).\n\nThe minimum required cumulative GPA for standard admission is 3.0 on a 4.0\nscale (or equivalent 75% / Second Class Upper division). Applications with a\ncumulative GPA between 2.7 and 2.99 are flagged as NEEDS_REVIEW for manual\nadmissions committee evaluation. The applicant's transcript (TRN-EVAL-VALID-01.pdf) shows GPA 3.55 / 4.",
     "retrievedTop": [
       {
         "rank": 1,
@@ -404,7 +404,7 @@
     "generationFailure": true,
     "expectedInsufficientEvidence": true,
     "actualInsufficientEvidence": false,
-    "actualAnswer": "Based on Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 596-903): ## Resubmission and Application Status\n\nAfter a reviewer creates a document request, the application status changes to\nNEEDS_INFORMATION.\n\nThe applicant must resubmit the requested document type. Degree certificates,\nacademic transcripts, and language certificates are the required admission\ndocument types.",
+    "actualAnswer": "Based on Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 588-895): ## Resubmission and Application Status\n\nAfter a reviewer creates a document request, the application status changes to\nNEEDS_INFORMATION.\n\nThe applicant must resubmit the requested document type. Degree certificates,\nacademic transcripts, and language certificates are the required admission\ndocument types.",
     "retrievedTop": [
       {
         "rank": 1,
@@ -454,7 +454,7 @@
     "generationFailure": true,
     "expectedInsufficientEvidence": false,
     "actualInsufficientEvidence": false,
-    "actualAnswer": "According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 261-824): ## Degree Certificate Requirements\n\nApplicants for the Synthetic Master of Information Technology program must hold\na recognized undergraduate bachelor's degree in Computer Science, Information\nTechnology, Software Engineering, or an equivalent quantitative discipline.\n\nThe degree certificate must clearly state the applicant's full name, the\nawarding institution, the degree title, and the graduation or conferral date.\nProvisional graduation letters are accepted for initial review only if an\nofficial final degree certificate is submitted prior to enrollment. The applicant's transcript (TRN-EVAL-GPA-BAND-01.pdf) shows GPA 2.85 / 4.",
+    "actualAnswer": "According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 253-816): ## Degree Certificate Requirements\n\nApplicants for the Synthetic Master of Information Technology program must hold\na recognized undergraduate bachelor's degree in Computer Science, Information\nTechnology, Software Engineering, or an equivalent quantitative discipline.\n\nThe degree certificate must clearly state the applicant's full name, the\nawarding institution, the degree title, and the graduation or conferral date.\nProvisional graduation letters are accepted for initial review only if an\nofficial final degree certificate is submitted prior to enrollment. The applicant's transcript (TRN-EVAL-GPA-BAND-01.pdf) shows GPA 2.85 / 4.",
     "retrievedTop": [
       {
         "rank": 1,
@@ -486,9 +486,9 @@
       },
       {
         "rank": 5,
-        "sourceDatasetId": "SRC-CORRECTION",
-        "sectionTitle": "Synthetic Reviewer Field Correction Procedure (v1.0.0)",
-        "score": 0.3266,
+        "sourceDatasetId": "SRC-POLICY",
+        "sectionTitle": "Language Certificate Requirements",
+        "score": 0.2951,
         "relevant": false
       }
     ],

@@ -1,5 +1,6 @@
 import { env } from '../../config/env';
 import { AppError } from '../../middleware/errorHandler';
+import { LocalLexicalEmbeddingProvider } from './localEmbeddingProvider';
 
 export interface EmbeddingProvider {
   readonly name: string;
@@ -117,6 +118,10 @@ export function createDefaultEmbeddingProvider(): EmbeddingProvider {
       dimensions: env.EMBEDDING_DIMENSIONS,
       timeoutMs: env.EMBEDDING_TIMEOUT_MS,
     });
+  }
+
+  if (env.EMBEDDING_PROVIDER === 'local') {
+    return new LocalLexicalEmbeddingProvider();
   }
 
   return new UnconfiguredEmbeddingProvider(env.EMBEDDING_MODEL, env.EMBEDDING_DIMENSIONS);

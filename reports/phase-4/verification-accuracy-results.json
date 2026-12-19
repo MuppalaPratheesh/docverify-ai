@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-19T06:52:29.906Z",
+  "generatedAt": "2026-12-19T13:49:17.151Z",
   "evaluationReferenceDate": "2026-12-19",
   "scenarioCount": 17,
   "pipeline": {
     "submission": "HTTP /api/applications, upload, extract, submit",
     "verificationHttp": "POST /api/reviewer/applications/:id/verify",
     "verificationMeasured": "RagVerificationService.verifyApplication with Layer B retrieval",
-    "liveEmbeddingProvider": "stub",
+    "liveEmbeddingProvider": "local",
     "liveRetrieval": {
       "attempted": true,
-      "ok": false,
-      "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      "ok": true,
+      "error": null
     },
     "layerBIngestChunks": 4,
-    "liveIngestStatus": 503,
-    "liveIngestError": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+    "liveIngestStatus": 201,
+    "liveIngestError": null
   },
   "limitations": [
-    "Live knowledge-base retrieval was unavailable: Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings.",
+    "Live knowledge-base retrieval succeeded.",
     "Measured rule execution used Layer B lexical retrieval because live embeddings are required for the default verification service.",
     "AiService still records stub prompt metadata; check statuses come from the deterministic verification engine.",
     "Document requests are reviewer-initiated. Automatic request generation is measured and expected to be absent unless the product creates them.",
@@ -160,41 +160,41 @@
       "id": "APP-NONAME",
       "category": "missing-transcript-fields",
       "title": "Transcript missing student name",
-      "applicationId": "cmxu2832s0058tswr68dm5vq2",
-      "applicationNumber": "APP-20261219-98FC91",
+      "applicationId": "cmxuh42cx0072tsitsq25v1rt",
+      "applicationNumber": "APP-20261219-84D3A9",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu2832v005ctswrsl4lhqjx",
+          "documentId": "cmxuh42d10076tsitcv7x44sy",
           "error": null
         },
         {
           "filename": "TRN-EVAL-NONAME-01.pdf",
           "status": 201,
-          "documentId": "cmxu28333005ktswrgud2eqwr",
+          "documentId": "cmxuh42db007itsitv0roh43e",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu2833b005stswr4nyoso6y",
+          "documentId": "cmxuh42dl007utsitkse7wxrw",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu2832v005ctswrsl4lhqjx",
+          "documentId": "cmxuh42d10076tsitcv7x44sy",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu28333005ktswrgud2eqwr",
+          "documentId": "cmxuh42db007itsitv0roh43e",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2833b005stswr4nyoso6y",
+          "documentId": "cmxuh42dl007utsitkse7wxrw",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -202,11 +202,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu2833r0064tswr4upmvufq",
+        "reportId": "cmxuh42eb008etsit1lafinhq",
         "overallStatus": "PASSED",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -274,7 +274,7 @@
       ],
       "overallMatch": false,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu2833u0068tswrd0sy8j4u",
+      "documentRequestId": "cmxuh42ef008itsitjn85j45p",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -291,41 +291,41 @@
       "id": "APP-OK-TRANSCRIPT",
       "category": "correct-transcript",
       "title": "Correctly verified academic transcript with matching degree and language certificate",
-      "applicationId": "cmxu282tp000gtswr9yd64r0d",
-      "applicationNumber": "APP-20261219-728422",
+      "applicationId": "cmxuh4232000itsitbz2su31d",
+      "applicationNumber": "APP-20261219-0FC40D",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu282u1000ktswr1dq39cxm",
+          "documentId": "cmxuh423d000mtsitllfkigdn",
           "error": null
         },
         {
           "filename": "TRN-EVAL-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu282w8000stswr3cn0b2x1",
+          "documentId": "cmxuh425s000ytsitth4ozjjr",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu282wp0010tswrx5315bif",
+          "documentId": "cmxuh426a001atsit12kyb5ow",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu282u1000ktswr1dq39cxm",
+          "documentId": "cmxuh423d000mtsitllfkigdn",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu282w8000stswr3cn0b2x1",
+          "documentId": "cmxuh425s000ytsitth4ozjjr",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu282wp0010tswrx5315bif",
+          "documentId": "cmxuh426a001atsit12kyb5ow",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -333,11 +333,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu282xn001ctswrr3pqe0z1",
+        "reportId": "cmxuh427a001utsity4qmsol5",
         "overallStatus": "PASSED",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -427,7 +427,7 @@
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
       "documentRequestId": null,
-      "correctionId": "cmxu282xs001gtswrpi8fb6e7",
+      "correctionId": "cmxuh427f001ytsitl7cilw6d",
       "correctionPersisted": true,
       "decision": "APPROVED",
       "overridePersisted": null,
@@ -438,41 +438,41 @@
       "id": "APP-GPA-LOW",
       "category": "incorrect-transcript",
       "title": "Transcript GPA below the synthetic minimum",
-      "applicationId": "cmxu282y9001otswr5lnpdowy",
-      "applicationNumber": "APP-20261219-71ADF6",
+      "applicationId": "cmxuh427s0026tsitf13ikrpx",
+      "applicationNumber": "APP-20261219-A270B8",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu282yd001stswrs8s2o8tc",
+          "documentId": "cmxuh427w002atsitvhbc96kn",
           "error": null
         },
         {
           "filename": "TRN-EVAL-GPA-LOW-01.pdf",
           "status": 201,
-          "documentId": "cmxu282ys0020tswr2radk208",
+          "documentId": "cmxuh4287002mtsitml56f7rc",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu282z70028tswrurwvijoz",
+          "documentId": "cmxuh428h002ytsiti7glc0kx",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu282yd001stswrs8s2o8tc",
+          "documentId": "cmxuh427w002atsitvhbc96kn",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu282ys0020tswr2radk208",
+          "documentId": "cmxuh4287002mtsitml56f7rc",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu282z70028tswrurwvijoz",
+          "documentId": "cmxuh428h002ytsiti7glc0kx",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -480,11 +480,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu282zr002ktswrzch20ks2",
+        "reportId": "cmxuh4298003itsit6ekz7xmr",
         "overallStatus": "FAILED",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -557,41 +557,41 @@
       "id": "APP-NOGRADES",
       "category": "missing-transcript-fields",
       "title": "Transcript missing grades and GPA",
-      "applicationId": "cmxu28301002stswrpvphj1ht",
-      "applicationNumber": "APP-20261219-991D2D",
+      "applicationId": "cmxuh429i003qtsitw7fc2o9u",
+      "applicationNumber": "APP-20261219-525A45",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu28305002wtswruevlf0jm",
+          "documentId": "cmxuh429m003utsitl0mbyequ",
           "error": null
         },
         {
           "filename": "TRN-EVAL-NOGRADES-01.pdf",
           "status": 201,
-          "documentId": "cmxu2830f0034tswrmd6k2duq",
+          "documentId": "cmxuh429x0046tsit6qhcfmt9",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu2830q003ctswrl0l9pqzo",
+          "documentId": "cmxuh42a7004itsitjoccys4g",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu28305002wtswruevlf0jm",
+          "documentId": "cmxuh429m003utsitl0mbyequ",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2830f0034tswrmd6k2duq",
+          "documentId": "cmxuh429x0046tsit6qhcfmt9",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2830q003ctswrl0l9pqzo",
+          "documentId": "cmxuh42a7004itsitjoccys4g",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -599,11 +599,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu28317003otswrhpcji4zl",
+        "reportId": "cmxuh42ay0052tsit3dt2984z",
         "overallStatus": "NEEDS_REVIEW",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -664,7 +664,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu2831b003stswrw9sxtv3f",
+      "documentRequestId": "cmxuh42b20056tsit6afg85nd",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -676,41 +676,41 @@
       "id": "APP-INCOMPLETE-TRANSCRIPT",
       "category": "missing-transcript-fields",
       "title": "Incomplete transcript with no courses or GPA",
-      "applicationId": "cmxu2831i0040tswrvgq6pviy",
-      "applicationNumber": "APP-20261219-B9714D",
+      "applicationId": "cmxuh42b9005etsit0iv4vs7k",
+      "applicationNumber": "APP-20261219-FFE668",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu2831m0044tswraf8db0hz",
+          "documentId": "cmxuh42bd005itsittf5udnf4",
           "error": null
         },
         {
           "filename": "TRN-EVAL-INCOMPLETE-01.pdf",
           "status": 201,
-          "documentId": "cmxu2831u004ctswrfa3jbwsm",
+          "documentId": "cmxuh42bn005utsit57dqgv3b",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu28321004ktswryzvbfhyh",
+          "documentId": "cmxuh42bx0066tsitoa2d2v30",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu2831m0044tswraf8db0hz",
+          "documentId": "cmxuh42bd005itsittf5udnf4",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2831u004ctswrfa3jbwsm",
+          "documentId": "cmxuh42bn005utsit57dqgv3b",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu28321004ktswryzvbfhyh",
+          "documentId": "cmxuh42bx0066tsitoa2d2v30",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -718,11 +718,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu2832i004wtswrdd95kn13",
+        "reportId": "cmxuh42co006qtsithaork2o1",
         "overallStatus": "NEEDS_REVIEW",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -737,8 +737,8 @@
           },
           {
             "checkName": "applicant-identity-consistency",
-            "status": "NEEDS_REVIEW",
-            "explanation": "Inconsistent applicant identity details detected across documents: name mismatch (LANGUAGE_CERTIFICATE: \"Jordan Synthetic\nDate of Birth\"; TRANSCRIPT: \"Jordan Synthetic\nThis page is\"; DEGREE_CERTIFICATE: \"Jordan Synthetic\nDate of Birth\"). Manual reviewer verification is required.",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
             "citationCount": 0,
             "sourceDocumentReferenceCount": 3,
             "evidenceComplete": true
@@ -783,7 +783,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu2832m0050tswrjbjhqa4l",
+      "documentRequestId": "cmxuh42cr006utsit9zg9zg2y",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -795,41 +795,41 @@
       "id": "APP-NONAME",
       "category": "missing-transcript-fields",
       "title": "Transcript missing student name",
-      "applicationId": "cmxu2832s0058tswr68dm5vq2",
-      "applicationNumber": "APP-20261219-98FC91",
+      "applicationId": "cmxuh42cx0072tsitsq25v1rt",
+      "applicationNumber": "APP-20261219-84D3A9",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu2832v005ctswrsl4lhqjx",
+          "documentId": "cmxuh42d10076tsitcv7x44sy",
           "error": null
         },
         {
           "filename": "TRN-EVAL-NONAME-01.pdf",
           "status": 201,
-          "documentId": "cmxu28333005ktswrgud2eqwr",
+          "documentId": "cmxuh42db007itsitv0roh43e",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu2833b005stswr4nyoso6y",
+          "documentId": "cmxuh42dl007utsitkse7wxrw",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu2832v005ctswrsl4lhqjx",
+          "documentId": "cmxuh42d10076tsitcv7x44sy",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu28333005ktswrgud2eqwr",
+          "documentId": "cmxuh42db007itsitv0roh43e",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2833b005stswr4nyoso6y",
+          "documentId": "cmxuh42dl007utsitkse7wxrw",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -837,11 +837,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu2833r0064tswr4upmvufq",
+        "reportId": "cmxuh42eb008etsit1lafinhq",
         "overallStatus": "PASSED",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -909,7 +909,7 @@
       ],
       "overallMatch": false,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu2833u0068tswrd0sy8j4u",
+      "documentRequestId": "cmxuh42ef008itsitjn85j45p",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -924,41 +924,41 @@
       "id": "APP-INCONSISTENT-MARKS",
       "category": "invalid-grades",
       "title": "Transcript with inconsistent marks and grades",
-      "applicationId": "cmxu28340006gtswr7emgy8kt",
-      "applicationNumber": "APP-20261219-45E17F",
+      "applicationId": "cmxuh42el008qtsiteeplwtku",
+      "applicationNumber": "APP-20261219-75445D",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu28344006ktswr0zqxtnwu",
+          "documentId": "cmxuh42ep008utsit05qjc2v3",
           "error": null
         },
         {
           "filename": "TRN-EVAL-INCONSISTENT-01.pdf",
           "status": 201,
-          "documentId": "cmxu2834b006stswrb57adwmm",
+          "documentId": "cmxuh42f00096tsitn0xdwnbq",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu2834i0070tswr260ezn2z",
+          "documentId": "cmxuh42fc009itsitikqscocd",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu28344006ktswr0zqxtnwu",
+          "documentId": "cmxuh42ep008utsit05qjc2v3",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2834b006stswrb57adwmm",
+          "documentId": "cmxuh42f00096tsitn0xdwnbq",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2834i0070tswr260ezn2z",
+          "documentId": "cmxuh42fc009itsitikqscocd",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -966,11 +966,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu2834z007ctswr5pr1pb44",
+        "reportId": "cmxuh42g100a2tsitkqghkrkh",
         "overallStatus": "PASSED",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -1043,41 +1043,41 @@
       "id": "APP-ID-MISMATCH",
       "category": "incorrect-student-information",
       "title": "Language certificate candidate does not match the degree and transcript identity",
-      "applicationId": "cmxu28357007ktswrb5mg08nf",
-      "applicationNumber": "APP-20261219-676ECF",
+      "applicationId": "cmxuh42gb00aatsit94fzrl98",
+      "applicationNumber": "APP-20261219-57FF24",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu2835c007otswrfmfzfcxw",
+          "documentId": "cmxuh42gf00aetsit7276cgji",
           "error": null
         },
         {
           "filename": "TRN-EVAL-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu2835j007wtswrsm7l16jk",
+          "documentId": "cmxuh42go00aqtsitkq5xtmhw",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IDMISMATCH-01.pdf",
           "status": 201,
-          "documentId": "cmxu2835r0084tswrf6hpfmnj",
+          "documentId": "cmxuh42gy00b2tsitn3wy0hfw",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu2835c007otswrfmfzfcxw",
+          "documentId": "cmxuh42gf00aetsit7276cgji",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2835j007wtswrsm7l16jk",
+          "documentId": "cmxuh42go00aqtsitkq5xtmhw",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2835r0084tswrf6hpfmnj",
+          "documentId": "cmxuh42gy00b2tsitn3wy0hfw",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -1085,11 +1085,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu28367008gtswrdhmn9wcn",
+        "reportId": "cmxuh42hp00bmtsit28u9ovwr",
         "overallStatus": "NEEDS_REVIEW",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -1105,7 +1105,7 @@
           {
             "checkName": "applicant-identity-consistency",
             "status": "NEEDS_REVIEW",
-            "explanation": "Inconsistent applicant identity details detected across documents: name mismatch (LANGUAGE_CERTIFICATE: \"Morgan Fixture\nDate of Birth\"; TRANSCRIPT: \"Jordan Synthetic\nDate of Birth\"; DEGREE_CERTIFICATE: \"Jordan Synthetic\nDate of Birth\") and date-of-birth mismatch (LANGUAGE_CERTIFICATE: 1997-11-30; TRANSCRIPT: 1998-09-20; DEGREE_CERTIFICATE: 1998-09-20). Manual reviewer verification is required.",
+            "explanation": "Inconsistent applicant identity details detected across documents: name mismatch (LANGUAGE_CERTIFICATE: \"Morgan Fixture\"; TRANSCRIPT: \"Jordan Synthetic\"; DEGREE_CERTIFICATE: \"Jordan Synthetic\") and date-of-birth mismatch (LANGUAGE_CERTIFICATE: 1997-11-30; TRANSCRIPT: 1998-09-20; DEGREE_CERTIFICATE: 1998-09-20). Manual reviewer verification is required.",
             "citationCount": 0,
             "sourceDocumentReferenceCount": 3,
             "evidenceComplete": true
@@ -1157,7 +1157,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu2836a008ktswrtmuodkdj",
+      "documentRequestId": "cmxuh42hs00bqtsituhxyknrv",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -1169,41 +1169,41 @@
       "id": "APP-EXPIRED-LANG",
       "category": "expired-language-certificate",
       "title": "Language certificate older than the 24-month validity window",
-      "applicationId": "cmxu2836g008stswrtxhalhoz",
-      "applicationNumber": "APP-20261219-73D97A",
+      "applicationId": "cmxuh42hy00bytsitoi61397o",
+      "applicationNumber": "APP-20261219-4D301C",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu2836k008wtswrb4zsghbq",
+          "documentId": "cmxuh42i200c2tsitvjgq4yjw",
           "error": null
         },
         {
           "filename": "TRN-EVAL-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu2836r0094tswru7jol7im",
+          "documentId": "cmxuh42ib00cetsit5gt2wmjy",
           "error": null
         },
         {
           "filename": "LNG-EVAL-EXPIRED-01.pdf",
           "status": 201,
-          "documentId": "cmxu2836y009ctswr7hcdjgbp",
+          "documentId": "cmxuh42in00cqtsit5xeekz01",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu2836k008wtswrb4zsghbq",
+          "documentId": "cmxuh42i200c2tsitvjgq4yjw",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2836r0094tswru7jol7im",
+          "documentId": "cmxuh42ib00cetsit5gt2wmjy",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2836y009ctswr7hcdjgbp",
+          "documentId": "cmxuh42in00cqtsit5xeekz01",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -1211,11 +1211,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu2837e009otswrguzjn4ge",
+        "reportId": "cmxuh42je00datsitvg089qnu",
         "overallStatus": "FAILED",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -1283,7 +1283,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu2837i009stswrv4gdpr0a",
+      "documentRequestId": "cmxuh42ji00detsit7km5t3sv",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -1295,41 +1295,41 @@
       "id": "APP-LOW-SCORE",
       "category": "invalid-language-score",
       "title": "IELTS score below the synthetic minimum",
-      "applicationId": "cmxu2837n00a0tswrlf57667e",
-      "applicationNumber": "APP-20261219-F3C7B8",
+      "applicationId": "cmxuh42jp00dmtsits3onhwsy",
+      "applicationNumber": "APP-20261219-98700A",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu2837r00a4tswre04udglr",
+          "documentId": "cmxuh42jt00dqtsitvz49101t",
           "error": null
         },
         {
           "filename": "TRN-EVAL-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu2837z00actswrfanuh0cz",
+          "documentId": "cmxuh42k200e2tsit2jbnalx3",
           "error": null
         },
         {
           "filename": "LNG-EVAL-LOWSCORE-01.pdf",
           "status": 201,
-          "documentId": "cmxu2838800aktswr5cm0wht1",
+          "documentId": "cmxuh42kc00eetsit060qwjoz",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu2837r00a4tswre04udglr",
+          "documentId": "cmxuh42jt00dqtsitvz49101t",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2837z00actswrfanuh0cz",
+          "documentId": "cmxuh42k200e2tsit2jbnalx3",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2838800aktswr5cm0wht1",
+          "documentId": "cmxuh42kc00eetsit060qwjoz",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -1337,11 +1337,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu2838q00awtswr14aq991e",
+        "reportId": "cmxuh42l000eytsit0vnxzcuj",
         "overallStatus": "FAILED",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -1402,7 +1402,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu2838t00b0tswrwz09jnyq",
+      "documentRequestId": "cmxuh42l400f2tsiteb2qwm1h",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -1414,41 +1414,41 @@
       "id": "APP-BAD-CERT-ID",
       "category": "missing-certificate-identifier",
       "title": "Language certificate with an invalid identifier",
-      "applicationId": "cmxu2839000b8tswrisy5wq17",
-      "applicationNumber": "APP-20261219-AF8241",
+      "applicationId": "cmxuh42l900fatsit0qxjdlsc",
+      "applicationNumber": "APP-20261219-EAD297",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu2839400bctswrmqv106ss",
+          "documentId": "cmxuh42le00fetsitux8rmwxo",
           "error": null
         },
         {
           "filename": "TRN-EVAL-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu2839c00bktswrxao2hjfe",
+          "documentId": "cmxuh42lo00fqtsitccukm432",
           "error": null
         },
         {
           "filename": "LNG-EVAL-BADID-01.pdf",
           "status": 201,
-          "documentId": "cmxu2839l00bstswry1l87sng",
+          "documentId": "cmxuh42m000g2tsit7j692be8",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu2839400bctswrmqv106ss",
+          "documentId": "cmxuh42le00fetsitux8rmwxo",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2839c00bktswrxao2hjfe",
+          "documentId": "cmxuh42lo00fqtsitccukm432",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu2839l00bstswry1l87sng",
+          "documentId": "cmxuh42m000g2tsit7j692be8",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -1456,11 +1456,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu283a200c4tswr71nvvcfy",
+        "reportId": "cmxuh42mq00gmtsitys9wzhs6",
         "overallStatus": "PASSED",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -1528,7 +1528,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu283a500c8tswr3mons291",
+      "documentRequestId": "cmxuh42mv00gqtsitd956jwah",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -1540,41 +1540,41 @@
       "id": "APP-GPA-BAND",
       "category": "manual-review",
       "title": "GPA in the manual-review band",
-      "applicationId": "cmxu283ab00cgtswr896wpjq6",
-      "applicationNumber": "APP-20261219-BD9A45",
+      "applicationId": "cmxuh42n100gytsitk7xt2eeu",
+      "applicationNumber": "APP-20261219-A56FFA",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu283af00cktswrh48czbkv",
+          "documentId": "cmxuh42n600h2tsitsjynvs61",
           "error": null
         },
         {
           "filename": "TRN-EVAL-GPA-BAND-01.pdf",
           "status": 201,
-          "documentId": "cmxu283am00cstswraj9f85k1",
+          "documentId": "cmxuh42ni00hetsitr7g3q23u",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu283aw00d0tswr6bma2b2c",
+          "documentId": "cmxuh42nu00hqtsityuk0xeap",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu283af00cktswrh48czbkv",
+          "documentId": "cmxuh42n600h2tsitsjynvs61",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu283am00cstswraj9f85k1",
+          "documentId": "cmxuh42ni00hetsitr7g3q23u",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu283aw00d0tswr6bma2b2c",
+          "documentId": "cmxuh42nu00hqtsityuk0xeap",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -1582,11 +1582,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu283bc00dctswr0xq4qmnf",
+        "reportId": "cmxuh42oq00iatsit7h7r0aee",
         "overallStatus": "NEEDS_REVIEW",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -1659,41 +1659,41 @@
       "id": "APP-NOSCORE",
       "category": "manual-review",
       "title": "Language certificate missing a test score",
-      "applicationId": "cmxu283bl00dktswriv5jkdc0",
-      "applicationNumber": "APP-20261219-CB8992",
+      "applicationId": "cmxuh42p100iitsitsrs0r3c3",
+      "applicationNumber": "APP-20261219-C316D4",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu283bp00dotswr27d5f6ie",
+          "documentId": "cmxuh42p600imtsitfyduprkh",
           "error": null
         },
         {
           "filename": "TRN-EVAL-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu283bv00dwtswrs7fgov5u",
+          "documentId": "cmxuh42pi00iytsit3buu2jui",
           "error": null
         },
         {
           "filename": "LNG-EVAL-NOSCORE-01.pdf",
           "status": 201,
-          "documentId": "cmxu283c300e4tswrc9418l0y",
+          "documentId": "cmxuh42pu00jatsitgu0q2ge1",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu283bp00dotswr27d5f6ie",
+          "documentId": "cmxuh42p600imtsitfyduprkh",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu283bv00dwtswrs7fgov5u",
+          "documentId": "cmxuh42pi00iytsit3buu2jui",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu283c300e4tswrc9418l0y",
+          "documentId": "cmxuh42pu00jatsitgu0q2ge1",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -1701,11 +1701,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu283cj00egtswr0polpusm",
+        "reportId": "cmxuh42qn00jutsitx7igxysf",
         "overallStatus": "NEEDS_REVIEW",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -1766,7 +1766,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu283cn00ektswrijq5t478",
+      "documentRequestId": "cmxuh42qr00jytsitvsytp11s",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -1778,41 +1778,41 @@
       "id": "APP-POOR-OCR",
       "category": "manual-review",
       "title": "Poor-quality scanned transcript requiring OCR review",
-      "applicationId": "cmxu283cs00estswrsw7stj6l",
-      "applicationNumber": "APP-20261219-8944AB",
+      "applicationId": "cmxuh42qy00k6tsityugw9txq",
+      "applicationNumber": "APP-20261219-9EA4EC",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu283cw00ewtswr6bsahp7n",
+          "documentId": "cmxuh42r200katsit3r8np5pb",
           "error": null
         },
         {
           "filename": "TRN-EDGE-POOR-01.png",
           "status": 201,
-          "documentId": "cmxu283d400f4tswrakumh3fv",
+          "documentId": "cmxuh42rc00kmtsitzt1ohjxd",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu283nd00fctswrhgtr2tvb",
+          "documentId": "cmxuh43bb00kytsitht25odri",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu283cw00ewtswr6bsahp7n",
+          "documentId": "cmxuh42r200katsit3r8np5pb",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu283d400f4tswrakumh3fv",
+          "documentId": "cmxuh42rc00kmtsitzt1ohjxd",
           "status": "LOW_CONFIDENCE",
           "failureReason": "OCR confidence (0.27) is below the required threshold (0.65)"
         },
         {
-          "documentId": "cmxu283nd00fctswrhgtr2tvb",
+          "documentId": "cmxuh43bb00kytsitht25odri",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -1820,11 +1820,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu283o900fotswr0wydhds6",
+        "reportId": "cmxuh43cd00litsitqary4ar9",
         "overallStatus": "NEEDS_REVIEW",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -1885,7 +1885,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu283oe00fstswr4p5l28ym",
+      "documentRequestId": "cmxuh43ci00lmtsit3stz8vc0",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -1897,30 +1897,30 @@
       "id": "APP-MISSING-LANGUAGE",
       "category": "resubmission",
       "title": "Application missing the required language certificate",
-      "applicationId": "cmxu283oo00g0tswra1b2fvyr",
-      "applicationNumber": "APP-20261219-304BB0",
+      "applicationId": "cmxuh43co00lutsitr2ptm7mz",
+      "applicationNumber": "APP-20261219-483528",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu283ou00g4tswrmgbxbdg8",
+          "documentId": "cmxuh43cs00lytsitg28xdgck",
           "error": null
         },
         {
           "filename": "TRN-EVAL-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu283p500gctswr5r56arr0",
+          "documentId": "cmxuh43d200matsitz9jlkufm",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu283ou00g4tswrmgbxbdg8",
+          "documentId": "cmxuh43cs00lytsitg28xdgck",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu283p500gctswr5r56arr0",
+          "documentId": "cmxuh43d200matsitz9jlkufm",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -1928,11 +1928,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu283pn00gotswrfu8pk93g",
+        "reportId": "cmxuh43e000mutsit4egwjdgw",
         "overallStatus": "FAILED",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -1993,7 +1993,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu283pr00gstswrjwbdxvms",
+      "documentRequestId": "cmxuh43e400mytsitmquw6hht",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -2005,30 +2005,30 @@
       "id": "APP-MISSING-TRANSCRIPT",
       "category": "resubmission",
       "title": "Application missing the required academic transcript",
-      "applicationId": "cmxu283pw00h0tswresin9vcc",
-      "applicationNumber": "APP-20261219-C7FB04",
+      "applicationId": "cmxuh43ea00n6tsit27f5ufyf",
+      "applicationNumber": "APP-20261219-133AA2",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu283q000h4tswr4cv3oueg",
+          "documentId": "cmxuh43ee00natsit43ybtzsb",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu283q800hctswr8kazdulc",
+          "documentId": "cmxuh43en00nmtsitta4mj7cs",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu283q000h4tswr4cv3oueg",
+          "documentId": "cmxuh43ee00natsit43ybtzsb",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu283q800hctswr8kazdulc",
+          "documentId": "cmxuh43en00nmtsitta4mj7cs",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -2036,11 +2036,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu283qo00hotswr9kipa061",
+        "reportId": "cmxuh43fc00o6tsitsl7cg9xm",
         "overallStatus": "FAILED",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -2108,7 +2108,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu283qr00hstswrnscqxic9",
+      "documentRequestId": "cmxuh43fg00oatsit5hsaxa7o",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -2120,41 +2120,41 @@
       "id": "APP-CORRUPT-TRANSCRIPT",
       "category": "resubmission",
       "title": "Corrupt transcript upload",
-      "applicationId": "cmxu283qx00i0tswr5qrlhwnv",
-      "applicationNumber": "APP-20261219-CC89F6",
+      "applicationId": "cmxuh43fm00oitsit4od2mpc0",
+      "applicationNumber": "APP-20261219-4F18A8",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu283r000i4tswr6logb47b",
+          "documentId": "cmxuh43fq00omtsitbvlft0kv",
           "error": null
         },
         {
           "filename": "INV-CORRUPT-PDF-01.pdf",
           "status": 201,
-          "documentId": "cmxu283r800ictswrsu0amzs6",
+          "documentId": "cmxuh43g000oytsitxo2em3fs",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu283rh00iktswrcmbvy60l",
+          "documentId": "cmxuh43ga00patsit4dm6uz3b",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu283r000i4tswr6logb47b",
+          "documentId": "cmxuh43fq00omtsitbvlft0kv",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu283r800ictswrsu0amzs6",
+          "documentId": "cmxuh43g000oytsitxo2em3fs",
           "status": "FAILED",
           "failureReason": "Unreadable or corrupted PDF file: Invalid PDF structure"
         },
         {
-          "documentId": "cmxu283rh00iktswrcmbvy60l",
+          "documentId": "cmxuh43ga00patsit4dm6uz3b",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -2162,11 +2162,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu283ry00iwtswr38mentue",
+        "reportId": "cmxuh43h400q2tsit4rzt8v9e",
         "overallStatus": "NEEDS_REVIEW",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -2227,7 +2227,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu283s100j0tswr179s3ofk",
+      "documentRequestId": "cmxuh43h800q6tsitorm143va",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,
@@ -2239,41 +2239,41 @@
       "id": "APP-SCANNED-TRANSCRIPT",
       "category": "resubmission",
       "title": "Scanned transcript PDF without embedded text",
-      "applicationId": "cmxu283s700j8tswrx59pnvt4",
-      "applicationNumber": "APP-20261219-0D8E86",
+      "applicationId": "cmxuh43he00qetsit8e7fh2ee",
+      "applicationNumber": "APP-20261219-2CC0C0",
       "uploadOutcomes": [
         {
           "filename": "synthetic-degree.pdf",
           "status": 201,
-          "documentId": "cmxu283sa00jctswra3059ifo",
+          "documentId": "cmxuh43hi00qitsit48p54fkv",
           "error": null
         },
         {
           "filename": "TRN-EDGE-SCANPDF-01.pdf",
           "status": 201,
-          "documentId": "cmxu283si00jktswr9fx85sjv",
+          "documentId": "cmxuh43hr00qutsitgnolytf3",
           "error": null
         },
         {
           "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
           "status": 201,
-          "documentId": "cmxu283sq00jstswrmp1imavk",
+          "documentId": "cmxuh43i100r6tsitpn50c6ll",
           "error": null
         }
       ],
       "extractionOutcomes": [
         {
-          "documentId": "cmxu283sa00jctswra3059ifo",
+          "documentId": "cmxuh43hi00qitsit48p54fkv",
           "status": "COMPLETED",
           "failureReason": null
         },
         {
-          "documentId": "cmxu283si00jktswr9fx85sjv",
+          "documentId": "cmxuh43hr00qutsitgnolytf3",
           "status": "FAILED",
           "failureReason": "OCR extraction failed: Scanned PDF OCR requires rasterizing PDF pages to images before passing to local tesseract CLI"
         },
         {
-          "documentId": "cmxu283sq00jstswrmp1imavk",
+          "documentId": "cmxuh43i100r6tsitpn50c6ll",
           "status": "COMPLETED",
           "failureReason": null
         }
@@ -2281,11 +2281,11 @@
       "submittedStatus": "SUBMITTED",
       "statusAfterVerification": "UNDER_REVIEW",
       "httpVerification": {
-        "status": 503,
-        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+        "status": 200,
+        "error": null
       },
       "report": {
-        "reportId": "cmxu283t600k4tswr59lyxs6w",
+        "reportId": "cmxuh43it00rytsitmfc7gunl",
         "overallStatus": "NEEDS_REVIEW",
         "authenticityClaimed": false,
         "autoDecisionApplied": false,
@@ -2346,7 +2346,7 @@
       ],
       "overallMatch": true,
       "autoRequestsBeforeReviewer": 0,
-      "documentRequestId": "cmxu283ta00k8tswrerfk4f5x",
+      "documentRequestId": "cmxuh43ix00s2tsityqsvucia",
       "correctionId": null,
       "correctionPersisted": null,
       "decision": null,

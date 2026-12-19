@@ -37,8 +37,8 @@ export function AdminDashboardPage() {
         <p className="panel__eyebrow">Administration</p>
         <h2 id="admin-dashboard-heading">Platform overview</h2>
         <p>
-          Manage users, document types, verification rules and reference metadata. No AI/RAG
-          features are enabled in this Phase 2 panel.
+          Manage users, document types, verification rules, and reference sources used by
+          admissions review.
         </p>
 
         <div className="status-grid">

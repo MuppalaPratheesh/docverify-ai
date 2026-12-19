@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import type { UserRole } from '../types/auth';
+import { isLogoutRedirect } from '../utils/navigation';
 
 type ProtectedRouteProps = {
   roles?: UserRole[];
@@ -21,7 +22,13 @@ export function ProtectedRoute({ roles }: ProtectedRouteProps) {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={isLogoutRedirect() ? {} : { from: location.pathname }}
+      />
+    );
   }
 
   if (roles && !roles.includes(user.role)) {

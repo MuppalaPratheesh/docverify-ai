@@ -1,6 +1,6 @@
 # Phase 4 verification accuracy evaluation
 
-Generated at: 2026-12-19T06:52:29.906Z
+Generated at: 2026-12-19T13:49:17.151Z
 
 This report contains measured results from the existing DocVerify AI workflow. Verification rules were not changed.
 
@@ -9,16 +9,16 @@ This report contains measured results from the existing DocVerify AI workflow. V
 - Submission path: application create, document upload, extraction, submit, reviewer open
 - Live HTTP verification: `POST /api/reviewer/applications/:id/verify`
 - Measured verification persistence: `RagVerificationService.verifyApplication`
-- Live retrieval available: no
-- Live retrieval error: Embedding provider is set to "stub". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings.
+- Live retrieval available: yes
+
 - Layer B ingested chunks: 4
-- Live admin ingest HTTP status: 503
-- Live admin ingest error: Embedding provider is set to "stub". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings.
+- Live admin ingest HTTP status: 201
+
 - Scenarios scored: 17
 
 ## Limitations
 
-- Live knowledge-base retrieval was unavailable: Embedding provider is set to "stub". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings.
+- Live knowledge-base retrieval succeeded.
 - Measured rule execution used Layer B lexical retrieval because live embeddings are required for the default verification service.
 - AiService still records stub prompt metadata; check statuses come from the deterministic verification engine.
 - Document requests are reviewer-initiated. Automatic request generation is measured and expected to be absent unless the product creates them.
@@ -72,20 +72,20 @@ Formulas: `scripts/evaluation/VERIFICATION_METRICS.md`.
 
 | Scenario | Category | Expected overall | Actual overall | HTTP verify | Status after verification | Request | Decision |
 |---|---|---|---|---|---|---|---|
-| APP-OK-TRANSCRIPT | correct-transcript | PASSED | PASSED | 503 | UNDER_REVIEW | none | APPROVED |
-| APP-GPA-LOW | incorrect-transcript | FAILED | FAILED | 503 | UNDER_REVIEW | none | APPROVED |
-| APP-NOGRADES | missing-transcript-fields | NEEDS_REVIEW | NEEDS_REVIEW | 503 | UNDER_REVIEW | created | none |
-| APP-INCOMPLETE-TRANSCRIPT | missing-transcript-fields | NEEDS_REVIEW | NEEDS_REVIEW | 503 | UNDER_REVIEW | created | none |
-| APP-NONAME | missing-transcript-fields | NEEDS_REVIEW | PASSED | 503 | UNDER_REVIEW | created | none |
-| APP-INCONSISTENT-MARKS | invalid-grades | PASSED | PASSED | 503 | UNDER_REVIEW | none | APPROVED |
-| APP-ID-MISMATCH | incorrect-student-information | NEEDS_REVIEW | NEEDS_REVIEW | 503 | UNDER_REVIEW | created | none |
-| APP-EXPIRED-LANG | expired-language-certificate | FAILED | FAILED | 503 | UNDER_REVIEW | created | none |
-| APP-LOW-SCORE | invalid-language-score | FAILED | FAILED | 503 | UNDER_REVIEW | created | none |
-| APP-BAD-CERT-ID | missing-certificate-identifier | PASSED | PASSED | 503 | UNDER_REVIEW | created | none |
-| APP-GPA-BAND | manual-review | NEEDS_REVIEW | NEEDS_REVIEW | 503 | UNDER_REVIEW | none | APPROVED |
-| APP-NOSCORE | manual-review | NEEDS_REVIEW | NEEDS_REVIEW | 503 | UNDER_REVIEW | created | none |
-| APP-POOR-OCR | manual-review | NEEDS_REVIEW | NEEDS_REVIEW | 503 | UNDER_REVIEW | created | none |
-| APP-MISSING-LANGUAGE | resubmission | FAILED | FAILED | 503 | UNDER_REVIEW | created | none |
-| APP-MISSING-TRANSCRIPT | resubmission | FAILED | FAILED | 503 | UNDER_REVIEW | created | none |
-| APP-CORRUPT-TRANSCRIPT | resubmission | NEEDS_REVIEW | NEEDS_REVIEW | 503 | UNDER_REVIEW | created | none |
-| APP-SCANNED-TRANSCRIPT | resubmission | NEEDS_REVIEW | NEEDS_REVIEW | 503 | UNDER_REVIEW | created | none |
+| APP-OK-TRANSCRIPT | correct-transcript | PASSED | PASSED | 200 | UNDER_REVIEW | none | APPROVED |
+| APP-GPA-LOW | incorrect-transcript | FAILED | FAILED | 200 | UNDER_REVIEW | none | APPROVED |
+| APP-NOGRADES | missing-transcript-fields | NEEDS_REVIEW | NEEDS_REVIEW | 200 | UNDER_REVIEW | created | none |
+| APP-INCOMPLETE-TRANSCRIPT | missing-transcript-fields | NEEDS_REVIEW | NEEDS_REVIEW | 200 | UNDER_REVIEW | created | none |
+| APP-NONAME | missing-transcript-fields | NEEDS_REVIEW | PASSED | 200 | UNDER_REVIEW | created | none |
+| APP-INCONSISTENT-MARKS | invalid-grades | PASSED | PASSED | 200 | UNDER_REVIEW | none | APPROVED |
+| APP-ID-MISMATCH | incorrect-student-information | NEEDS_REVIEW | NEEDS_REVIEW | 200 | UNDER_REVIEW | created | none |
+| APP-EXPIRED-LANG | expired-language-certificate | FAILED | FAILED | 200 | UNDER_REVIEW | created | none |
+| APP-LOW-SCORE | invalid-language-score | FAILED | FAILED | 200 | UNDER_REVIEW | created | none |
+| APP-BAD-CERT-ID | missing-certificate-identifier | PASSED | PASSED | 200 | UNDER_REVIEW | created | none |
+| APP-GPA-BAND | manual-review | NEEDS_REVIEW | NEEDS_REVIEW | 200 | UNDER_REVIEW | none | APPROVED |
+| APP-NOSCORE | manual-review | NEEDS_REVIEW | NEEDS_REVIEW | 200 | UNDER_REVIEW | created | none |
+| APP-POOR-OCR | manual-review | NEEDS_REVIEW | NEEDS_REVIEW | 200 | UNDER_REVIEW | created | none |
+| APP-MISSING-LANGUAGE | resubmission | FAILED | FAILED | 200 | UNDER_REVIEW | created | none |
+| APP-MISSING-TRANSCRIPT | resubmission | FAILED | FAILED | 200 | UNDER_REVIEW | created | none |
+| APP-CORRUPT-TRANSCRIPT | resubmission | NEEDS_REVIEW | NEEDS_REVIEW | 200 | UNDER_REVIEW | created | none |
+| APP-SCANNED-TRANSCRIPT | resubmission | NEEDS_REVIEW | NEEDS_REVIEW | 200 | UNDER_REVIEW | created | none |

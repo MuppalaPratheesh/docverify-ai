@@ -53,7 +53,7 @@ export function normalizePersonName(name: string): string {
 
 export function parseDocumentFields(text: string): ParsedDocumentFields {
   const applicantNameMatch =
-    /(?:Applicant Name|Candidate Name|Student Name|Full Name|Candidate|Awarded to)\s*[:-]?\s*([A-Z][A-Za-z'-]+(?:\s+[A-Z][A-Za-z'-]+){1,4})/i.exec(
+    /(?:Applicant Name|Candidate Name|Student Name|Full Name|Candidate|Awarded to)\s*[:-]?[ \t]*([A-Z][A-Za-z'-]+(?:[ \t]+[A-Z][A-Za-z'-]+){1,4})/i.exec(
       text,
     );
 

@@ -1,4 +1,5 @@
-import { apiRequest } from './api';
+import { getApiBaseUrl } from '../config/env';
+import { ApiError, apiRequest } from './api';
 import type { UserRole } from '../types/auth';
 import type {
   AdminAuditLog,
@@ -109,6 +110,28 @@ export function createAdminReferenceSource(payload: {
     '/admin/reference-sources',
     { method: 'POST', body: payload },
   );
+}
+
+export async function ingestAdminReferenceSource(id: string, content: string) {
+  const formData = new FormData();
+  formData.append('content', content);
+  const response = await fetch(`${getApiBaseUrl()}/admin/reference-sources/${id}/ingest`, {
+    method: 'POST',
+    credentials: 'include',
+    body: formData,
+  });
+
+  const payload = (await response.json()) as {
+    success?: boolean;
+    data?: { ingestion: { chunkCount: number } };
+    error?: { message?: string };
+  };
+
+  if (!response.ok || !payload.data) {
+    throw new ApiError(payload.error?.message ?? 'Unable to ingest reference source', response.status);
+  }
+
+  return { success: true as const, data: payload.data };
 }
 
 export function updateAdminReferenceSource(

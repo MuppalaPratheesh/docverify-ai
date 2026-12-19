@@ -29,6 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       body: { email, password },
     });
     setUser(response.data.user);
+    return response.data.user;
   }, []);
 
   const register = useCallback(async (name: string, email: string, password: string) => {

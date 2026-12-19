@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import type { UserRole } from '../types/auth';
 import { ApiError } from '../lib/api';
+import { beginLogoutRedirect, clearLogoutRedirect } from '../utils/navigation';
 
 type NavItem = {
   to: string;
@@ -12,7 +13,7 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { to: '/', label: 'Dashboard', end: true },
+  { to: '/', label: 'Dashboard', end: true, roles: ['APPLICANT'] },
   {
     to: '/applications',
     label: 'Applications',
@@ -61,6 +62,19 @@ const navItems: NavItem[] = [
 ];
 
 function pageTitle(pathname: string, items: NavItem[]): string {
+  if (pathname === '/applications/new') {
+    return 'New application';
+  }
+  if (/^\/applications\/[^/]+$/.test(pathname)) {
+    return 'Application';
+  }
+  if (/^\/reviewer\/applications\/[^/]+$/.test(pathname)) {
+    return 'Application review';
+  }
+  if (pathname === '/documents') {
+    return 'Documents';
+  }
+
   const match = items.find((item) =>
     item.end ? pathname === item.to : pathname.startsWith(item.to),
   );
@@ -87,9 +101,11 @@ export function AppLayout() {
   async function handleLogout() {
     setLogoutError(null);
     try {
+      beginLogoutRedirect();
       await logout();
-      navigate('/login', { replace: true });
+      navigate('/login', { replace: true, state: {} });
     } catch (error) {
+      clearLogoutRedirect();
       setLogoutError(error instanceof ApiError ? error.message : 'Logout failed');
     }
   }
@@ -140,7 +156,7 @@ export function AppLayout() {
               {logoutError ? <span className="sidebar-error">{logoutError}</span> : null}
             </div>
           ) : (
-            <span>MIT 5.2 · Phase 2 Core Platform</span>
+            <span>Academic document verification</span>
           )}
         </div>
       </aside>

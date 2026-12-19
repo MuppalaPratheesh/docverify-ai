@@ -1,7 +1,7 @@
 # Synthetic University Graduate Admissions Verification Policy (v1.0.0)
 
 > NOTICE: This is a strictly synthetic reference document created solely for
-> DocVerify AI Phase 3 development and automated testing. It does not represent
+> DocVerify AI development and automated testing. It does not represent
 > any real university policy.
 
 ## Degree Certificate Requirements

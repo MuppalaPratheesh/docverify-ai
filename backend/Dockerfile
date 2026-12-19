@@ -36,7 +36,7 @@ ENV NODE_ENV=production \
     AI_PROMPTS_DIR=/app/prompts
 
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends openssl ca-certificates curl \
+  && apt-get install -y --no-install-recommends openssl ca-certificates curl tesseract-ocr tesseract-ocr-eng \
   && rm -rf /var/lib/apt/lists/* \
   && groupadd --system --gid 1001 docverify \
   && useradd --system --uid 1001 --gid docverify --create-home docverify
@@ -46,6 +46,7 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/prisma ./prisma
 COPY prompts ./prompts
+COPY data ./data
 COPY docker-entrypoint.sh /app/docker-entrypoint.sh
 
 RUN chmod +x /app/docker-entrypoint.sh \

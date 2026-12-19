@@ -12,6 +12,7 @@ Related Phase 4 documents:
 - [`evaluation-metrics.md`](evaluation-metrics.md) — metric definitions and formulas
 - [`test-strategy.md`](test-strategy.md) — unit, integration, API, and end-to-end requirements plus the coverage matrix
 - [`dataset-design.md`](dataset-design.md) — transcript, language-certificate, and supporting dataset requirements
+- [`evaluation-report.md`](evaluation-report.md) — measured Member 1 evaluation results and outstanding tasks
 
 Reproducible configuration lives in `backend/evaluation/phase4.config.json`. The gold-label manifest is `backend/evaluation/gold-labels.v1.json`.
 
