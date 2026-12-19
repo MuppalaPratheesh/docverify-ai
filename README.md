@@ -352,6 +352,7 @@ Phase 4 defines how US-01 through US-10 are evaluated. It does not publish measu
 | [`docs/phase-4/evaluation-metrics.md`](docs/phase-4/evaluation-metrics.md) | Functional and AI-quality metric definitions and formulas |
 | [`docs/phase-4/test-strategy.md`](docs/phase-4/test-strategy.md) | Unit, integration, API, E2E requirements and US-01–US-10 coverage matrix |
 | [`docs/phase-4/dataset-design.md`](docs/phase-4/dataset-design.md) | Transcript, language-certificate, and supporting dataset design |
+| [`docs/phase-4/prompt-optimization.md`](docs/phase-4/prompt-optimization.md) | Prompt comparison method, measured A/B/C results, and recommendations |
 
 Configuration and gold labels (expected values, not measured results):
 
@@ -366,6 +367,8 @@ Measured OCR, extraction, and classification results are produced by `npm run ev
 Measured verification accuracy for US-05 through US-08 is produced by `npm run eval:phase4:verification`. That runner submits synthetic applications, extracts documents, runs verification, records reviewer corrections, document requests, and decisions, then writes `reports/phase-4/verification-accuracy-summary.md`. Metric tests: `npm run test:evaluation`. Formulas: [`scripts/evaluation/METRICS.md`](scripts/evaluation/METRICS.md) and [`scripts/evaluation/VERIFICATION_METRICS.md`](scripts/evaluation/VERIFICATION_METRICS.md).
 
 Measured US-10 RAG Q&A results are produced by `npm run eval:phase4:rag`. That runner ingests the synthetic policy and evaluation procedure sources through `KnowledgeBaseService`, asks the gold questions through `ReviewerQaService`, and writes actual retrieval and answer outputs to `reports/phase-4/rag-evaluation/`. Formulas: [`scripts/evaluation/RAG_METRICS.md`](scripts/evaluation/RAG_METRICS.md).
+
+Measured prompt-comparison results for baseline, optimized, and strict templates are produced by `npm run eval:phase4:prompts`. That runner keeps `backend/prompts/` unmodified, evaluates A/B/C on the same held-out synthetic inputs, and writes `reports/phase-4/prompt-comparison/`. If the local OpenAI-compatible endpoint is unavailable, the configurations are marked not evaluated. Method and measured results: [`docs/phase-4/prompt-optimization.md`](docs/phase-4/prompt-optimization.md).
 
 ---
 
@@ -384,6 +387,7 @@ Measured US-10 RAG Q&A results are produced by `npm run eval:phase4:rag`. That r
 | [`docs/reviewer.md`](docs/reviewer.md) | Reviewer flows |
 | [`docs/admin.md`](docs/admin.md) | Admin panel |
 | [`docs/phase-4/evaluation-plan.md`](docs/phase-4/evaluation-plan.md) | Phase 4 Member 1 evaluation plan |
+| [`docs/phase-4/prompt-optimization.md`](docs/phase-4/prompt-optimization.md) | Phase 4 prompt optimization and comparative evaluation |
 
 ---
 
