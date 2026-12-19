@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { config as loadDotenv } from 'dotenv';
+import { applyTestSeedIdentity } from './applyTestSeedIdentity';
 
 /**
  * Runs before test modules import the app so DATABASE_URL / NODE_ENV are correct.
@@ -36,6 +37,9 @@ for (const [key, value] of Object.entries(preset)) {
     process.env[key] = value;
   }
 }
+
+// Development seed identities must not override the isolated test accounts.
+applyTestSeedIdentity(backendRoot);
 
 if (!process.env.DATABASE_URL || !process.env.DATABASE_URL.includes('docverify_test')) {
   process.env.DATABASE_URL =

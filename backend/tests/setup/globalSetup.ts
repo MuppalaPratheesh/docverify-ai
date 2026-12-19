@@ -2,6 +2,7 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { config as loadDotenv } from 'dotenv';
+import { applyTestSeedIdentity } from './applyTestSeedIdentity';
 import { seedTestDatabase } from './seedTestDatabase';
 
 const backendRoot = path.resolve(__dirname, '../..');
@@ -13,6 +14,8 @@ loadDotenv({ path: envTestPath, override: false });
 if (presetDatabaseUrl) {
   process.env.DATABASE_URL = presetDatabaseUrl;
 }
+
+applyTestSeedIdentity(backendRoot);
 
 process.env.NODE_ENV = 'test';
 

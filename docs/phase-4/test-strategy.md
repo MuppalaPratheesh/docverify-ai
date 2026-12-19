@@ -1,6 +1,6 @@
 # Phase 4 Test Strategy — DocVerify AI (Member 1)
 
-This strategy defines unit, integration, API, and end-to-end testing requirements for US-01 through US-10. It maps current automated coverage and remaining gaps. It does not change Phase 1–3 product behaviour.
+This strategy defines unit, integration, API, and end-to-end testing requirements for US-01 through US-10. It maps automated coverage and records the measured Phase 4 Jest results. It does not change Phase 1–3 product behaviour.
 
 Commands and environment defaults are also listed in `backend/evaluation/phase4.config.json`.
 
@@ -10,7 +10,7 @@ Commands and environment defaults are also listed in `backend/evaluation/phase4.
 
 1. Keep the existing Jest + Supertest backend suite as the automated functional baseline.
 2. Require API-level checks for every Member 1 story, including Phase 3 routes that are only partly covered today.
-3. Define a manual end-to-end UI procedure because the frontend has no component or browser test runner.
+3. Provide automated API E2E coverage for the critical academic workflow, and keep the manual UI walkthrough because the frontend has no component or browser test runner.
 4. Keep CI offline: stub AI, stub embeddings, disabled OCR, PostgreSQL service, no live keys.
 5. Separate “test passed” from “AI quality metric measured”.
 
@@ -35,7 +35,7 @@ Required unit coverage:
 | Prompt registry | Load five templates, render variables, reject unknown versions, hide API keys |
 | JSON contracts | Prompt schema, verification check shape, strict Phase 3 validators |
 | Extraction | Digital PDF success for the three document types; OCR delegation; `LOW_CONFIDENCE`; honest `FAILED` |
-| Field parser | Exact-match and null-when-absent behaviour for transcript and language fields (**gap:** no dedicated suite yet) |
+| Field parser | Exact-match and null-when-absent behaviour for transcript and language fields (`unit/fieldParser.test.ts`) |
 | RAG | Admin-only ingest, markdown/PDF ingest, retrieval metadata, re-ingest replacement, chunk overlap, Qdrant REST payload |
 | Verification | Check statuses, citations, GPA-band handling, RBAC, no status mutation |
 | Corrections / overrides | Original AI value preserved; override reason required |
@@ -77,7 +77,7 @@ Integration tests must use synthetic files from `backend/tests/helpers/synthetic
 
 ### 2.3 End-to-end tests
 
-There is no Playwright/Cypress suite and no frontend Jest/Vitest suite. Phase 4 E2E is a **manual, recorded** walkthrough against local Compose or `npm run dev` processes.
+There is no Playwright/Cypress suite and no frontend Jest/Vitest suite. Phase 4 adds an automated API E2E workflow in `backend/tests/e2e/academicWorkflow.e2e.test.ts`. The UI walkthrough below remains a **manual, recorded** check against local Compose or `npm run dev` processes.
 
 Required E2E path (Member 1):
 
@@ -120,20 +120,20 @@ Tests must use database `docverify_test`, never `docverify_db`.
 
 ## 4. Coverage matrix (US-01 to US-10)
 
-Legend: **Auto** = covered by current Jest tests; **Partial** = some paths covered; **Manual** = UI or live-service check; **Gap** = not covered.
+Legend: **Auto** = covered by current Jest tests; **Partial** = some paths covered or a required assertion failed; **Manual** = UI or live-service check; **Gap** = not covered.
 
-| Story | Unit | Integration / API | E2E / UI | Current evidence | Gap |
+| Story | Unit | Integration / API | E2E / UI | Current evidence | Remaining gap |
 |---|---|---|---|---|---|
-| US-01 Registration | Auto (`password`, `authValidation`) | Auto (`auth.integration`) | Manual `/register` `/login` | Session cookie, no password hash, duplicate email, role injection rejected | None for API |
-| US-02 Document submission | Auto (`fileValidation`, ownership) | Auto (`applications.integration`) | Manual application detail upload | PDF upload metadata, replacement, MIME rejection, download denial | JPEG/PNG upload is allowed by product; integration focuses on synthetic PDF |
-| US-03 Status tracking | Auto (`applicationStatus`) | Partial (submit and reviewer open implied by reviewer flows) | Manual status badge | Status helper rules | Dedicated applicant “status after each transition” API assertions can be expanded |
-| US-04 Extraction and classification | Auto (`documentExtraction`, prompt load) | Partial (`ragVerification.integration` calls extract) | Manual API; no applicant extract UI | Digital PDF, OCR stub, failure honesty, TSV parse | No `GET /extraction` HTTP test; no fieldParser suite; classification prompt unused at runtime |
-| US-05 Verification reports and review | Auto (`ragVerification`, reviewer workflow) | Partial (RBAC + extract; verify HTTP path incomplete) | Manual reviewer verification panel | Citations, advisory flags, RBAC in unit tests | Integration does not assert stored report/citations; `GET .../verification` untested over HTTP |
-| US-06 Corrections and decisions | Auto (decision schema, workflow) | Partial (decision + request integration; override/corrections mainly unit) | Manual correction form and decision form | Original AI value, override reason, audit | Corrections/override HTTP path not in `reviewer.integration.test.ts` |
-| US-07 Document requests | Auto (request message schema, status rules) | Auto (`reviewer.integration`) | Manual request + replacement | Request creates `NEEDS_INFORMATION`; replacement upload | None for core API |
-| US-08 Rules and references | Auto (RAG ingest/retrieve services) | Partial (admin types/users; rules/sources/ingest/retrieve HTTP missing) | Manual admin pages; ingest is API-only | Service-level RAG tests | Admin HTTP CRUD for rules and sources; ingest/retrieve HTTP; admin UI has no ingest control |
-| US-09 Roles, audit, AI records | Auto (roles, workflow audit spies) | Partial (admin role change writes audit; AI HTTP audit less complete) | Manual `/admin/audit-logs` | Role denial, password hash hidden | Broader audit-log API assertions for extract/verify/Q&A |
-| US-10 Q&A | Auto (`reviewerQa`) | Gap (no questions HTTP integration) | Manual Q&A panel | Grounded answers, refusal, logging, RBAC in unit tests | `POST/GET /questions` through Supertest |
+| US-01 Registration | Auto (`password`, `authValidation`, regression) | Auto (`auth.integration`, Phase 4 API) | API E2E register/login; Manual `/register` `/login` | Session cookie, duplicate email, unique DB constraint, role injection rejected | None for API |
+| US-02 Document submission | Auto (`fileValidation`, ownership) | Auto (`applications.integration`, Phase 4 API) | API E2E degree/transcript/language upload; Manual UI | PDF/JPEG/PNG, MIME rejection, oversized file, missing file, post-submit upload blocked | None for core API |
+| US-03 Status tracking | Auto (`applicationStatus`) | Auto (Phase 4 status transitions + unauthorized access) | API E2E status after submit/review/complete | Applicant can read status after each transition; other applicants receive 403 | Manual UI badge remains |
+| US-04 Extraction and classification | Partial (`documentExtraction`, classification stub, fieldParser) | Auto (extract GET/POST, missing labelled fields, corrupt PDF failure) | API E2E extraction before review | Digital extraction and honest failure pass | Exact labelled-name assertions failed: parser continues into the next label |
+| US-05 Verification reports and review | Auto (`ragVerification`, reviewer workflow) | Auto (stub `503`, GET report after offline persist) | API E2E report retrieval and advisory flags | Stored report, evidence checks, no auto decision | Live embedding HTTP path remains out of default CI |
+| US-06 Corrections and decisions | Auto (decision schema, workflow) | Auto (correction POST/GET, override without reason `400`) | API E2E correction and override decision | Original AI value retained; decision completes the application | Manual UI forms remain |
+| US-07 Document requests | Auto (request schema, status rules) | Auto (`reviewer.integration`, Phase 4 request tracking) | API E2E request + replacement | `OPEN` → `RESOLVED`; foreign applicant denied | None for core API |
+| US-08 Rules and references | Auto (RAG ingest/retrieve services) | Auto (admin rule/source HTTP, stub ingest/retrieve `503`) | API E2E offline rule execution | Admin CRUD and invalid payloads covered | Live ingest UI remains API-only |
+| US-09 Roles, audit, AI records | Auto (roles, workflow audit) | Auto (audit list, extraction/correction audit, Q&A/report metadata) | API E2E admin audit actions | Role denial and AI execution records persisted | Manual `/admin/audit-logs` remains |
+| US-10 Q&A | Auto (`reviewerQa`) | Auto (`POST/GET /questions` HTTP boundaries) | API E2E grounded completeness answer; unsupported refusal asserted | Grounded answer and history persist | Unsupported housing-lottery refusal failed |
 
 ---
 
@@ -158,30 +158,45 @@ Inspection of `backend/tests/` on the current tree:
 | `unit/reviewerQa.test.ts` | US-10 |
 | `unit/structuredJsonValidation.test.ts` | US-04–US-06, US-08, US-10 contracts |
 | `unit/phase4EvaluationConfig.test.ts` | Phase 4 dataset/config consistency |
+| `unit/fieldParser.test.ts` | US-04 labelled and missing fields |
+| `unit/classificationAndProviders.test.ts` | US-04 stub classification and embedding boundary |
+| `unit/phase4Regression.test.ts` | US-01, US-02, US-10 regression guards |
 | `integration/auth.integration.test.ts` | US-01 |
 | `integration/applications.integration.test.ts` | US-02, US-03 |
 | `integration/reviewer.integration.test.ts` | US-05–US-07 |
 | `integration/admin.integration.test.ts` | US-08, US-09 |
 | `integration/ragVerification.integration.test.ts` | US-04, US-05 partial |
+| `integration/phase4.api.integration.test.ts` | US-01–US-10 HTTP, negative, and boundary cases |
+| `database/phase4.database.test.ts` | Unique constraints, verification/Q&A persistence |
+| `e2e/academicWorkflow.e2e.test.ts` | Critical academic application workflow |
 | `health.test.ts` | API liveness |
 
 Frontend: lint + typecheck + build only.
 
-Historical note: `docs/testing.md` still describes the Phase 2 suite (12 files / 67 cases) and states that OCR/LLM/RAG are unimplemented. That document is stale relative to Phase 3 code. Phase 4 uses this strategy and a fresh Jest run for inventory counts.
+Measured Member 1 Phase 4 run (19 December 2026, isolated `docverify_test`):
+
+| Command | Cases | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| `npm test` | 136 | 132 | 4 | 0 |
+| Unit | 95 | 93 | 2 | 0 |
+| Integration | 37 | 37 | 0 | 0 |
+| Database | 3 | 2 | 1 | 0 |
+| E2E | 1 | 0 | 1 | 0 |
+| Evaluation metric tests | 15 | 15 | 0 | 0 |
+
+The four failed Jest cases are labelled-name extraction on synthetic transcript and language text, plus the unsupported housing-lottery Q&A refusal in both database persistence and the academic E2E workflow. Those assertions were not weakened. Full counts and the recorded Q&A answer are in [`docs/testing.md`](../testing.md).
 
 ---
 
 ## 6. Gap backlog (evaluation, not a product rewrite)
 
-These items are recorded so later Phase 4 execution can close measurement holes. They are not implemented by this documentation change, except for the Phase 4 config consistency test.
+These items remain after the automated Phase 4 suite was added. Failed product-contract assertions are listed first and were left failing.
 
-1. Unit tests for `parseDocumentFields` using transcript and language gold text.
-2. HTTP tests for extract GET, verification GET/POST completion, corrections, cited sources, and Q&A.
-3. HTTP tests for admin verification rules, reference sources, ingest, and retrieve (with fake/live embeddings as appropriate).
-4. Expand RAG verification integration so it ingests or stubs the knowledge base, runs verify, and asserts citation + advisory flags.
+1. Exact labelled-name extraction remains a failing product assertion until the parser stops at the labelled value.
+2. Unsupported Q&A refusal for questions outside the synthetic policy remains a failing product assertion.
+3. Live Tesseract job, excluded from default CI.
+4. Live Qdrant job, excluded from default CI.
 5. Optional browser E2E harness; until then, keep the manual checklist in section 2.3.
-6. Live Tesseract job, excluded from default CI.
-7. Live Qdrant job, excluded from default CI.
 
 ---
 
@@ -201,7 +216,7 @@ These items are recorded so later Phase 4 execution can close measurement holes.
 
 **Exit for a later measured evaluation run**
 
-- `npm test` result recorded from that run.
+- `npm test` result recorded from that run. The 19 December 2026 suite recorded 132 passed and 4 failed; skipped cases were not counted as passed.
 - Metric numerators/denominators recorded per [`evaluation-metrics.md`](evaluation-metrics.md).
 - Manual E2E checklist signed with date and commit SHA.
 - Limitations encountered are listed with the results.

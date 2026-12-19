@@ -231,17 +231,25 @@ Authorization is enforced in Express middleware and service-layer ownership chec
 ```bash
 # From repository root
 npm test
+npm run test:unit
+npm run test:integration
+npm run test:database
+npm run test:e2e
 npm run test:phase4
+npm run test:evaluation
 
 # Backend only
 cd backend
 npm run test:unit
 npm run test:integration
+npm run test:database
+npm run test:e2e
 npm run test:phase4
+npm run test:evaluation
 npm test
 ```
 
-Tests use PostgreSQL database `docverify_test`, synthetic fixtures only, and reset transactional data between cases. See [`docs/testing.md`](docs/testing.md).
+Tests use PostgreSQL database `docverify_test`, synthetic fixtures only, and reset transactional data between cases. Default CI keeps AI, embeddings, and OCR offline. See [`docs/testing.md`](docs/testing.md) for the measured Phase 4 results, including currently failing product-contract cases.
 
 Local quality checks:
 
@@ -261,7 +269,7 @@ Jobs:
 
 1. Frontend lint, typecheck, build  
 2. Backend lint and typecheck  
-3. Backend unit + integration tests (Postgres service)  
+3. Backend unit, integration, database, E2E, and evaluation-metric tests (Postgres service)  
 4. Prisma validate / migrate deploy / migrate status  
 5. Docker Compose config check + frontend/backend image builds  
 6. CI success gate  
@@ -317,6 +325,9 @@ All API keys must come strictly from environment variables (`.env` and `backend/
 cd backend
 npm run test:unit           # Offline unit tests (no API keys or external services required)
 npm run test:integration    # PostgreSQL-backed integration tests (requires docverify_test)
+npm run test:database       # Database constraints and persisted AI records
+npm run test:e2e            # Academic application workflow over the API
+npm run test:evaluation     # Phase 4 metric tests
 npm test                    # Full backend test suite
 npm run lint && npm run typecheck && npm run build
 
@@ -366,7 +377,7 @@ Measured US-10 RAG Q&A results are produced by `npm run eval:phase4:rag`. That r
 | [`docs/database-design.md`](docs/database-design.md) | Schema and relationships |
 | [`docs/api-documentation.md`](docs/api-documentation.md) | API reference |
 | [`docs/docker-setup.md`](docs/docker-setup.md) | Container setup |
-| [`docs/testing.md`](docs/testing.md) | Test strategy and commands |
+| [`docs/testing.md`](docs/testing.md) | Automated tests, coverage, and measured Phase 4 results |
 | [`docs/sprint-documentation.md`](docs/sprint-documentation.md) | Sprint report |
 | [`docs/authentication.md`](docs/authentication.md) | Auth details |
 | [`docs/applications.md`](docs/applications.md) | Applicant flows |
