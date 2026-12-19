@@ -1,0 +1,54 @@
+{
+  "seed": 20261219,
+  "leakageRule": "Reference identities and files must not be used as held-out evaluation evidence. Evaluation identities must not appear in the reference split.",
+  "referenceIdentities": [
+    "Casey Reference"
+  ],
+  "evaluationIdentities": [
+    "Jordan Synthetic",
+    "Riley Placeholder",
+    "Morgan Fixture"
+  ],
+  "reference": [
+    "TRN-REF-VALID-01",
+    "TRN-REF-VALID-02",
+    "LNG-REF-IELTS-VALID-01",
+    "LNG-REF-TOEFL-VALID-01"
+  ],
+  "evaluation": [
+    "TRN-EVAL-VALID-01",
+    "TRN-EVAL-VALID-02",
+    "TRN-EVAL-NONAME-01",
+    "TRN-EVAL-BADREG-01",
+    "TRN-EVAL-NOINST-01",
+    "TRN-EVAL-BADDATE-01",
+    "TRN-EVAL-NOGRADES-01",
+    "TRN-EVAL-INCONSISTENT-01",
+    "TRN-EVAL-INCOMPLETE-01",
+    "TRN-EVAL-GPA-BAND-01",
+    "TRN-EVAL-GPA-LOW-01",
+    "TRN-EVAL-DUP-A",
+    "TRN-EVAL-DUP-B",
+    "LNG-EVAL-IELTS-VALID-01",
+    "LNG-EVAL-TOEFL-VALID-01",
+    "LNG-EVAL-CAM-VALID-01",
+    "LNG-EVAL-EXPIRED-01",
+    "LNG-EVAL-NOSCORE-01",
+    "LNG-EVAL-NOLEVEL-01",
+    "LNG-EVAL-BADID-01",
+    "LNG-EVAL-IDMISMATCH-01",
+    "LNG-EVAL-LOWSCORE-01",
+    "LNG-EVAL-NODATE-01",
+    "TRN-EDGE-POOR-01",
+    "TRN-EDGE-ROT90-01",
+    "LNG-EDGE-ROT180-01",
+    "TRN-EDGE-PARTIAL-01",
+    "LNG-EDGE-LOWCONTRAST-01",
+    "TRN-EDGE-SCANPDF-01",
+    "TRN-EDGE-ROTATED-PDF-01",
+    "INV-CORRUPT-PDF-01",
+    "INV-EMPTY-01",
+    "INV-FAKE-PDF-01",
+    "INV-MIME-MISMATCH-01"
+  ]
+}

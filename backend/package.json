@@ -15,6 +15,8 @@
     "test:unit": "NODE_ENV=test jest --runInBand --forceExit tests/unit",
     "test:integration": "NODE_ENV=test jest --runInBand --forceExit tests/integration tests/health.test.ts",
     "test:phase4": "NODE_ENV=test jest --runInBand --forceExit tests/unit/phase4EvaluationConfig.test.ts",
+    "dataset:phase4:generate": "node scripts/generatePhase4Dataset.mjs",
+    "dataset:phase4:validate": "node scripts/validatePhase4Dataset.mjs",
     "test:watch": "NODE_ENV=test jest --runInBand --watch",
     "prisma:validate": "prisma validate",
     "prisma:migrate:status": "prisma migrate status",

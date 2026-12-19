@@ -1,0 +1,19 @@
+{
+  "datasetVersion": "1.0.0",
+  "seed": 20261219,
+  "totalSamples": 38,
+  "bySplit": {
+    "reference": 4,
+    "evaluation": 34
+  },
+  "byCategory": {
+    "transcript": 15,
+    "language-certificate": 12,
+    "edge-case": 7,
+    "invalid-document": 4
+  },
+  "byMimeType": {
+    "application/pdf": 33,
+    "image/png": 5
+  }
+}
