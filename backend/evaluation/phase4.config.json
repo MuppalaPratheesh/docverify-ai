@@ -1,0 +1,35 @@
+{
+  "phase": 4,
+  "member": 1,
+  "datasetVersion": "1.0.0",
+  "goldLabelsPath": "evaluation/gold-labels.v1.json",
+  "policyPath": "data/synthetic-admissions-rules.v1.md",
+  "promptsDir": "prompts",
+  "promptVersions": {
+    "document-classification": "1.0.0",
+    "applicant-field-extraction": "1.0.0",
+    "admission-requirement-verification": "1.0.0",
+    "verification-report-generation": "1.0.0",
+    "reviewer-question-answering": "1.0.0"
+  },
+  "offlineProviders": {
+    "AI_PROVIDER": "stub",
+    "EMBEDDING_PROVIDER": "stub",
+    "OCR_ADAPTER": "disabled"
+  },
+  "retrieval": {
+    "defaultLimit": 5
+  },
+  "supportedDocumentTypes": [
+    "DEGREE_CERTIFICATE",
+    "TRANSCRIPT",
+    "LANGUAGE_CERTIFICATE"
+  ],
+  "testDatabaseName": "docverify_test",
+  "commands": {
+    "unit": "npm run test:unit",
+    "integration": "npm run test:integration",
+    "all": "npm test"
+  },
+  "notes": "Phase 4 evaluation configuration. Gold labels are expected values, not measured results. Live embeddings and OCR are opt-in and excluded from default CI."
+}

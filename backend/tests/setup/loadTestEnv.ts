@@ -20,6 +20,9 @@ const preset = {
   SEED_REVIEWER_PASSWORD: process.env.SEED_REVIEWER_PASSWORD,
   SEED_APPLICANT_EMAIL: process.env.SEED_APPLICANT_EMAIL,
   SEED_APPLICANT_PASSWORD: process.env.SEED_APPLICANT_PASSWORD,
+  AI_PROVIDER: process.env.AI_PROVIDER,
+  EMBEDDING_PROVIDER: process.env.EMBEDDING_PROVIDER,
+  OCR_ADAPTER: process.env.OCR_ADAPTER,
 };
 
 if (fs.existsSync(envTestPath)) {
@@ -55,3 +58,9 @@ process.env.SEED_APPLICANT_EMAIL =
   process.env.SEED_APPLICANT_EMAIL ?? 'applicant@docverify.test';
 process.env.SEED_APPLICANT_PASSWORD =
   process.env.SEED_APPLICANT_PASSWORD ?? 'TestApplicantPass123!';
+
+// Keep automated tests offline unless CI/shell explicitly overrides providers.
+process.env.AI_PROVIDER = process.env.AI_PROVIDER ?? 'stub';
+process.env.EMBEDDING_PROVIDER = process.env.EMBEDDING_PROVIDER ?? 'stub';
+process.env.OCR_ADAPTER = process.env.OCR_ADAPTER ?? 'disabled';
+process.env.AI_PROMPTS_DIR = process.env.AI_PROMPTS_DIR ?? './prompts';

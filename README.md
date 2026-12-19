@@ -231,11 +231,13 @@ Authorization is enforced in Express middleware and service-layer ownership chec
 ```bash
 # From repository root
 npm test
+npm run test:phase4
 
 # Backend only
 cd backend
 npm run test:unit
 npm run test:integration
+npm run test:phase4
 npm test
 ```
 
@@ -329,6 +331,24 @@ npm run lint && npm run typecheck && npm run build
 - **Live embeddings / LLM calls:** Default `stub` providers keep local development and CI offline with zero API keys. Live semantic embeddings require configuring `EMBEDDING_PROVIDER=openai-compatible` and `EMBEDDING_API_KEY`.
 - **Storage & notifications:** File storage is local/volume-based (not object storage), and email notifications are not implemented.
 
+## 16. Phase 4 evaluation (Member 1)
+
+Phase 4 defines how US-01 through US-10 are evaluated. It does not publish measured accuracy percentages.
+
+| Document | Content |
+|---|---|
+| [`docs/phase-4/evaluation-plan.md`](docs/phase-4/evaluation-plan.md) | Objectives, scope, methodology, prompt evaluation, reproducible procedure |
+| [`docs/phase-4/evaluation-metrics.md`](docs/phase-4/evaluation-metrics.md) | Functional and AI-quality metric definitions and formulas |
+| [`docs/phase-4/test-strategy.md`](docs/phase-4/test-strategy.md) | Unit, integration, API, E2E requirements and US-01–US-10 coverage matrix |
+| [`docs/phase-4/dataset-design.md`](docs/phase-4/dataset-design.md) | Transcript, language-certificate, and supporting dataset design |
+
+Configuration and gold labels (expected values, not measured results):
+
+- `backend/evaluation/phase4.config.json`
+- `backend/evaluation/gold-labels.v1.json`
+
+Default evaluation stays offline (`AI_PROVIDER=stub`, `EMBEDDING_PROVIDER=stub`, `OCR_ADAPTER=disabled`). Run `npm run test:phase4` to check that the evaluation config, gold labels, prompt versions, and synthetic policy stay aligned.
+
 ---
 
 ## Further documentation
@@ -345,6 +365,7 @@ npm run lint && npm run typecheck && npm run build
 | [`docs/applications.md`](docs/applications.md) | Applicant flows |
 | [`docs/reviewer.md`](docs/reviewer.md) | Reviewer flows |
 | [`docs/admin.md`](docs/admin.md) | Admin panel |
+| [`docs/phase-4/evaluation-plan.md`](docs/phase-4/evaluation-plan.md) | Phase 4 Member 1 evaluation plan |
 
 ---
 

@@ -1,0 +1,252 @@
+{
+  "datasetVersion": "1.0.0",
+  "synthetic": true,
+  "policyFile": "backend/data/synthetic-admissions-rules.v1.md",
+  "policyThresholds": {
+    "minGpa": 3.0,
+    "gpaScale": 4.0,
+    "gpaReviewBandMin": 2.7,
+    "gpaReviewBandMax": 2.99,
+    "ieltsOverall": 6.5,
+    "toeflTotal": 90,
+    "cambridgeC1Overall": 176,
+    "languageValidityMonths": 24
+  },
+  "documents": [
+    {
+      "id": "DEG-OK-01",
+      "documentTypeCode": "DEGREE_CERTIFICATE",
+      "media": "digital-pdf",
+      "lines": [
+        "SYNTHETIC DEGREE CERTIFICATE",
+        "Applicant Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Degree: Bachelor of Science in Software Engineering",
+        "Institution: Synthetic University"
+      ],
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "degreeTitle": "Bachelor of Science in Software Engineering",
+        "institutionName": "Synthetic University"
+      }
+    },
+    {
+      "id": "TRN-OK-01",
+      "documentTypeCode": "TRANSCRIPT",
+      "media": "digital-pdf",
+      "lines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Institution: Synthetic University",
+        "Cumulative GPA: 3.55 / 4.0"
+      ],
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "institutionName": "Synthetic University",
+        "gpa": { "value": 3.55, "scale": 4.0 }
+      }
+    },
+    {
+      "id": "TRN-BAND-01",
+      "documentTypeCode": "TRANSCRIPT",
+      "media": "digital-pdf",
+      "lines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Cumulative GPA: 2.85 / 4.0"
+      ],
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "gpa": { "value": 2.85, "scale": 4.0 }
+      }
+    },
+    {
+      "id": "TRN-NOGPA-01",
+      "documentTypeCode": "TRANSCRIPT",
+      "media": "digital-pdf",
+      "lines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "Student Name: Jordan Synthetic",
+        "Course CS101 Algorithms Grade A"
+      ],
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "gpa": null
+      }
+    },
+    {
+      "id": "TRN-ID-01",
+      "documentTypeCode": "TRANSCRIPT",
+      "media": "digital-pdf",
+      "lines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "Student Name: Alex Example",
+        "Date of Birth: 1997-01-11",
+        "Cumulative GPA: 3.40 / 4.0"
+      ],
+      "goldFields": {
+        "applicantName": "Alex Example",
+        "dateOfBirth": "1997-01-11",
+        "gpa": { "value": 3.4, "scale": 4.0 }
+      }
+    },
+    {
+      "id": "LNG-IELTS-OK",
+      "documentTypeCode": "LANGUAGE_CERTIFICATE",
+      "media": "digital-pdf",
+      "lines": [
+        "SYNTHETIC IELTS ACADEMIC CERTIFICATE",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "IELTS Academic",
+        "Overall Band Score: 7.5",
+        "Test Date: 2026-04-01"
+      ],
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "languageTestName": "IELTS",
+        "languageScore": 7.5,
+        "issueDate": "2026-04-01"
+      }
+    },
+    {
+      "id": "LNG-IELTS-LOW",
+      "documentTypeCode": "LANGUAGE_CERTIFICATE",
+      "media": "digital-pdf",
+      "lines": [
+        "SYNTHETIC IELTS ACADEMIC CERTIFICATE",
+        "Candidate Name: Jordan Synthetic",
+        "IELTS Academic",
+        "Overall Band Score: 6.0",
+        "Test Date: 2026-04-01"
+      ],
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "languageTestName": "IELTS",
+        "languageScore": 6.0,
+        "issueDate": "2026-04-01"
+      }
+    },
+    {
+      "id": "LNG-IELTS-EXP",
+      "documentTypeCode": "LANGUAGE_CERTIFICATE",
+      "media": "digital-pdf",
+      "lines": [
+        "SYNTHETIC IELTS ACADEMIC CERTIFICATE",
+        "Candidate Name: Jordan Synthetic",
+        "IELTS Academic",
+        "Overall Band Score: 7.0",
+        "Test Date: 2023-01-15"
+      ],
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "languageTestName": "IELTS",
+        "languageScore": 7.0,
+        "issueDate": "2023-01-15"
+      }
+    },
+    {
+      "id": "LNG-TOEFL-OK",
+      "documentTypeCode": "LANGUAGE_CERTIFICATE",
+      "media": "digital-pdf",
+      "lines": [
+        "SYNTHETIC TOEFL IBT CERTIFICATE",
+        "Candidate Name: Jordan Synthetic",
+        "TOEFL iBT",
+        "Total Score: 100",
+        "Test Date: 2026-03-12"
+      ],
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "languageTestName": "TOEFL",
+        "languageScore": 100,
+        "issueDate": "2026-03-12"
+      }
+    },
+    {
+      "id": "LNG-NOSCORE-01",
+      "documentTypeCode": "LANGUAGE_CERTIFICATE",
+      "media": "digital-pdf",
+      "lines": [
+        "SYNTHETIC IELTS ACADEMIC CERTIFICATE",
+        "Candidate Name: Jordan Synthetic",
+        "IELTS Academic"
+      ],
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "languageTestName": "IELTS",
+        "languageScore": null
+      }
+    }
+  ],
+  "retrievalQueries": [
+    {
+      "id": "RET-IELTS",
+      "query": "minimum IELTS score",
+      "goldSectionTitle": "Language Certificate Requirements",
+      "limit": 5
+    },
+    {
+      "id": "RET-GPA",
+      "query": "minimum cumulative GPA",
+      "goldSectionTitle": "Academic Transcript Requirements",
+      "limit": 5
+    },
+    {
+      "id": "RET-DEGREE",
+      "query": "bachelor degree certificate requirements",
+      "goldSectionTitle": "Degree Certificate Requirements",
+      "limit": 5
+    },
+    {
+      "id": "RET-VALID",
+      "query": "language certificate issued within 24 months",
+      "goldSectionTitle": "Language Certificate Requirements",
+      "limit": 5
+    },
+    {
+      "id": "RET-NEG",
+      "query": "campus housing lottery rules",
+      "goldSectionTitle": null,
+      "limit": 5
+    }
+  ],
+  "questions": [
+    {
+      "id": "QA-LANG-01",
+      "applicationAssembly": "APP-COMPLETE-OK",
+      "question": "Does the language certificate meet the minimum IELTS score?",
+      "insufficientEvidence": false
+    },
+    {
+      "id": "QA-GPA-01",
+      "applicationAssembly": "APP-GPA-BAND",
+      "question": "Why is the transcript marked Needs Review?",
+      "insufficientEvidence": false
+    },
+    {
+      "id": "QA-MISS-01",
+      "applicationAssembly": "APP-MISSING-LANG",
+      "question": "Which required documents are missing?",
+      "insufficientEvidence": false
+    },
+    {
+      "id": "QA-GPA-02",
+      "applicationAssembly": "APP-COMPLETE-OK",
+      "question": "What GPA is on the transcript?",
+      "insufficientEvidence": false
+    },
+    {
+      "id": "QA-NEG-01",
+      "applicationAssembly": "APP-COMPLETE-OK",
+      "question": "What is the campus housing lottery deadline?",
+      "insufficientEvidence": true
+    }
+  ]
+}
