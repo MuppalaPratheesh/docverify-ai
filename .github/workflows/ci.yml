@@ -91,7 +91,7 @@ jobs:
         run: npm run typecheck
 
   backend-tests:
-    name: Backend unit and integration tests
+    name: Backend automated tests
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -137,6 +137,15 @@ jobs:
 
       - name: Integration tests
         run: npm run test:integration
+
+      - name: Database integration tests
+        run: npm run test:database
+
+      - name: End-to-end academic workflow tests
+        run: npm run test:e2e
+
+      - name: Phase 4 evaluation metric tests
+        run: npm run test:evaluation
 
   prisma-migrate:
     name: Prisma migration validation

@@ -1,5 +1,7 @@
+import path from 'node:path';
 import bcrypt from 'bcrypt';
 import { PrismaClient, UserRole } from '@prisma/client';
+import { applyTestSeedIdentity } from './applyTestSeedIdentity';
 
 /**
  * Deterministic seed for the isolated test database.
@@ -11,6 +13,9 @@ export async function seedTestDatabase(databaseUrl: string): Promise<void> {
       db: { url: databaseUrl },
     },
   });
+
+  // PrismaClient loads backend/.env; restore isolated test seed identities afterwards.
+  applyTestSeedIdentity(path.resolve(__dirname, '../..'));
 
   const bcryptRounds = Number(process.env.BCRYPT_SALT_ROUNDS ?? 10);
 

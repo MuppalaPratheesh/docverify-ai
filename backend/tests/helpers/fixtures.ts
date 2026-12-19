@@ -44,6 +44,14 @@ export async function registerApplicant(
   return { response, email, password, name };
 }
 
+export async function loginAsSeededUser(
+  app: Express,
+  role: 'ADMIN' | 'REVIEWER' | 'APPLICANT',
+) {
+  const mapped = role.toLowerCase() as 'admin' | 'reviewer' | 'applicant';
+  return loginAs(app, mapped);
+}
+
 export async function loginAs(
   app: Express,
   role: 'admin' | 'reviewer' | 'applicant' | { email: string; password: string },
