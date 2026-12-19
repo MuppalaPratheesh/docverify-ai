@@ -4,6 +4,7 @@ import { ApiError } from '../../lib/api';
 import {
   createAdminReferenceSource,
   listAdminReferenceSources,
+  ingestAdminReferenceSource,
   updateAdminReferenceSource,
 } from '../../lib/adminApi';
 import type { AdminReferenceSource } from '../../types/admin';
@@ -19,6 +20,7 @@ export function AdminReferenceSourcesPage() {
   const [editTitle, setEditTitle] = useState('');
   const [editVersion, setEditVersion] = useState('');
   const [editDescription, setEditDescription] = useState('');
+  const [ingestContent, setIngestContent] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -75,6 +77,27 @@ export function AdminReferenceSourcesPage() {
     }
   }
 
+  async function onIngest(id: string) {
+    const content = ingestContent[id]?.trim() ?? '';
+    if (!content) {
+      setError('Paste the approved source text before ingesting.');
+      return;
+    }
+
+    setBusy(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const response = await ingestAdminReferenceSource(id, content);
+      setMessage(`Ingested ${response.data.ingestion.chunkCount} knowledge chunks.`);
+      setIngestContent((current) => ({ ...current, [id]: '' }));
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Unable to ingest reference source');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function onSaveEdit(id: string) {
     setBusy(true);
     setError(null);
@@ -102,7 +125,7 @@ export function AdminReferenceSourcesPage() {
           <div>
             <p className="panel__eyebrow">Administration</p>
             <h2>Reference sources</h2>
-            <p>Maintain metadata for verification reference materials. No vector search yet.</p>
+            <p>Maintain reference sources and ingest approved admissions rules for retrieval.</p>
           </div>
           <Link className="btn btn--secondary" to="/admin/dashboard">
             Dashboard
@@ -219,19 +242,44 @@ export function AdminReferenceSourcesPage() {
               ) : (
                 <>
                   <p>{source.sourceDescription || 'No description'}</p>
-                  <button
-                    type="button"
-                    className="btn btn--secondary"
-                    disabled={busy}
-                    onClick={() => {
-                      setEditingId(source.id);
-                      setEditTitle(source.title);
-                      setEditVersion(source.version);
-                      setEditDescription(source.sourceDescription ?? '');
-                    }}
-                  >
-                    Edit
-                  </button>
+                  <div className="form-field">
+                    <label htmlFor={`ingest-${source.id}`}>Ingest source text</label>
+                    <textarea
+                      id={`ingest-${source.id}`}
+                      rows={4}
+                      value={ingestContent[source.id] ?? ''}
+                      onChange={(event) =>
+                        setIngestContent((current) => ({
+                          ...current,
+                          [source.id]: event.target.value,
+                        }))
+                      }
+                      placeholder="Paste approved synthetic policy or procedure text"
+                    />
+                  </div>
+                  <div className="button-row">
+                    <button
+                      type="button"
+                      className="btn btn--secondary"
+                      disabled={busy}
+                      onClick={() => {
+                        setEditingId(source.id);
+                        setEditTitle(source.title);
+                        setEditVersion(source.version);
+                        setEditDescription(source.sourceDescription ?? '');
+                      }}
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      disabled={busy}
+                      onClick={() => void onIngest(source.id)}
+                    >
+                      Ingest
+                    </button>
+                  </div>
                 </>
               )}
             </article>

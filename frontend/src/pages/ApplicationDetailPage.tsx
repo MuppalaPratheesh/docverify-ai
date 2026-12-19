@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
 import {
   ApplicationStatusBadge,
   DocumentStatusBadge,
@@ -8,6 +9,7 @@ import {
 import { ApiError } from '../lib/api';
 import {
   downloadDocument,
+  fetchDocumentBlob,
   getApplication,
   listDocumentTypes,
   submitApplication,
@@ -25,6 +27,7 @@ const ALLOWED_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png'];
 
 export function ApplicationDetailPage() {
   const { id = '' } = useParams();
+  const { user } = useAuth();
   const [application, setApplication] = useState<ApplicationDetail | null>(null);
   const [documentTypes, setDocumentTypes] = useState<DocumentTypeSummary[]>([]);
   const [notes, setNotes] = useState('');
@@ -36,6 +39,8 @@ export function ApplicationDetailPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewLabel, setPreviewLabel] = useState<string | null>(null);
 
   const canEditNotes = application?.status === 'DRAFT';
   const canUpload =
@@ -46,6 +51,14 @@ export function ApplicationDetailPage() {
     () => application?.documents.filter((document) => document.status === 'ACTIVE') ?? [],
     [application],
   );
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -157,6 +170,36 @@ export function ApplicationDetailPage() {
     }
   }
 
+  async function openPreview(documentId: string, filename: string) {
+    setError(null);
+    try {
+      const blob = await fetchDocumentBlob(documentId, 'inline');
+      setPreviewUrl((current) => {
+        if (current) {
+          URL.revokeObjectURL(current);
+        }
+        return URL.createObjectURL(blob);
+      });
+      setPreviewLabel(filename);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Unable to preview document');
+    }
+  }
+
+  function closePreview() {
+    setPreviewUrl((current) => {
+      if (current) {
+        URL.revokeObjectURL(current);
+      }
+      return null;
+    });
+    setPreviewLabel(null);
+  }
+
+  if (user?.role === 'REVIEWER') {
+    return <Navigate to={`/reviewer/applications/${id}`} replace />;
+  }
+
   if (loading) {
     return (
       <section className="panel">
@@ -257,21 +300,37 @@ export function ApplicationDetailPage() {
                 {document.supersededDocumentId ? (
                   <p className="muted">Replaces previous document version</p>
                 ) : null}
-                <button
-                  type="button"
-                  className="btn btn--secondary"
-                  onClick={() =>
-                    void downloadDocument(document.id, document.originalFilename).catch((err) =>
-                      setError(err instanceof ApiError ? err.message : 'Download failed'),
-                    )
-                  }
-                >
-                  Download
-                </button>
+                <div className="button-row">
+                  <button
+                    type="button"
+                    className="btn btn--secondary"
+                    onClick={() => void openPreview(document.id, document.originalFilename)}
+                  >
+                    Preview
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--secondary"
+                    onClick={() =>
+                      void downloadDocument(document.id, document.originalFilename).catch((err) =>
+                        setError(err instanceof ApiError ? err.message : 'Download failed'),
+                      )
+                    }
+                  >
+                    Download
+                  </button>
+                </div>
               </article>
             ))}
           </div>
         )}
+
+        {application.status === 'NEEDS_INFORMATION' ? (
+          <p className="field-hint">
+            Upload the requested replacement documents. A reviewer continues the review after the
+            files are received.
+          </p>
+        ) : null}
 
         {canUpload ? (
           <form className="form-grid form-grid--wide upload-form" onSubmit={(event) => void handleUpload(event)}>
@@ -337,7 +396,11 @@ export function ApplicationDetailPage() {
             ) : null}
 
             <button type="submit" className="btn" disabled={busy || !selectedFile}>
-              {busy ? 'Uploading…' : replaceDocumentId ? 'Upload replacement' : 'Upload document'}
+              {uploadProgress !== null
+                ? 'Uploading…'
+                : replaceDocumentId
+                  ? 'Upload replacement'
+                  : 'Upload document'}
             </button>
           </form>
         ) : (
@@ -346,6 +409,18 @@ export function ApplicationDetailPage() {
           </p>
         )}
       </section>
+
+      {previewUrl ? (
+        <section className="panel">
+          <div className="panel-header">
+            <h3>Document preview{previewLabel ? `: ${previewLabel}` : ''}</h3>
+            <button type="button" className="btn btn--secondary" onClick={closePreview}>
+              Close preview
+            </button>
+          </div>
+          <iframe title="Document preview" className="preview-frame" src={previewUrl} />
+        </section>
+      ) : null}
 
       <section className="panel">
         <h3>Reviewer document requests</h3>

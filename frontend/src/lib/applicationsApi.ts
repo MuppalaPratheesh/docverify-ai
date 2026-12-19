@@ -73,6 +73,41 @@ export function getDocumentDownloadUrl(documentId: string): string {
   return `${getApiBaseUrl()}/documents/${documentId}/download`;
 }
 
+async function readDownloadError(response: Response, fallback: string): Promise<string> {
+  try {
+    const payload = (await response.json()) as { error?: { message?: string } };
+    if (payload.error?.message) {
+      return payload.error.message;
+    }
+  } catch {
+    // Keep the fallback when the API did not return JSON.
+  }
+  return fallback;
+}
+
+export async function fetchDocumentBlob(
+  documentId: string,
+  disposition: 'attachment' | 'inline' = 'attachment',
+): Promise<Blob> {
+  const url =
+    disposition === 'inline'
+      ? `${getDocumentDownloadUrl(documentId)}?disposition=inline`
+      : getDocumentDownloadUrl(documentId);
+  const response = await fetch(url, { credentials: 'include' });
+
+  if (!response.ok) {
+    throw new ApiError(
+      await readDownloadError(
+        response,
+        disposition === 'inline' ? 'Unable to preview document' : 'Unable to download document',
+      ),
+      response.status,
+    );
+  }
+
+  return response.blob();
+}
+
 export function uploadApplicationDocument(
   applicationId: string,
   formData: FormData,
@@ -120,19 +155,14 @@ export function uploadApplicationDocument(
 }
 
 export async function downloadDocument(documentId: string, filename: string): Promise<void> {
-  const response = await fetch(getDocumentDownloadUrl(documentId), {
-    credentials: 'include',
-  });
-
-  if (!response.ok) {
-    throw new ApiError('Unable to download document', response.status);
-  }
-
-  const blob = await response.blob();
+  const blob = await fetchDocumentBlob(documentId, 'attachment');
   const objectUrl = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = objectUrl;
   anchor.download = filename;
+  anchor.rel = 'noopener';
+  document.body.appendChild(anchor);
   anchor.click();
-  URL.revokeObjectURL(objectUrl);
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
 }

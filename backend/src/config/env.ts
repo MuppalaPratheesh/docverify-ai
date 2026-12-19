@@ -63,7 +63,7 @@ const envSchema = z.object({
   QDRANT_URL: z.string().url().optional(),
   QDRANT_API_KEY: z.string().optional(),
   QDRANT_COLLECTION: z.string().min(1).default('admissions_knowledge_base'),
-  EMBEDDING_PROVIDER: z.enum(['stub', 'openai-compatible']).default('stub'),
+  EMBEDDING_PROVIDER: z.enum(['stub', 'local', 'openai-compatible']).default('stub'),
   EMBEDDING_MODEL: z.string().min(1).default('unconfigured-embedding-model'),
   EMBEDDING_API_KEY: z.string().optional(),
   EMBEDDING_BASE_URL: z

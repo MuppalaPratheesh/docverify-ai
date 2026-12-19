@@ -122,7 +122,7 @@ export function AdminVerificationRulesPage() {
           <div>
             <p className="panel__eyebrow">Administration</p>
             <h2>Verification rules</h2>
-            <p>Basic manual-review rules linked to document types. No AI prompts or RAG.</p>
+            <p>Rules linked to document types for admissions review.</p>
           </div>
           <Link className="btn btn--secondary" to="/admin/dashboard">
             Dashboard

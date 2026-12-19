@@ -1,7 +1,7 @@
 # Synthetic Reviewer Field Correction Procedure (v1.0.0)
 
 > NOTICE: This is a strictly synthetic reference document created solely for
-> DocVerify AI Phase 4 Q&A evaluation. It does not represent any real university
+> DocVerify AI Q&A evaluation. It does not represent any real university
 > procedure.
 
 ## Field Correction Procedure

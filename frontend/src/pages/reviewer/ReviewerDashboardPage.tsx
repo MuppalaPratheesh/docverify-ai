@@ -4,7 +4,7 @@ import { ApplicationStatusBadge } from '../../components/StatusBadge';
 import { ApiError } from '../../lib/api';
 import { getReviewerDashboard } from '../../lib/reviewerApi';
 import type { ReviewerDashboardData } from '../../types/reviewer';
-import { formatDateTime } from '../../utils/format';
+import { formatDateTime, formatReviewDecision } from '../../utils/format';
 
 export function ReviewerDashboardPage() {
   const [data, setData] = useState<ReviewerDashboardData | null>(null);
@@ -45,8 +45,8 @@ export function ReviewerDashboardPage() {
         <p className="panel__eyebrow">Reviewer workspace</p>
         <h2 id="reviewer-dashboard-heading">Manual review dashboard</h2>
         <p>
-          Review submitted academic documents manually. This Phase 2 workspace does not perform AI
-          verification or tampering detection.
+          Review submitted academic documents, inspect advisory verification results, and record
+          the final human decision.
         </p>
 
         <div className="status-grid">
@@ -119,7 +119,7 @@ export function ReviewerDashboardPage() {
                     <td>{item.application.applicant.name}</td>
                     <td>
                       <ApplicationStatusBadge status={item.application.status} />
-                      <span className="muted"> · {item.decision}</span>
+                      <span className="muted"> · {formatReviewDecision(item.decision)}</span>
                     </td>
                     <td>{formatDateTime(item.createdAt)}</td>
                   </tr>

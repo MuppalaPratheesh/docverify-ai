@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import {
   ApplicationStatusBadge,
   DocumentStatusBadge,
@@ -8,8 +8,7 @@ import {
 import { ReviewerVerificationPanel } from '../../components/ReviewerVerificationPanel';
 import { ReviewerQaPanel } from '../../components/ReviewerQaPanel';
 import { ApiError } from '../../lib/api';
-import { downloadDocument, listDocumentTypes } from '../../lib/applicationsApi';
-import { getDocumentDownloadUrl } from '../../lib/applicationsApi';
+import { downloadDocument, fetchDocumentBlob, listDocumentTypes } from '../../lib/applicationsApi';
 import {
   createReviewerDocumentRequest,
   getReviewerApplication,
@@ -18,7 +17,7 @@ import {
 } from '../../lib/reviewerApi';
 import type { DocumentTypeSummary } from '../../types/applications';
 import type { ReviewDecision, ReviewerApplicationDetail } from '../../types/reviewer';
-import { formatBytes, formatDateTime } from '../../utils/format';
+import { formatBytes, formatDateTime, formatReviewDecision } from '../../utils/format';
 
 export function ReviewerApplicationDetailPage() {
   const { id = '' } = useParams();
@@ -122,7 +121,7 @@ export function ReviewerApplicationDetailPage() {
       });
       setApplication(response.data.application);
       setDecisionComment('');
-      setMessage(`Decision recorded: ${decision}.`);
+      setMessage(`Decision recorded: ${formatReviewDecision(decision)}.`);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to record decision');
     } finally {
@@ -154,14 +153,7 @@ export function ReviewerApplicationDetailPage() {
   async function openPreview(documentId: string, filename: string) {
     setError(null);
     try {
-      const response = await fetch(
-        `${getDocumentDownloadUrl(documentId)}?disposition=inline`,
-        { credentials: 'include' },
-      );
-      if (!response.ok) {
-        throw new ApiError('Unable to preview document', response.status);
-      }
-      const blob = await response.blob();
+      const blob = await fetchDocumentBlob(documentId, 'inline');
       setPreviewUrl((current) => {
         if (current) {
           URL.revokeObjectURL(current);
@@ -233,6 +225,10 @@ export function ReviewerApplicationDetailPage() {
         ))}
       </div>
     );
+  }
+
+  if (id === 'new') {
+    return <Navigate to="/reviewer/applications" replace />;
   }
 
   if (loading) {
@@ -308,8 +304,9 @@ export function ReviewerApplicationDetailPage() {
         ) : null}
 
         <p className="field-hint">
-          Manual review only — no AI verification, authenticity scoring, or tampering detection is
-          performed in Phase 2.
+          Review the uploaded documents, advisory verification report, and grounded answers before
+          recording a human decision. Verification never claims authenticity and never decides
+          automatically.
         </p>
       </section>
 
@@ -488,7 +485,7 @@ export function ReviewerApplicationDetailPage() {
                   <tr key={action.id}>
                     <td>{formatDateTime(action.createdAt)}</td>
                     <td>{action.reviewer.name}</td>
-                    <td>{action.decision}</td>
+                    <td>{formatReviewDecision(action.decision)}</td>
                     <td>{action.comment || '—'}</td>
                   </tr>
                 ))}

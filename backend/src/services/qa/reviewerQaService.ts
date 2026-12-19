@@ -4,6 +4,7 @@ import { AppError } from '../../middleware/errorHandler';
 import type { AuthUser } from '../../types/express';
 import { AiService, aiService as defaultAiService } from '../ai/aiService';
 import { writeAuditLog } from '../auditService';
+import { documentExtractionService } from '../extraction/documentExtractionService';
 import {
   KnowledgeBaseService,
   knowledgeBaseService as defaultKnowledgeBaseService,
@@ -201,6 +202,16 @@ export class ReviewerQaService {
       throw new AppError('Application not found', 404);
     }
 
+    await documentExtractionService.ensureExtractionsForApplication(application.id, actor.id);
+
+    const documents = await prisma.document.findMany({
+      where: { applicationId: application.id, status: DocumentStatus.ACTIVE },
+      include: {
+        documentType: { select: { code: true, name: true } },
+        extraction: true,
+      },
+    });
+
     const latestChecks = (application.verificationReports[0]?.checks ??
       []) as unknown as VerificationCheckResult[];
 
@@ -208,7 +219,7 @@ export class ReviewerQaService {
       applicationId: application.id,
       applicationNumber: application.applicationNumber,
       question,
-      documents: application.documents.map((doc) => ({
+      documents: documents.map((doc) => ({
         documentId: doc.id,
         documentTypeCode: doc.documentType.code,
         originalFilename: doc.originalFilename,

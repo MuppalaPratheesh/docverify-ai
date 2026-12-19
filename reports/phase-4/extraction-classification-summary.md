@@ -1,6 +1,6 @@
 # Phase 4 OCR, extraction, and classification evaluation
 
-Generated at: 2026-12-19T06:47:23.042Z
+Generated at: 2026-12-19T13:48:44.384Z
 
 This report contains measured results from the existing DocVerify AI pipeline. Predictions were not handwritten.
 
@@ -67,7 +67,7 @@ Full formula notes: `scripts/evaluation/METRICS.md`.
 
 | Field | Exact match | Precision | Recall | F1 | Missing-field detection | TP | FP | FN | TN |
 |---|---|---|---|---|---|---|---|---|---|
-| applicantName | 17.6% (6/34) | 0.0% | 0.0% | n/a | 100.0% | 0 | 25 | 28 | 6 |
+| applicantName | 91.2% (31/34) | 100.0% | 89.3% | 94.3% | 100.0% | 25 | 0 | 3 | 6 |
 | institutionName | 91.2% (31/34) | 100.0% | 88.5% | 93.9% | 100.0% | 23 | 0 | 3 | 8 |
 | registrationOrCertificateId | 17.6% (6/34) | n/a | 0.0% | n/a | 100.0% | 0 | 0 | 28 | 6 |
 | documentDate | 85.3% (29/34) | 91.7% | 81.5% | 86.3% | 100.0% | 22 | 2 | 5 | 7 |
@@ -83,7 +83,7 @@ Full formula notes: `scripts/evaluation/METRICS.md`.
 
 | Field | Exact match | Precision | Recall | F1 | Missing-field detection | TP | FP | FN | TN |
 |---|---|---|---|---|---|---|---|---|---|
-| applicantName | 11.1% (2/18) | 0.0% | 0.0% | n/a | 100.0% | 0 | 14 | 16 | 2 |
+| applicantName | 88.9% (16/18) | 100.0% | 87.5% | 93.3% | 100.0% | 14 | 0 | 2 | 2 |
 | institutionName | 88.9% (16/18) | 100.0% | 86.7% | 92.9% | 100.0% | 13 | 0 | 2 | 3 |
 | registrationOrCertificateId | 11.1% (2/18) | n/a | 0.0% | n/a | 100.0% | 0 | 0 | 16 | 2 |
 | documentDate | 83.3% (15/18) | 92.9% | 81.3% | 86.7% | 100.0% | 13 | 1 | 3 | 2 |
@@ -99,7 +99,7 @@ Full formula notes: `scripts/evaluation/METRICS.md`.
 
 | Field | Exact match | Precision | Recall | F1 | Missing-field detection | TP | FP | FN | TN |
 |---|---|---|---|---|---|---|---|---|---|
-| applicantName | 0.0% (0/12) | 0.0% | 0.0% | n/a | n/a | 0 | 11 | 12 | 0 |
+| applicantName | 91.7% (11/12) | 100.0% | 91.7% | 95.7% | n/a | 11 | 0 | 1 | 0 |
 | institutionName | 91.7% (11/12) | 100.0% | 90.9% | 95.2% | 100.0% | 10 | 0 | 1 | 1 |
 | registrationOrCertificateId | 0.0% (0/12) | n/a | 0.0% | n/a | n/a | 0 | 0 | 12 | 0 |
 | documentDate | 83.3% (10/12) | 90.0% | 81.8% | 85.7% | 100.0% | 9 | 1 | 2 | 1 |
@@ -140,14 +140,12 @@ Full formula notes: `scripts/evaluation/METRICS.md`.
 
 ### TRN-EVAL-VALID-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### TRN-EVAL-VALID-02
 
-- applicantName: gold="Riley Placeholder" predicted="Riley Placeholder\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2003" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
@@ -160,136 +158,116 @@ Full formula notes: `scripts/evaluation/METRICS.md`.
 
 ### TRN-EVAL-BADREG-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="INVALID-REG" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### TRN-EVAL-NOINST-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### TRN-EVAL-BADDATE-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### TRN-EVAL-NOGRADES-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### TRN-EVAL-INCONSISTENT-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"92","grade":"F"},{"code":"CS202","title":"Databases","marks":"41","grade":"A"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### TRN-EVAL-INCOMPLETE-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nThis page is"
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### TRN-EVAL-GPA-BAND-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### TRN-EVAL-GPA-LOW-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### TRN-EVAL-DUP-A
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### TRN-EVAL-DUP-B
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### LNG-EVAL-IELTS-VALID-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-IELTS-EVAL-2002" predicted=null
 - proficiencyLevel: gold="C1" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### LNG-EVAL-TOEFL-VALID-01
 
-- applicantName: gold="Riley Placeholder" predicted="Riley Placeholder\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-TOEFL-EVAL-2003" predicted=null
 - proficiencyLevel: gold="C1" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### LNG-EVAL-CAM-VALID-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-CAM-EVAL-2002" predicted=null
 - proficiencyLevel: gold="C1" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### LNG-EVAL-EXPIRED-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-IELTS-EVAL-EXP-2002" predicted=null
 - proficiencyLevel: gold="C1" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### LNG-EVAL-NOSCORE-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-IELTS-EVAL-NOSCORE" predicted=null
 - proficiencyLevel: gold="C1" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### LNG-EVAL-NOLEVEL-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-IELTS-EVAL-NOLEVEL" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### LNG-EVAL-BADID-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="12" predicted=null
 - proficiencyLevel: gold="B2" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### LNG-EVAL-IDMISMATCH-01
 
-- applicantName: gold="Morgan Fixture" predicted="Morgan Fixture\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-IELTS-EVAL-MISMATCH" predicted=null
 - proficiencyLevel: gold="C1" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### LNG-EVAL-LOWSCORE-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-IELTS-EVAL-LOW" predicted=null
 - proficiencyLevel: gold="B2" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
 
 ### LNG-EVAL-NODATE-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-IELTS-EVAL-NODATE" predicted=null
 - proficiencyLevel: gold="C1" predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned
@@ -329,7 +307,6 @@ Full formula notes: `scripts/evaluation/METRICS.md`.
 
 ### TRN-EDGE-PARTIAL-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - documentDate: gold="2025-07-01" predicted="2425-87-41"
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
@@ -338,7 +315,6 @@ Full formula notes: `scripts/evaluation/METRICS.md`.
 
 ### LNG-EDGE-LOWCONTRAST-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-IELTS-EVAL-SCAN" predicted=null
 - documentDate: gold="2026-04-01" predicted="2626-64-61"
 - proficiencyLevel: gold="C1" predicted=null
@@ -351,7 +327,6 @@ Full formula notes: `scripts/evaluation/METRICS.md`.
 
 ### TRN-EDGE-ROTATED-PDF-01
 
-- applicantName: gold="Jordan Synthetic" predicted="Jordan Synthetic\nDate of Birth"
 - registrationOrCertificateId: gold="SYN-EVAL-2002" predicted=null
 - courses: gold=[{"code":"CS101","title":"Algorithms","marks":"78","grade":"B"},{"code":"CS202","title":"Databases","marks":"85","grade":"A"},{"code":"MA110","title":"DiscreteMath","marks":"73","grade":"B"}] predicted=null
 - classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned

@@ -15,6 +15,7 @@ import {
 import { getUploadRoot } from '../utils/storage';
 import { writeAuditLog } from './auditService';
 import { assertCanAccessApplication, assertCanUploadDocument } from './authorizationService';
+import { documentExtractionService } from './extraction/documentExtractionService';
 
 const documentInclude = {
   documentType: {
@@ -156,6 +157,13 @@ export async function uploadApplicationDocument(
         fileSize: file.size,
       },
     });
+
+    try {
+      await documentExtractionService.extractAndStoreForDocument(document.id, user.id);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Unknown extraction error';
+      console.warn(`Document uploaded but text extraction failed for ${document.id}: ${message}`);
+    }
 
     return document;
   } catch (error) {

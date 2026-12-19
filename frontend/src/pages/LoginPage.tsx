@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { ApiError } from '../lib/api';
+import { clearLogoutRedirect, resolvePostLoginPath } from '../utils/navigation';
 
 
 export function LoginPage() {
@@ -19,8 +20,12 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
+  useEffect(() => {
+    clearLogoutRedirect();
+  }, []);
+
   if (!loading && user) {
-    return <Navigate to={from} replace />;
+    return <Navigate to={resolvePostLoginPath(user.role, from)} replace />;
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -29,8 +34,8 @@ export function LoginPage() {
     setSubmitting(true);
 
     try {
-      await login(email.trim(), password);
-      navigate(from, { replace: true });
+      const signedIn = await login(email.trim(), password);
+      navigate(resolvePostLoginPath(signedIn.role, from), { replace: true });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to sign in');
     } finally {

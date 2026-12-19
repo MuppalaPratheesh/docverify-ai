@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { ApplicationStatusBadge } from '../components/StatusBadge';
 import { useAuth } from '../hooks/useAuth';
 import { ApiError } from '../lib/api';
@@ -70,6 +70,14 @@ export function DashboardPage() {
   }, [applications]);
 
   const recent = applications.slice(0, 5);
+
+  if (user?.role === 'REVIEWER') {
+    return <Navigate to="/reviewer/dashboard" replace />;
+  }
+
+  if (user?.role === 'ADMIN') {
+    return <Navigate to="/admin/dashboard" replace />;
+  }
 
   return (
     <div className="stack">

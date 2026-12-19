@@ -180,16 +180,16 @@ export function ReviewerVerificationPanel({
 
   return (
     <section className="panel" aria-label="AI RAG Verification Review">
-      <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+      <div className="panel-header">
         <div>
-          <h2>Phase 3 RAG Verification &amp; Reviewer Decision</h2>
+          <h2>Verification and reviewer decision</h2>
           <p className="muted">
             AI verification is assistive only and never becomes the final decision automatically.
           </p>
         </div>
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn"
           disabled={busy}
           onClick={() => void handleRunVerification()}
         >
@@ -197,13 +197,13 @@ export function ReviewerVerificationPanel({
         </button>
       </div>
 
-      {statusMessage && <div className="alert alert-success">{statusMessage}</div>}
-      {error && <div className="alert alert-error">{error}</div>}
+      {statusMessage && <div className="alert alert--success">{statusMessage}</div>}
+      {error && <div className="alert alert--error">{error}</div>}
 
       {report ? (
         <>
-          <div className="card" style={{ marginBottom: '1rem', padding: '1rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div className="card">
+            <div className="meta-row">
               <div>
                 <strong>AI Suggested Status:</strong> <span>{report.overallStatus}</span>
               </div>
@@ -220,32 +220,27 @@ export function ReviewerVerificationPanel({
                 <strong>Generated:</strong> {formatDateTime(report.createdAt)}
               </div>
             </div>
-            <p className="muted" style={{ marginTop: '0.5rem' }}>
+            <p className="muted">
               {report.advisoryNotice}
             </p>
           </div>
 
           {/* Side-by-side Original Documents & Extracted Fields */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '1rem',
-              marginBottom: '1.25rem',
-            }}
-          >
-            <div className="card" style={{ padding: '1rem' }}>
-              <h3>Original Application Documents</h3>
+          <div className="review-split">
+            <div className="card">
+              <h3>Original application documents</h3>
               {activeDocs.length === 0 ? (
                 <p className="muted">No active documents uploaded.</p>
               ) : (
-                <ul>
+                <ul className="plain-list">
                   {activeDocs.map((doc) => (
-                    <li key={doc.id} style={{ marginBottom: '0.5rem' }}>
-                      <strong>{doc.documentType.name}:</strong> {doc.originalFilename}{' '}
+                    <li key={doc.id} className="plain-list__item">
+                      <div>
+                        <strong>{doc.documentType.name}:</strong> {doc.originalFilename}
+                      </div>
                       <button
                         type="button"
-                        className="btn btn-secondary"
+                        className="btn btn--secondary"
                         onClick={() => onPreviewDocument(doc.id, doc.originalFilename)}
                       >
                         Preview
@@ -256,22 +251,25 @@ export function ReviewerVerificationPanel({
               )}
             </div>
 
-            <div className="card" style={{ padding: '1rem' }}>
-              <h3>Correct Extracted Field (Preserves Original AI Value)</h3>
-              <form onSubmit={(e) => void handleSaveCorrection(e)}>
-                <label>
-                  Field Name
+            <div className="card">
+              <h3>Correct extracted field</h3>
+              <p className="muted">The original extracted value is preserved after a correction.</p>
+              <form className="form-grid form-grid--wide" onSubmit={(e) => void handleSaveCorrection(e)}>
+                <div className="form-field">
+                  <label htmlFor="correction-field">Field name</label>
                   <input
+                    id="correction-field"
                     type="text"
                     value={fieldName}
                     onChange={(e) => setFieldName(e.target.value)}
                     placeholder="e.g. applicantName, cumulativeGpa, languageScore"
                     required
                   />
-                </label>
-                <label>
-                  Document (optional)
+                </div>
+                <div className="form-field">
+                  <label htmlFor="correction-document">Document (optional)</label>
                   <select
+                    id="correction-document"
                     value={correctionDocId}
                     onChange={(e) => setCorrectionDocId(e.target.value)}
                   >
@@ -282,29 +280,32 @@ export function ReviewerVerificationPanel({
                       </option>
                     ))}
                   </select>
-                </label>
-                <label>
-                  Original AI Value (preserved)
+                </div>
+                <div className="form-field">
+                  <label htmlFor="correction-original">Original value (preserved)</label>
                   <input
+                    id="correction-original"
                     type="text"
                     value={originalAiValue}
                     onChange={(e) => setOriginalAiValue(e.target.value)}
-                    placeholder="Value extracted by AI"
+                    placeholder="Value extracted from the document"
                   />
-                </label>
-                <label>
-                  Corrected Value
+                </div>
+                <div className="form-field">
+                  <label htmlFor="correction-value">Corrected value</label>
                   <input
+                    id="correction-value"
                     type="text"
                     value={correctedValue}
                     onChange={(e) => setCorrectedValue(e.target.value)}
                     placeholder="Reviewer-verified value"
                     required
                   />
-                </label>
-                <label>
-                  Correction Reason (required)
+                </div>
+                <div className="form-field">
+                  <label htmlFor="correction-reason">Correction reason (required)</label>
                   <input
+                    id="correction-reason"
                     type="text"
                     value={correctionReason}
                     onChange={(e) => setCorrectionReason(e.target.value)}
@@ -312,9 +313,9 @@ export function ReviewerVerificationPanel({
                     required
                     minLength={5}
                   />
-                </label>
-                <button type="submit" className="btn btn-secondary" disabled={busy || !canAct}>
-                  Save Correction
+                </div>
+                <button type="submit" className="btn btn--secondary" disabled={busy || !canAct}>
+                  Save correction
                 </button>
               </form>
             </div>
@@ -324,32 +325,30 @@ export function ReviewerVerificationPanel({
           <div style={{ marginBottom: '1.25rem' }}>
             <h3>Verification Checks &amp; Citations</h3>
             {report.checks.map((check) => (
-              <div
-                key={check.checkName}
-                className="card"
-                style={{ padding: '0.85rem', marginBottom: '0.75rem' }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+              <div key={check.checkName} className="card">
+                <div className="meta-row">
                   <strong>{check.checkName}</strong>
                   <span>
                     Status: <strong>{check.status}</strong>
                   </span>
                 </div>
-                <p style={{ margin: '0.4rem 0' }}>{check.explanation}</p>
-                <div className="muted" style={{ fontSize: '0.85rem' }}>
+                <p>{check.explanation}</p>
+                <div className="muted check-values">
                   Extracted values: <code>{JSON.stringify(check.extractedValues)}</code>
                 </div>
                 {check.citations.length > 0 && (
-                  <div style={{ marginTop: '0.5rem' }}>
+                  <div>
                     <strong>Citations:</strong>
-                    <ul>
+                    <ul className="citation-list">
                       {check.citations.map((citation) => (
                         <li key={citation.chunkId}>
-                          {citation.sourceTitle} (v{citation.sourceVersion}) —{' '}
-                          {citation.locationLabel}{' '}
+                          <span>
+                            {citation.sourceTitle} (v{citation.sourceVersion}) —{' '}
+                            {citation.locationLabel}
+                          </span>
                           <button
                             type="button"
-                            className="btn btn-secondary"
+                            className="btn btn--secondary"
                             onClick={() => void handleOpenCitation(citation)}
                           >
                             Open cited rule
@@ -365,14 +364,14 @@ export function ReviewerVerificationPanel({
 
           {/* Cited Admission-Rule Source Viewer */}
           {citedSource && (
-            <div className="card" style={{ padding: '1rem', marginBottom: '1.25rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="card">
+              <div className="panel-header">
                 <h3>
                   Cited Rule Source: {citedSource.title} (v{citedSource.version})
                 </h3>
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="btn btn--secondary"
                   onClick={() => setCitedSource(null)}
                 >
                   Close
@@ -384,37 +383,29 @@ export function ReviewerVerificationPanel({
               {citedSource.chunks.map((chunk) => (
                 <div
                   key={chunk.id}
-                  style={{
-                    padding: '0.5rem',
-                    marginBottom: '0.5rem',
-                    border:
-                      chunk.id === highlightedChunkId ? '2px solid #2563eb' : '1px solid #e2e8f0',
-                    borderRadius: '6px',
-                  }}
+                  className={`citation-chunk${chunk.id === highlightedChunkId ? ' citation-chunk--active' : ''}`}
                 >
-                  <div className="muted" style={{ fontSize: '0.8rem' }}>
-                    {chunk.locationLabel}
-                  </div>
-                  <p style={{ whiteSpace: 'pre-wrap', margin: '0.25rem 0 0' }}>{chunk.content}</p>
+                  <div className="muted">{chunk.locationLabel}</div>
+                  <p className="citation-chunk__content">{chunk.content}</p>
                 </div>
               ))}
             </div>
           )}
         </>
       ) : (
-        <p className="muted" style={{ marginBottom: '1rem' }}>
-          No RAG verification report has been run for this application yet.
+        <p className="muted">
+          No verification report has been run for this application yet.
         </p>
       )}
 
       {/* Accept or Override AI Result & Record Final Decision */}
       {canAct && (
-        <div className="card" style={{ padding: '1rem', marginBottom: '1.25rem' }}>
-          <h3>Record Final Human Decision</h3>
-          <form onSubmit={(e) => void handleSubmitDecision(e)}>
+        <div className="card">
+          <h3>Record final human decision</h3>
+          <form className="form-grid form-grid--wide" onSubmit={(e) => void handleSubmitDecision(e)}>
             {report && (
-              <div style={{ marginBottom: '0.75rem' }}>
-                <label style={{ marginRight: '1rem' }}>
+              <div className="choice-row">
+                <label>
                   <input
                     type="radio"
                     name="overrideAction"
@@ -422,7 +413,7 @@ export function ReviewerVerificationPanel({
                     checked={overrideAction === 'ACCEPTED_AI'}
                     onChange={() => setOverrideAction('ACCEPTED_AI')}
                   />{' '}
-                  Accept AI Suggestion ({report.overallStatus})
+                  Accept suggestion ({report.overallStatus})
                 </label>
                 <label>
                   <input
@@ -432,28 +423,30 @@ export function ReviewerVerificationPanel({
                     checked={overrideAction === 'OVERRIDDEN_AI'}
                     onChange={() => setOverrideAction('OVERRIDDEN_AI')}
                   />{' '}
-                  Override AI Suggestion
+                  Override suggestion
                 </label>
               </div>
             )}
 
             {report && overrideAction === 'OVERRIDDEN_AI' && (
-              <label>
-                Override Reason (required)
+              <div className="form-field">
+                <label htmlFor="override-reason">Override reason (required)</label>
                 <input
+                  id="override-reason"
                   type="text"
                   value={overrideReason}
                   onChange={(e) => setOverrideReason(e.target.value)}
-                  placeholder="Explain why you are overriding the AI suggestion"
+                  placeholder="Explain why you are overriding the suggestion"
                   required
                   minLength={5}
                 />
-              </label>
+              </div>
             )}
 
-            <label>
-              Final Decision
+            <div className="form-field">
+              <label htmlFor="final-decision">Final decision</label>
               <select
+                id="final-decision"
                 value={decision}
                 onChange={(e) => setDecision(e.target.value as ReviewDecision)}
               >
@@ -461,11 +454,12 @@ export function ReviewerVerificationPanel({
                 <option value="NEEDS_INFORMATION">Needs Review</option>
                 <option value="REJECTED">Rejected</option>
               </select>
-            </label>
+            </div>
 
-            <label>
-              Decision Justification (required)
+            <div className="form-field">
+              <label htmlFor="decision-justification">Decision justification (required)</label>
               <textarea
+                id="decision-justification"
                 rows={3}
                 value={justification}
                 onChange={(e) => setJustification(e.target.value)}
@@ -473,9 +467,9 @@ export function ReviewerVerificationPanel({
                 required
                 minLength={5}
               />
-            </label>
+            </div>
 
-            <button type="submit" className="btn btn-primary" disabled={busy}>
+            <button type="submit" className="btn" disabled={busy}>
               Record {DECISION_LABELS[decision]} Decision
             </button>
           </form>
@@ -484,8 +478,8 @@ export function ReviewerVerificationPanel({
 
       {/* Reviewer Corrections History */}
       {corrections.length > 0 && (
-        <div className="card" style={{ padding: '1rem', marginBottom: '1.25rem' }}>
-          <h3>Reviewer Field Corrections History</h3>
+        <div className="card">
+          <h3>Reviewer field corrections history</h3>
           <ul>
             {corrections.map((item) => (
               <li key={item.id} style={{ marginBottom: '0.5rem' }}>

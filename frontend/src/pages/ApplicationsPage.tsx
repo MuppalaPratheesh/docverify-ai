@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { ApplicationStatusBadge } from '../components/StatusBadge';
 import { ApiError } from '../lib/api';
 import { listApplications } from '../lib/applicationsApi';
@@ -40,6 +40,10 @@ export function ApplicationsPage() {
       cancelled = true;
     };
   }, []);
+
+  if (user?.role === 'REVIEWER') {
+    return <Navigate to="/reviewer/applications" replace />;
+  }
 
   return (
     <section className="panel" aria-labelledby="applications-heading">

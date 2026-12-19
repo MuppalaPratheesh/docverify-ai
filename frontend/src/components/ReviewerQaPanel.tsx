@@ -61,18 +61,18 @@ export function ReviewerQaPanel({ applicationId }: Props) {
 
   return (
     <section className="panel" aria-label="Reviewer Grounded Q&A">
-      <h2>Grounded Reviewer Q&amp;A (US-10)</h2>
+      <h2>Grounded reviewer Q&amp;A</h2>
       <p className="muted">
         Answers use only extracted data from this application and retrieved approved admissions
         rules. If evidence is insufficient, the system refuses to guess.
       </p>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
+      <div className="button-row">
         {SUGGESTED_QUESTIONS.map((q) => (
           <button
             key={q}
             type="button"
-            className="btn btn-secondary"
+            className="btn btn--secondary"
             disabled={busy}
             onClick={() => void submitQuestion(q)}
           >
@@ -81,10 +81,11 @@ export function ReviewerQaPanel({ applicationId }: Props) {
         ))}
       </div>
 
-      <form onSubmit={handleFormSubmit} style={{ marginBottom: '1rem' }}>
-        <label>
-          Ask a question about this application
+      <form className="form-grid form-grid--wide" onSubmit={handleFormSubmit}>
+        <div className="form-field">
+          <label htmlFor="reviewer-question">Ask a question about this application</label>
           <input
+            id="reviewer-question"
             type="text"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
@@ -92,39 +93,35 @@ export function ReviewerQaPanel({ applicationId }: Props) {
             minLength={3}
             required
           />
-        </label>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
-          {busy ? 'Searching sources...' : 'Ask Question'}
+        </div>
+        <button type="submit" className="btn" disabled={busy}>
+          {busy ? 'Searching sources...' : 'Ask question'}
         </button>
       </form>
 
-      {error && <div className="alert alert-error">{error}</div>}
+      {error && <div className="alert alert--error">{error}</div>}
 
       {history.length === 0 ? (
         <p className="muted">No reviewer questions asked for this application yet.</p>
       ) : (
         <div>
           {history.map((item) => (
-            <article
-              key={item.id}
-              className="card"
-              style={{ padding: '0.85rem', marginBottom: '0.75rem' }}
-            >
+            <article key={item.id} className="card">
               <div>
                 <strong>Q:</strong> {item.question}
               </div>
-              <p style={{ margin: '0.4rem 0' }}>
+              <p>
                 <strong>A:</strong> {item.answer}
               </p>
               {item.insufficientEvidence && (
-                <div className="muted" style={{ fontSize: '0.85rem' }}>
+                <div className="muted">
                   Insufficient evidence — answer not guessed.
                 </div>
               )}
               {item.citations.length > 0 && (
-                <div style={{ marginTop: '0.4rem', fontSize: '0.85rem' }}>
+                <div>
                   <strong>Citations:</strong>
-                  <ul>
+                  <ul className="citation-list">
                     {item.citations.map((c, idx) => (
                       <li key={idx}>
                         {c.sourceType === 'KNOWLEDGE_BASE'
@@ -135,7 +132,7 @@ export function ReviewerQaPanel({ applicationId }: Props) {
                   </ul>
                 </div>
               )}
-              <div className="muted" style={{ fontSize: '0.8rem', marginTop: '0.4rem' }}>
+              <div className="muted">
                 Model: <code>{item.modelName}</code> · Prompt:{' '}
                 <code>
                   {item.promptName}@{item.promptVersion}

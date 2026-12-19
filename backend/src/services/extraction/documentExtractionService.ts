@@ -223,6 +223,34 @@ export class DocumentExtractionService {
     });
   }
 
+  /**
+   * Extract any active application documents that do not yet have usable text.
+   * Verification and Q&A call this so older uploads still produce readable fields.
+   */
+  async ensureExtractionsForApplication(applicationId: string, actorId?: string | null) {
+    const documents = await prisma.document.findMany({
+      where: { applicationId, status: 'ACTIVE' },
+      include: { extraction: true },
+      orderBy: { uploadedAt: 'asc' },
+    });
+
+    for (const document of documents) {
+      const hasUsableText =
+        Boolean(document.extraction?.extractedText?.trim()) &&
+        document.extraction?.status !== ExtractionStatus.FAILED;
+      if (hasUsableText) {
+        continue;
+      }
+
+      try {
+        await this.extractAndStoreForDocument(document.id, actorId);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'Unknown extraction error';
+        console.warn(`Skipped text extraction for document ${document.id}: ${message}`);
+      }
+    }
+  }
+
   private async extractFromPdf(input: ExtractionInput): Promise<ExtractionOutcome> {
     let embedded: PdfEmbeddedTextResult;
     try {

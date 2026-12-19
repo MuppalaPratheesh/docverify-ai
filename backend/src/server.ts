@@ -1,5 +1,6 @@
 import { createApp } from './app';
 import { env } from './config/env';
+import { bootstrapLocalKnowledgeBase } from './services/rag/bootstrapKnowledgeBase';
 
 const app = createApp();
 
@@ -10,6 +11,11 @@ const server = app.listen(env.PORT, env.HOST, () => {
   );
   // eslint-disable-next-line no-console
   console.log(`Health check: http://localhost:${env.PORT}/api/health`);
+
+  void bootstrapLocalKnowledgeBase().catch((error: unknown) => {
+    // eslint-disable-next-line no-console
+    console.error('Knowledge-base bootstrap failed:', error);
+  });
 });
 
 function shutdown(signal: string) {

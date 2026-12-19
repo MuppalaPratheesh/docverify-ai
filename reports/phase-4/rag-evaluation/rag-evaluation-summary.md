@@ -1,20 +1,20 @@
 # Phase 4 RAG Q&A evaluation
 
-Generated at: 2026-12-19T07:03:45.290Z
+Generated at: 2026-12-19T13:49:27.038Z
 
 This report contains measured results from the existing DocVerify AI knowledge-base and reviewer Q&A services. Retrieval, chunking, prompt, and answer-synthesis rules were not changed.
 
 ## Pipeline actually executed
 
-- Live embedding retrieval available: no
-- Live retrieval error: Embedding provider is set to "stub". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings.
-- Live admin retrieve HTTP status: 503
-- Live admin ingest attempts: SRC-POLICY=503, SRC-CORRECTION=503, SRC-RESUBMISSION=503, SRC-DECISION=503
+- Live embedding retrieval available: yes
+
+- Live admin retrieve HTTP status: 200
+- Live admin ingest attempts: SRC-POLICY=201, SRC-CORRECTION=201, SRC-RESUBMISSION=201, SRC-DECISION=201
 - Layer B ingested chunks: 13
 - Questions scored: 29
-- HTTP reviewer Q&A status: 503
-- HTTP reviewer Q&A error: Embedding provider is set to "stub". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings.
-- Persisted Layer B Q&A log: cmxu2mkxx007jtsfcxiv90sbu
+- HTTP reviewer Q&A status: 201
+
+- Persisted Layer B Q&A log: cmxuh4b5l00antswwp7d40acb
 - Q&A audit record found: yes
 
 ## Metrics
@@ -37,13 +37,13 @@ Formulas: `reports/phase-4/rag-evaluation/metric-definitions.md`.
 
 ## Limitations
 
-- Live embedding retrieval was unavailable: Embedding provider is set to "stub". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings. Measured retrieval uses Layer B lexical embeddings with the existing KnowledgeBaseService.
+- Live embedding retrieval succeeded and is recorded separately from Layer B.
 - AI_PROVIDER remains stub. ReviewerQaService records prompt metadata and synthesizes answers with deterministic grounded rules; it does not execute a live LLM.
 - Layer B retrieval quality is not live semantic embedding quality.
 - Procedure sources for correction, resubmission, and verification decisions are evaluation fixtures ingested through KnowledgeBaseService. They are not in the default shipped policy file.
 - Gold expected answers are reference labels. Reported answers are the actual ReviewerQaService outputs.
 - Faithfulness uses deterministic claim extraction from the actual answer, not a human or LLM judge.
-- HTTP reviewer Q&A returned status 503: Embedding provider is set to "stub". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings.
+- HTTP reviewer Q&A returned status 201.
 
 ## Failed examples
 
@@ -53,7 +53,7 @@ Formulas: `reports/phase-4/rag-evaluation/metric-definitions.md`.
 - Retrieval failure: no
 - Answer-generation failure: yes
 - Actual insufficientEvidence: false
-- Actual answer: According to Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 596-903): ## Resubmission and Application Status
+- Actual answer: According to Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 588-895): ## Resubmission and Application Status
 
 After a reviewer creates a document request, the application status changes to
 NEEDS_INFORMATION.
@@ -69,7 +69,7 @@ document types. The applicant's transcript (TRN-EVAL-VALID-01.pdf) shows GPA 3.5
 - Retrieval failure: no
 - Answer-generation failure: yes
 - Actual insufficientEvidence: false
-- Actual answer: According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Academic Transcript Requirements, chars 826-1290): ## Academic Transcript Requirements
+- Actual answer: According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Academic Transcript Requirements, chars 818-1282): ## Academic Transcript Requirements
 
 An official academic transcript must list all completed undergraduate courses,
 credit weights, individual course grades, and the cumulative Grade Point Average
@@ -99,7 +99,7 @@ admissions committee evaluation.
 - Retrieval failure: no
 - Answer-generation failure: yes
 - Actual insufficientEvidence: false
-- Actual answer: Based on Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 596-903): ## Resubmission and Application Status
+- Actual answer: Based on Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 588-895): ## Resubmission and Application Status
 
 After a reviewer creates a document request, the application status changes to
 NEEDS_INFORMATION.
@@ -115,7 +115,7 @@ document types.
 - Retrieval failure: no
 - Answer-generation failure: yes
 - Actual insufficientEvidence: false
-- Actual answer: Based on Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 261-824): ## Degree Certificate Requirements
+- Actual answer: Based on Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 253-816): ## Degree Certificate Requirements
 
 Applicants for the Synthetic Master of Information Technology program must hold
 a recognized undergraduate bachelor's degree in Computer Science, Information
@@ -133,7 +133,7 @@ official final degree certificate is submitted prior to enrollment.
 - Retrieval failure: no
 - Answer-generation failure: yes
 - Actual insufficientEvidence: false
-- Actual answer: Based on Phase 4 RAG Eval Field Correction Procedure (v1.0.0, Section: Field Correction Procedure, chars 230-726): ## Field Correction Procedure
+- Actual answer: Based on Phase 4 RAG Eval Field Correction Procedure (v1.0.0, Section: Field Correction Procedure, chars 222-718): ## Field Correction Procedure
 
 A reviewer may correct an extracted academic document field when the extracted
 value is incomplete or does not match the uploaded document.
@@ -153,7 +153,7 @@ stored. A field correction does not change Application.status by itself.
 - Retrieval failure: no
 - Answer-generation failure: yes
 - Actual insufficientEvidence: false
-- Actual answer: Based on Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 261-824): ## Degree Certificate Requirements
+- Actual answer: Based on Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 253-816): ## Degree Certificate Requirements
 
 Applicants for the Synthetic Master of Information Technology program must hold
 a recognized undergraduate bachelor's degree in Computer Science, Information
@@ -172,7 +172,7 @@ official final degree certificate is submitted prior to enrollment.
 - Retrieval failure: no
 - Answer-generation failure: yes
 - Actual insufficientEvidence: false
-- Actual answer: According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Academic Transcript Requirements, chars 826-1290): ## Academic Transcript Requirements
+- Actual answer: According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Academic Transcript Requirements, chars 818-1282): ## Academic Transcript Requirements
 
 An official academic transcript must list all completed undergraduate courses,
 credit weights, individual course grades, and the cumulative Grade Point Average
@@ -181,7 +181,7 @@ credit weights, individual course grades, and the cumulative Grade Point Average
 The minimum required cumulative GPA for standard admission is 3.0 on a 4.0
 scale (or equivalent 75% / Second Class Upper division). Applications with a
 cumulative GPA between 2.7 and 2.99 are flagged as NEEDS_REVIEW for manual
-admissions committee evaluation.
+admissions committee evaluation. The applicant's transcript (TRN-EVAL-VALID-01.pdf) shows GPA 3.55 / 4.
 - answer-generation failure: expected an insufficient-evidence refusal
 - citation failure: insufficient-evidence question returned a grounded citation set
 
@@ -191,7 +191,7 @@ admissions committee evaluation.
 - Retrieval failure: no
 - Answer-generation failure: yes
 - Actual insufficientEvidence: false
-- Actual answer: Based on Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 596-903): ## Resubmission and Application Status
+- Actual answer: Based on Phase 4 RAG Eval Resubmission Procedure (v1.0.0, Section: Resubmission and Application Status, chars 588-895): ## Resubmission and Application Status
 
 After a reviewer creates a document request, the application status changes to
 NEEDS_INFORMATION.
@@ -208,7 +208,7 @@ document types.
 - Retrieval failure: no
 - Answer-generation failure: yes
 - Actual insufficientEvidence: false
-- Actual answer: According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 261-824): ## Degree Certificate Requirements
+- Actual answer: According to Phase 4 RAG Eval Synthetic Admissions Policy (v1.0.0, Section: Degree Certificate Requirements, chars 253-816): ## Degree Certificate Requirements
 
 Applicants for the Synthetic Master of Information Technology program must hold
 a recognized undergraduate bachelor's degree in Computer Science, Information

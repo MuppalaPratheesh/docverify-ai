@@ -126,8 +126,8 @@ Legend: **Auto** = covered by current Jest tests; **Partial** = some paths cover
 |---|---|---|---|---|---|
 | US-01 Registration | Auto (`password`, `authValidation`, regression) | Auto (`auth.integration`, Phase 4 API) | API E2E register/login; Manual `/register` `/login` | Session cookie, duplicate email, unique DB constraint, role injection rejected | None for API |
 | US-02 Document submission | Auto (`fileValidation`, ownership) | Auto (`applications.integration`, Phase 4 API) | API E2E degree/transcript/language upload; Manual UI | PDF/JPEG/PNG, MIME rejection, oversized file, missing file, post-submit upload blocked | None for core API |
-| US-03 Status tracking | Auto (`applicationStatus`) | Auto (Phase 4 status transitions + unauthorized access) | API E2E status after submit/review/complete | Applicant can read status after each transition; other applicants receive 403 | Manual UI badge remains |
-| US-04 Extraction and classification | Partial (`documentExtraction`, classification stub, fieldParser) | Auto (extract GET/POST, missing labelled fields, corrupt PDF failure) | API E2E extraction before review | Digital extraction and honest failure pass | Exact labelled-name assertions failed: parser continues into the next label |
+| US-03 Status tracking | Auto (`applicationStatus`) | Auto (Phase 4 status transitions + unauthorized access) | API E2E status after submit/review/complete; browser walkthrough 19 December 2026 | Applicant can read status after each transition; other applicants receive 403 | No automated browser suite |
+| US-04 Extraction and classification | Auto (`documentExtraction`, classification stub, fieldParser) | Auto (extract GET/POST, missing labelled fields, corrupt PDF failure) | API E2E extraction before review | Local labelled-name assertions passed; digital extraction and honest failure pass | Product classification remains stubbed; committed CI still fails the old parser assertions |
 | US-05 Verification reports and review | Auto (`ragVerification`, reviewer workflow) | Auto (stub `503`, GET report after offline persist) | API E2E report retrieval and advisory flags | Stored report, evidence checks, no auto decision | Live embedding HTTP path remains out of default CI |
 | US-06 Corrections and decisions | Auto (decision schema, workflow) | Auto (correction POST/GET, override without reason `400`) | API E2E correction and override decision | Original AI value retained; decision completes the application | Manual UI forms remain |
 | US-07 Document requests | Auto (request schema, status rules) | Auto (`reviewer.integration`, Phase 4 request tracking) | API E2E request + replacement | `OPEN` → `RESOLVED`; foreign applicant denied | None for core API |
@@ -173,18 +173,18 @@ Inspection of `backend/tests/` on the current tree:
 
 Frontend: lint + typecheck + build only.
 
-Measured Member 1 Phase 4 run (19 December 2026, isolated `docverify_test`):
+Measured Member 1 Phase 4 run (19 December 2026, isolated `docverify_test`, current working tree):
 
 | Command | Cases | Passed | Failed | Skipped |
 |---|---|---|---|---|
-| `npm test` | 136 | 132 | 4 | 0 |
-| Unit | 95 | 93 | 2 | 0 |
+| `npm test` | 136 | 134 | 2 | 0 |
+| Unit | 95 | 95 | 0 | 0 |
 | Integration | 37 | 37 | 0 | 0 |
 | Database | 3 | 2 | 1 | 0 |
 | E2E | 1 | 0 | 1 | 0 |
-| Evaluation metric tests | 15 | 15 | 0 | 0 |
+| Evaluation metric tests | 23 | 23 | 0 | 0 |
 
-The four failed Jest cases are labelled-name extraction on synthetic transcript and language text, plus the unsupported housing-lottery Q&A refusal in both database persistence and the academic E2E workflow. Those assertions were not weakened. Full counts and the recorded Q&A answer are in [`docs/testing.md`](../testing.md).
+The two failed Jest cases are the unsupported housing-lottery Q&A refusal in both database persistence and the academic E2E workflow. Those assertions were not weakened. Full counts are in [`docs/testing.md`](../testing.md). Committed CI still failed the two labelled-name parser assertions.
 
 ---
 
@@ -192,8 +192,8 @@ The four failed Jest cases are labelled-name extraction on synthetic transcript 
 
 These items remain after the automated Phase 4 suite was added. Failed product-contract assertions are listed first and were left failing.
 
-1. Exact labelled-name extraction remains a failing product assertion until the parser stops at the labelled value.
-2. Unsupported Q&A refusal for questions outside the synthetic policy remains a failing product assertion.
+1. Unsupported Q&A refusal for questions outside the synthetic policy remains a failing product assertion.
+2. Committed CI still fails the labelled-name parser assertions even though the local working tree now passes them.
 3. Live Tesseract job, excluded from default CI.
 4. Live Qdrant job, excluded from default CI.
 5. Optional browser E2E harness; until then, keep the manual checklist in section 2.3.
@@ -216,7 +216,7 @@ These items remain after the automated Phase 4 suite was added. Failed product-c
 
 **Exit for a later measured evaluation run**
 
-- `npm test` result recorded from that run. The 19 December 2026 suite recorded 132 passed and 4 failed; skipped cases were not counted as passed.
+- `npm test` result recorded from that run. The 19 December 2026 working-tree suite recorded 134 passed and 2 failed; skipped cases were not counted as passed.
 - Metric numerators/denominators recorded per [`evaluation-metrics.md`](evaluation-metrics.md).
 - Manual E2E checklist signed with date and commit SHA.
 - Limitations encountered are listed with the results.
