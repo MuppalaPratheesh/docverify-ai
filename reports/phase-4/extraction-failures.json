@@ -1,0 +1,58 @@
+[
+  {
+    "id": "TRN-EDGE-POOR-01",
+    "status": "LOW_CONFIDENCE",
+    "failureReason": "OCR confidence (0.27) is below the required threshold (0.65)",
+    "scenario": "poor-quality-scanned-document",
+    "method": "OCR_IMAGE"
+  },
+  {
+    "id": "TRN-EDGE-ROT90-01",
+    "status": "LOW_CONFIDENCE",
+    "failureReason": "OCR confidence (0.31) is below the required threshold (0.65)",
+    "scenario": "rotated-document",
+    "method": "OCR_IMAGE"
+  },
+  {
+    "id": "LNG-EDGE-ROT180-01",
+    "status": "LOW_CONFIDENCE",
+    "failureReason": "OCR confidence (0.17) is below the required threshold (0.65)",
+    "scenario": "rotated-document",
+    "method": "OCR_IMAGE"
+  },
+  {
+    "id": "TRN-EDGE-SCANPDF-01",
+    "status": "FAILED",
+    "failureReason": "OCR extraction failed: Scanned PDF OCR requires rasterizing PDF pages to images before passing to local tesseract CLI",
+    "scenario": "poor-quality-scanned-document",
+    "method": "OCR_SCANNED_PDF"
+  },
+  {
+    "id": "INV-CORRUPT-PDF-01",
+    "status": "FAILED",
+    "failureReason": "Unreadable or corrupted PDF file: Invalid PDF structure",
+    "scenario": "corrupt-pdf",
+    "method": "PDF_EMBEDDED_TEXT"
+  },
+  {
+    "id": "INV-EMPTY-01",
+    "status": "FAILED",
+    "failureReason": "Document file is empty and cannot be read",
+    "scenario": "empty-file",
+    "method": null
+  },
+  {
+    "id": "INV-FAKE-PDF-01",
+    "status": "FAILED",
+    "failureReason": "Unreadable file: content does not match a valid PDF, JPEG, or PNG signature",
+    "scenario": "signature-mismatch",
+    "method": null
+  },
+  {
+    "id": "INV-MIME-MISMATCH-01",
+    "status": "FAILED",
+    "failureReason": "File signature (image/jpeg) does not match declared MIME type (application/pdf)",
+    "scenario": "mime-mismatch",
+    "method": null
+  }
+]

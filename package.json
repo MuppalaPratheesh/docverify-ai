@@ -13,6 +13,8 @@
     "test:phase4": "npm --prefix backend run test:phase4",
     "dataset:phase4:generate": "npm --prefix backend run dataset:phase4:generate",
     "dataset:phase4:validate": "npm --prefix backend run dataset:phase4:validate",
+    "eval:phase4:extraction": "npm --prefix backend run eval:phase4:extraction",
+    "test:evaluation": "npm --prefix backend run test:evaluation",
     "format": "npm --prefix backend run format && npm --prefix frontend run format",
     "format:check": "npm --prefix backend run format:check && npm --prefix frontend run format:check",
     "docker:up": "docker compose up --build",

@@ -1,0 +1,933 @@
+{
+  "generatedAt": "2026-12-19T06:47:23.042Z",
+  "split": "evaluation",
+  "sampleCount": 12,
+  "metrics": {
+    "applicantName": {
+      "samples": 12,
+      "exactMatches": 0,
+      "truePositive": 0,
+      "falsePositive": 11,
+      "falseNegative": 12,
+      "trueNegative": 0,
+      "goldPresent": 12,
+      "goldMissing": 0,
+      "predictedPresent": 11,
+      "exactMatchAccuracy": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": null,
+      "missingFieldDetectionRate": null
+    },
+    "institutionName": {
+      "samples": 12,
+      "exactMatches": 11,
+      "truePositive": 10,
+      "falsePositive": 0,
+      "falseNegative": 1,
+      "trueNegative": 1,
+      "goldPresent": 11,
+      "goldMissing": 1,
+      "predictedPresent": 10,
+      "exactMatchAccuracy": 0.9166666666666666,
+      "precision": 1,
+      "recall": 0.9090909090909091,
+      "f1": 0.9523809523809523,
+      "missingFieldDetectionRate": 1
+    },
+    "registrationOrCertificateId": {
+      "samples": 12,
+      "exactMatches": 0,
+      "truePositive": 0,
+      "falsePositive": 0,
+      "falseNegative": 12,
+      "trueNegative": 0,
+      "goldPresent": 12,
+      "goldMissing": 0,
+      "predictedPresent": 0,
+      "exactMatchAccuracy": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null,
+      "missingFieldDetectionRate": null
+    },
+    "documentDate": {
+      "samples": 12,
+      "exactMatches": 10,
+      "truePositive": 9,
+      "falsePositive": 1,
+      "falseNegative": 2,
+      "trueNegative": 1,
+      "goldPresent": 11,
+      "goldMissing": 1,
+      "predictedPresent": 10,
+      "exactMatchAccuracy": 0.8333333333333334,
+      "precision": 0.9,
+      "recall": 0.8181818181818182,
+      "f1": 0.8571428571428572,
+      "missingFieldDetectionRate": 1
+    },
+    "qualification": {
+      "samples": 12,
+      "exactMatches": 12,
+      "truePositive": 0,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "trueNegative": 12,
+      "goldPresent": 0,
+      "goldMissing": 12,
+      "predictedPresent": 0,
+      "exactMatchAccuracy": 1,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "missingFieldDetectionRate": 1
+    },
+    "courses": {
+      "samples": 12,
+      "exactMatches": 12,
+      "truePositive": 0,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "trueNegative": 12,
+      "goldPresent": 0,
+      "goldMissing": 12,
+      "predictedPresent": 0,
+      "exactMatchAccuracy": 1,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "missingFieldDetectionRate": 1
+    },
+    "marksGradesScores": {
+      "samples": 12,
+      "exactMatches": 11,
+      "truePositive": 10,
+      "falsePositive": 0,
+      "falseNegative": 1,
+      "trueNegative": 1,
+      "goldPresent": 11,
+      "goldMissing": 1,
+      "predictedPresent": 10,
+      "exactMatchAccuracy": 0.9166666666666666,
+      "precision": 1,
+      "recall": 0.9090909090909091,
+      "f1": 0.9523809523809523,
+      "missingFieldDetectionRate": 1
+    },
+    "proficiencyLevel": {
+      "samples": 12,
+      "exactMatches": 1,
+      "truePositive": 0,
+      "falsePositive": 0,
+      "falseNegative": 11,
+      "trueNegative": 1,
+      "goldPresent": 11,
+      "goldMissing": 1,
+      "predictedPresent": 0,
+      "exactMatchAccuracy": 0.08333333333333333,
+      "precision": null,
+      "recall": 0,
+      "f1": null,
+      "missingFieldDetectionRate": 1
+    },
+    "expiryDate": {
+      "samples": 12,
+      "exactMatches": 12,
+      "truePositive": 0,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "trueNegative": 12,
+      "goldPresent": 0,
+      "goldMissing": 12,
+      "predictedPresent": 0,
+      "exactMatchAccuracy": 1,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "missingFieldDetectionRate": 1
+    }
+  },
+  "classification": {
+    "accuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "note": "Classification metrics are n/a because the existing AI service produced no predictedDocumentType values. AiService.executeOperation currently returns STUB_NOT_EXECUTED and does not call a live LLM."
+  },
+  "samples": [
+    {
+      "id": "LNG-EVAL-IELTS-VALID-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "valid-language-certificate",
+      "relativePath": "language-certificates/LNG-EVAL-IELTS-VALID-01.pdf",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "confidence": 1,
+        "characterCount": 289,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocVerify AI Phase 4 fixture\nIELTS Academic\nCandidate Name: Jordan Synthetic\nDate of Birth: 1998-09-20\nCertificate ID: SYN-IELTS-EVAL-2002\nProficiency Level: C1\nOverall Band Score: 7.5\nTest Date: 2"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "SYN-IELTS-EVAL-2002",
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7.5,
+        "proficiencyLevel": "C1",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Jordan Synthetic\nDate of Birth",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": null,
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7.5,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TP",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "TP",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TP",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Jordan Synthetic\" predicted=\"Jordan Synthetic\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"SYN-IELTS-EVAL-2002\" predicted=null",
+        "proficiencyLevel: gold=\"C1\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EVAL-TOEFL-VALID-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "valid-language-certificate",
+      "relativePath": "language-certificates/LNG-EVAL-TOEFL-VALID-01.pdf",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "confidence": 1,
+        "characterCount": 278,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocVerify AI Phase 4 fixture\nTOEFL iBT\nCandidate Name: Riley Placeholder\nDate of Birth: 2000-01-08\nCertificate ID: SYN-TOEFL-EVAL-2003\nProficiency Level: C1\nTotal Score: 100\nTest Date: 2026-03-12\nI"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Riley Placeholder",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "SYN-TOEFL-EVAL-2003",
+        "documentDate": "2026-03-12",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 100,
+        "proficiencyLevel": "C1",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Riley Placeholder\nDate of Birth",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": null,
+        "documentDate": "2026-03-12",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 100,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TP",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "TP",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TP",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Riley Placeholder\" predicted=\"Riley Placeholder\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"SYN-TOEFL-EVAL-2003\" predicted=null",
+        "proficiencyLevel: gold=\"C1\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EVAL-CAM-VALID-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "valid-language-certificate",
+      "relativePath": "language-certificates/LNG-EVAL-CAM-VALID-01.pdf",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "confidence": 1,
+        "characterCount": 249,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocVerify AI Phase 4 fixture\nCambridge C1 Advanced\nCandidate Name: Jordan Synthetic\nDate of Birth: 1998-09-20\nCertificate ID: SYN-CAM-EVAL-2002\nProficiency Level: C1\nOverall Score: 180\nTest Date: 2"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "institutionName": null,
+        "registrationOrCertificateId": "SYN-CAM-EVAL-2002",
+        "documentDate": "2026-02-18",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 180,
+        "proficiencyLevel": "C1",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Jordan Synthetic\nDate of Birth",
+        "institutionName": null,
+        "registrationOrCertificateId": null,
+        "documentDate": "2026-02-18",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 180,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TN",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "TP",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TP",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Jordan Synthetic\" predicted=\"Jordan Synthetic\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"SYN-CAM-EVAL-2002\" predicted=null",
+        "proficiencyLevel: gold=\"C1\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EVAL-EXPIRED-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "expired-language-certificate",
+      "relativePath": "language-certificates/LNG-EVAL-EXPIRED-01.pdf",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "confidence": 1,
+        "characterCount": 293,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocVerify AI Phase 4 fixture\nIELTS Academic\nCandidate Name: Jordan Synthetic\nDate of Birth: 1998-09-20\nCertificate ID: SYN-IELTS-EVAL-EXP-2002\nProficiency Level: C1\nOverall Band Score: 7.0\nTest Dat"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "SYN-IELTS-EVAL-EXP-2002",
+        "documentDate": "2023-01-15",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7,
+        "proficiencyLevel": "C1",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Jordan Synthetic\nDate of Birth",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": null,
+        "documentDate": "2023-01-15",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TP",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "TP",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TP",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Jordan Synthetic\" predicted=\"Jordan Synthetic\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"SYN-IELTS-EVAL-EXP-2002\" predicted=null",
+        "proficiencyLevel: gold=\"C1\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EVAL-NOSCORE-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "missing-test-scores",
+      "relativePath": "language-certificates/LNG-EVAL-NOSCORE-01.pdf",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "confidence": 1,
+        "characterCount": 268,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocVerify AI Phase 4 fixture\nIELTS Academic\nCandidate Name: Jordan Synthetic\nDate of Birth: 1998-09-20\nCertificate ID: SYN-IELTS-EVAL-NOSCORE\nProficiency Level: C1\nTest Date: 2026-04-01\nInstitution"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "SYN-IELTS-EVAL-NOSCORE",
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": null,
+        "proficiencyLevel": "C1",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Jordan Synthetic\nDate of Birth",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": null,
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": null,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TP",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "TP",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TN",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Jordan Synthetic\" predicted=\"Jordan Synthetic\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"SYN-IELTS-EVAL-NOSCORE\" predicted=null",
+        "proficiencyLevel: gold=\"C1\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EVAL-NOLEVEL-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "missing-proficiency-levels",
+      "relativePath": "language-certificates/LNG-EVAL-NOLEVEL-01.pdf",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "confidence": 1,
+        "characterCount": 270,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocVerify AI Phase 4 fixture\nIELTS Academic\nCandidate Name: Jordan Synthetic\nDate of Birth: 1998-09-20\nCertificate ID: SYN-IELTS-EVAL-NOLEVEL\nOverall Band Score: 7.0\nTest Date: 2026-04-01\nInstituti"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "SYN-IELTS-EVAL-NOLEVEL",
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Jordan Synthetic\nDate of Birth",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": null,
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TP",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "TP",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TP",
+        "proficiencyLevel": "TN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Jordan Synthetic\" predicted=\"Jordan Synthetic\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"SYN-IELTS-EVAL-NOLEVEL\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EVAL-BADID-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "invalid-certificate-identifiers",
+      "relativePath": "language-certificates/LNG-EVAL-BADID-01.pdf",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "confidence": 1,
+        "characterCount": 272,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocVerify AI Phase 4 fixture\nIELTS Academic\nCandidate Name: Jordan Synthetic\nDate of Birth: 1998-09-20\nCertificate ID: 12\nProficiency Level: B2\nOverall Band Score: 7.0\nTest Date: 2026-04-01\nInstitu"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "12",
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7,
+        "proficiencyLevel": "B2",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Jordan Synthetic\nDate of Birth",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": null,
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TP",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "TP",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TP",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Jordan Synthetic\" predicted=\"Jordan Synthetic\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"12\" predicted=null",
+        "proficiencyLevel: gold=\"B2\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EVAL-IDMISMATCH-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "inconsistent-candidate-information",
+      "relativePath": "language-certificates/LNG-EVAL-IDMISMATCH-01.pdf",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "confidence": 1,
+        "characterCount": 291,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocVerify AI Phase 4 fixture\nIELTS Academic\nCandidate Name: Morgan Fixture\nDate of Birth: 1997-11-30\nCertificate ID: SYN-IELTS-EVAL-MISMATCH\nProficiency Level: C1\nOverall Band Score: 7.0\nTest Date:"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Morgan Fixture",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "SYN-IELTS-EVAL-MISMATCH",
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7,
+        "proficiencyLevel": "C1",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Morgan Fixture\nDate of Birth",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": null,
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TP",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "TP",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TP",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Morgan Fixture\" predicted=\"Morgan Fixture\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"SYN-IELTS-EVAL-MISMATCH\" predicted=null",
+        "proficiencyLevel: gold=\"C1\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EVAL-LOWSCORE-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "language-score-below-minimum",
+      "relativePath": "language-certificates/LNG-EVAL-LOWSCORE-01.pdf",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "confidence": 1,
+        "characterCount": 288,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocVerify AI Phase 4 fixture\nIELTS Academic\nCandidate Name: Jordan Synthetic\nDate of Birth: 1998-09-20\nCertificate ID: SYN-IELTS-EVAL-LOW\nProficiency Level: B2\nOverall Band Score: 6.0\nTest Date: 20"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "SYN-IELTS-EVAL-LOW",
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 6,
+        "proficiencyLevel": "B2",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Jordan Synthetic\nDate of Birth",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": null,
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 6,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TP",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "TP",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TP",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Jordan Synthetic\" predicted=\"Jordan Synthetic\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"SYN-IELTS-EVAL-LOW\" predicted=null",
+        "proficiencyLevel: gold=\"B2\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EVAL-NODATE-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "missing-issue-date",
+      "relativePath": "language-certificates/LNG-EVAL-NODATE-01.pdf",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "confidence": 1,
+        "characterCount": 269,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocVerify AI Phase 4 fixture\nIELTS Academic\nCandidate Name: Jordan Synthetic\nDate of Birth: 1998-09-20\nCertificate ID: SYN-IELTS-EVAL-NODATE\nProficiency Level: C1\nOverall Band Score: 7.0\nInstitutio"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "SYN-IELTS-EVAL-NODATE",
+        "documentDate": null,
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7,
+        "proficiencyLevel": "C1",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Jordan Synthetic\nDate of Birth",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": null,
+        "documentDate": null,
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TP",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "TN",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TP",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Jordan Synthetic\" predicted=\"Jordan Synthetic\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"SYN-IELTS-EVAL-NODATE\" predicted=null",
+        "proficiencyLevel: gold=\"C1\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EDGE-ROT180-01",
+      "split": "evaluation",
+      "category": "edge-case",
+      "scenario": "rotated-document",
+      "relativePath": "edge-cases/LNG-EDGE-ROT180-01.png",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "LOW_CONFIDENCE",
+        "method": "OCR_IMAGE",
+        "confidence": 0.1675,
+        "characterCount": 291,
+        "failureReason": "OCR confidence (0.17) is below the required threshold (0.65)",
+        "extractedTextPreview": "SPYTPSUT MOQMEH OTPSYPURS -UOT PNT PSUT\nTa-Pe-9282 S480 4541\nGif :adoog PUEg [[eaend\nTa : [Tans] BouUeTOT Joa\nHHIS-TWAE-SLISI-HAS Ol S}eoTst peg\n@Z-68-866T :-YF4Tg JO Syeq\nOTPSYPURS UEPAOP - SEL! SPEPTPUED\nOTWEPEOH SL TAI\nSWNYXTs & SSE4d IH"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "SYN-IELTS-EVAL-SCAN",
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7.5,
+        "proficiencyLevel": "C1",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": null,
+        "institutionName": null,
+        "registrationOrCertificateId": null,
+        "documentDate": null,
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": null,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "FN",
+        "institutionName": "FN",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "FN",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "FN",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "extraction LOW_CONFIDENCE: OCR confidence (0.17) is below the required threshold (0.65)",
+        "applicantName: gold=\"Jordan Synthetic\" predicted=null",
+        "institutionName: gold=\"Synthetic Harbor Institute\" predicted=null",
+        "registrationOrCertificateId: gold=\"SYN-IELTS-EVAL-SCAN\" predicted=null",
+        "documentDate: gold=\"2026-04-01\" predicted=null",
+        "marksGradesScores: gold=7.5 predicted=null",
+        "proficiencyLevel: gold=\"C1\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    },
+    {
+      "id": "LNG-EDGE-LOWCONTRAST-01",
+      "split": "evaluation",
+      "category": "edge-case",
+      "scenario": "poor-quality-scanned-document",
+      "relativePath": "edge-cases/LNG-EDGE-LOWCONTRAST-01.png",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "extraction": {
+        "status": "COMPLETED",
+        "method": "OCR_IMAGE",
+        "confidence": 0.8354,
+        "characterCount": 289,
+        "failureReason": null,
+        "extractedTextPreview": "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE\nDocWerify Al Phase 4 fixture\nIELTS Academic\nCandidate Name: Jordan Synthetic\nDate of Birth: 1998-89-24\nCertificate ID: SYN-IELTS-EWAL-SCAN\nProficiency Level: C1\nOverall Band Score: 7.5\nTest Date: 2"
+      },
+      "classification": {
+        "attempted": true,
+        "aiStatus": "STUB_NOT_EXECUTED",
+        "predictedDocumentType": null,
+        "measurable": false,
+        "promptName": "document-classification",
+        "promptVersion": "1.0.0",
+        "modelName": "unconfigured-stub-model"
+      },
+      "goldFields": {
+        "applicantName": "Jordan Synthetic",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": "SYN-IELTS-EVAL-SCAN",
+        "documentDate": "2026-04-01",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7.5,
+        "proficiencyLevel": "C1",
+        "expiryDate": null
+      },
+      "predictedFields": {
+        "applicantName": "Jordan Synthetic\nDate of Birth",
+        "institutionName": "Synthetic Harbor Institute",
+        "registrationOrCertificateId": null,
+        "documentDate": "2626-64-61",
+        "qualification": null,
+        "courses": null,
+        "marksGradesScores": 7.5,
+        "proficiencyLevel": null,
+        "expiryDate": null
+      },
+      "fieldOutcomes": {
+        "applicantName": "MISMATCH",
+        "institutionName": "TP",
+        "registrationOrCertificateId": "FN",
+        "documentDate": "MISMATCH",
+        "qualification": "TN",
+        "courses": "TN",
+        "marksGradesScores": "TP",
+        "proficiencyLevel": "FN",
+        "expiryDate": "TN"
+      },
+      "failures": [
+        "applicantName: gold=\"Jordan Synthetic\" predicted=\"Jordan Synthetic\\nDate of Birth\"",
+        "registrationOrCertificateId: gold=\"SYN-IELTS-EVAL-SCAN\" predicted=null",
+        "documentDate: gold=\"2026-04-01\" predicted=\"2626-64-61\"",
+        "proficiencyLevel: gold=\"C1\" predicted=null",
+        "classification: STUB_NOT_EXECUTED; no predictedDocumentType was returned"
+      ]
+    }
+  ]
+}
