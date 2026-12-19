@@ -346,6 +346,7 @@ Configuration and gold labels (expected values, not measured results):
 
 - `backend/evaluation/phase4.config.json`
 - `backend/evaluation/gold-labels.v1.json`
+- `backend/tests/fixtures/phase-4/` (synthetic transcripts and language certificates)
 
 Default evaluation stays offline (`AI_PROVIDER=stub`, `EMBEDDING_PROVIDER=stub`, `OCR_ADAPTER=disabled`). Run `npm run test:phase4` to check that the evaluation config, gold labels, prompt versions, and synthetic policy stay aligned.
 

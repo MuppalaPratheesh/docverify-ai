@@ -1,0 +1,2060 @@
+{
+  "datasetVersion": "1.0.0",
+  "seed": 20261219,
+  "synthetic": true,
+  "evaluationReferenceDate": "2026-12-19",
+  "policyFile": "backend/data/synthetic-admissions-rules.v1.md",
+  "generator": "backend/scripts/generatePhase4Dataset.mjs",
+  "splits": {
+    "reference": [
+      "TRN-REF-VALID-01",
+      "TRN-REF-VALID-02",
+      "LNG-REF-IELTS-VALID-01",
+      "LNG-REF-TOEFL-VALID-01"
+    ],
+    "evaluation": [
+      "TRN-EVAL-VALID-01",
+      "TRN-EVAL-VALID-02",
+      "TRN-EVAL-NONAME-01",
+      "TRN-EVAL-BADREG-01",
+      "TRN-EVAL-NOINST-01",
+      "TRN-EVAL-BADDATE-01",
+      "TRN-EVAL-NOGRADES-01",
+      "TRN-EVAL-INCONSISTENT-01",
+      "TRN-EVAL-INCOMPLETE-01",
+      "TRN-EVAL-GPA-BAND-01",
+      "TRN-EVAL-GPA-LOW-01",
+      "TRN-EVAL-DUP-A",
+      "TRN-EVAL-DUP-B",
+      "LNG-EVAL-IELTS-VALID-01",
+      "LNG-EVAL-TOEFL-VALID-01",
+      "LNG-EVAL-CAM-VALID-01",
+      "LNG-EVAL-EXPIRED-01",
+      "LNG-EVAL-NOSCORE-01",
+      "LNG-EVAL-NOLEVEL-01",
+      "LNG-EVAL-BADID-01",
+      "LNG-EVAL-IDMISMATCH-01",
+      "LNG-EVAL-LOWSCORE-01",
+      "LNG-EVAL-NODATE-01",
+      "TRN-EDGE-POOR-01",
+      "TRN-EDGE-ROT90-01",
+      "LNG-EDGE-ROT180-01",
+      "TRN-EDGE-PARTIAL-01",
+      "LNG-EDGE-LOWCONTRAST-01",
+      "TRN-EDGE-SCANPDF-01",
+      "TRN-EDGE-ROTATED-PDF-01",
+      "INV-CORRUPT-PDF-01",
+      "INV-EMPTY-01",
+      "INV-FAKE-PDF-01",
+      "INV-MIME-MISMATCH-01"
+    ]
+  },
+  "samples": [
+    {
+      "id": "TRN-REF-VALID-01",
+      "split": "reference",
+      "category": "transcript",
+      "scenario": "valid-transcript",
+      "relativePath": "reference/TRN-REF-VALID-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1373,
+      "sha256": "3c7ddd115e4c2687ec2602217d4f2a5c067ef2b844255b9d3a3c994b841daf98",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Casey Reference",
+        "Date of Birth: 1999-03-14",
+        "Registration Number: SYN-REF-1001",
+        "Institution: Synthetic North College",
+        "Degree Title: Bachelor of Science in Computer Science",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.60 / 4.0",
+        "Total ECTS: 180",
+        "Issue Date: 2025-06-15"
+      ],
+      "visibleFields": {
+        "applicantName": "Casey Reference",
+        "dateOfBirth": "1999-03-14",
+        "registrationNumber": "SYN-REF-1001",
+        "institutionName": "Synthetic North College",
+        "gpa": {
+          "value": 3.6,
+          "scale": 4
+        },
+        "issueDate": "2025-06-15"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Casey Reference",
+          "dateOfBirth": "1999-03-14",
+          "registrationNumber": "SYN-REF-1001",
+          "institutionName": "Synthetic North College",
+          "gpa": {
+            "value": 3.6,
+            "scale": 4
+          },
+          "issueDate": "2025-06-15"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": []
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-REF-VALID-02",
+      "split": "reference",
+      "category": "transcript",
+      "scenario": "valid-transcript",
+      "relativePath": "reference/TRN-REF-VALID-02.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1373,
+      "sha256": "01c1dd751255cd28157ec25da7b816d31a6bba4df3e7786a8cfbfe14c6c7fd2b",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Casey Reference",
+        "Date of Birth: 1999-03-14",
+        "Registration Number: SYN-REF-1001",
+        "Institution: Synthetic North College",
+        "Degree Title: Bachelor of Science in Computer Science",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.10 / 4.0",
+        "Total ECTS: 168",
+        "Issue Date: 2025-06-15"
+      ],
+      "visibleFields": {
+        "applicantName": "Casey Reference",
+        "dateOfBirth": "1999-03-14",
+        "registrationNumber": "SYN-REF-1001",
+        "institutionName": "Synthetic North College",
+        "gpa": {
+          "value": 3.1,
+          "scale": 4
+        },
+        "issueDate": "2025-06-15"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Casey Reference",
+          "dateOfBirth": "1999-03-14",
+          "registrationNumber": "SYN-REF-1001",
+          "institutionName": "Synthetic North College",
+          "gpa": {
+            "value": 3.1,
+            "scale": 4
+          },
+          "issueDate": "2025-06-15"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": []
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-REF-IELTS-VALID-01",
+      "split": "reference",
+      "category": "language-certificate",
+      "scenario": "valid-language-certificate",
+      "relativePath": "reference/LNG-REF-IELTS-VALID-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1139,
+      "sha256": "bdf2525408267aacda18ac6a44caa1c8978df7834c4166ec791e3e8a536bebb7",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Casey Reference",
+        "Date of Birth: 1999-03-14",
+        "Certificate ID: SYN-IELTS-REF-1001",
+        "Proficiency Level: C1",
+        "Overall Band Score: 7.0",
+        "Test Date: 2026-03-01",
+        "Institution: Synthetic North College"
+      ],
+      "visibleFields": {
+        "applicantName": "Casey Reference",
+        "dateOfBirth": "1999-03-14",
+        "certificateId": "SYN-IELTS-REF-1001",
+        "languageTestName": "IELTS",
+        "languageScore": 7,
+        "proficiencyLevel": "C1",
+        "issueDate": "2026-03-01"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Casey Reference",
+          "dateOfBirth": "1999-03-14",
+          "certificateId": "SYN-IELTS-REF-1001",
+          "languageTestName": "IELTS",
+          "languageScore": 7,
+          "proficiencyLevel": "C1",
+          "issueDate": "2026-03-01"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": []
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "PASSED",
+        "languageCertificateValidity": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-REF-TOEFL-VALID-01",
+      "split": "reference",
+      "category": "language-certificate",
+      "scenario": "valid-language-certificate",
+      "relativePath": "reference/LNG-REF-TOEFL-VALID-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1126,
+      "sha256": "c237fdb57589ea7f879df27648c5e6c1a0dc397a9bf05bc4e85dd5b5045850d3",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "TOEFL iBT",
+        "Candidate Name: Casey Reference",
+        "Date of Birth: 1999-03-14",
+        "Certificate ID: SYN-TOEFL-REF-1001",
+        "Proficiency Level: C1",
+        "Total Score: 98",
+        "Test Date: 2026-02-10",
+        "Institution: Synthetic North College"
+      ],
+      "visibleFields": {
+        "applicantName": "Casey Reference",
+        "dateOfBirth": "1999-03-14",
+        "certificateId": "SYN-TOEFL-REF-1001",
+        "languageTestName": "TOEFL",
+        "languageScore": 98,
+        "proficiencyLevel": "C1",
+        "issueDate": "2026-02-10"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Casey Reference",
+          "dateOfBirth": "1999-03-14",
+          "certificateId": "SYN-TOEFL-REF-1001",
+          "languageTestName": "TOEFL",
+          "languageScore": 98,
+          "proficiencyLevel": "C1",
+          "issueDate": "2026-02-10"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": []
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "PASSED",
+        "languageCertificateValidity": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EVAL-VALID-01",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "valid-transcript",
+      "relativePath": "transcripts/TRN-EVAL-VALID-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1382,
+      "sha256": "c54c13c17bf02cd34e005f19e569b8eca67e98e07e1b0064e1f42c2504fd0c7f",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Degree Title: Bachelor of Science in Software Engineering",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.55 / 4.0",
+        "Total ECTS: 180",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "registrationNumber": "SYN-EVAL-2002",
+        "institutionName": "Synthetic Harbor Institute",
+        "gpa": {
+          "value": 3.55,
+          "scale": 4
+        },
+        "ects": 180,
+        "issueDate": "2025-07-01"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "dateOfBirth": "1998-09-20",
+          "registrationNumber": "SYN-EVAL-2002",
+          "institutionName": "Synthetic Harbor Institute",
+          "gpa": {
+            "value": 3.55,
+            "scale": 4
+          },
+          "ects": 180,
+          "issueDate": "2025-07-01"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": []
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EVAL-VALID-02",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "valid-transcript",
+      "relativePath": "transcripts/TRN-EVAL-VALID-02.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1385,
+      "sha256": "efd23f75ae6d5ab4521fe03f430b1efeb95153583769adfd5c0d35926c46b434",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Riley Placeholder",
+        "Date of Birth: 2000-01-08",
+        "Registration Number: SYN-EVAL-2003",
+        "Institution: Synthetic Harbor Institute",
+        "Degree Title: Bachelor of Science in Information Technology",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.20 / 4.0",
+        "Total ECTS: 168",
+        "Issue Date: 2025-05-20"
+      ],
+      "visibleFields": {
+        "applicantName": "Riley Placeholder",
+        "dateOfBirth": "2000-01-08",
+        "registrationNumber": "SYN-EVAL-2003",
+        "institutionName": "Synthetic Harbor Institute",
+        "gpa": {
+          "value": 3.2,
+          "scale": 4
+        },
+        "ects": 168,
+        "issueDate": "2025-05-20"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Riley Placeholder",
+          "dateOfBirth": "2000-01-08",
+          "registrationNumber": "SYN-EVAL-2003",
+          "institutionName": "Synthetic Harbor Institute",
+          "gpa": {
+            "value": 3.2,
+            "scale": 4
+          },
+          "ects": 168,
+          "issueDate": "2025-05-20"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": []
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EVAL-NONAME-01",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "missing-student-name",
+      "relativePath": "transcripts/TRN-EVAL-NONAME-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1184,
+      "sha256": "073b24ece6aa97696ac92c9a28ca5c0176e2681924074e2718cbbfa08c68fc56",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.40 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": null,
+        "dateOfBirth": "1998-09-20",
+        "registrationNumber": "SYN-EVAL-2002",
+        "institutionName": "Synthetic Harbor Institute",
+        "gpa": {
+          "value": 3.4,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": null,
+          "dateOfBirth": "1998-09-20",
+          "registrationNumber": "SYN-EVAL-2002",
+          "institutionName": "Synthetic Harbor Institute",
+          "gpa": {
+            "value": 3.4,
+            "scale": 4
+          }
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "missing-student-name"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED",
+        "applicantIdentityConsistency": "NEEDS_REVIEW"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EVAL-BADREG-01",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "incorrect-registration-number",
+      "relativePath": "transcripts/TRN-EVAL-BADREG-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1244,
+      "sha256": "fdba21327989e8f43663c994cf075e670668368a9dc692df5154204e3ee369bc",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: INVALID-REG",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.50 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "registrationNumber": "INVALID-REG",
+        "institutionName": "Synthetic Harbor Institute",
+        "gpa": {
+          "value": 3.5,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "dateOfBirth": "1998-09-20",
+          "registrationNumber": "INVALID-REG",
+          "institutionName": "Synthetic Harbor Institute",
+          "gpa": {
+            "value": 3.5,
+            "scale": 4
+          }
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "incorrect-registration-number"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED"
+      },
+      "notes": [
+        "Current parseDocumentFields does not extract registration numbers. Ground truth still records the visible incorrect identifier."
+      ]
+    },
+    {
+      "id": "TRN-EVAL-NOINST-01",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "missing-institution-details",
+      "relativePath": "transcripts/TRN-EVAL-NOINST-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1174,
+      "sha256": "8d34a4378d3dbd2f53cb9a55aea17d57ec9750ccdb1eba48279ee01fc07a76c3",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.45 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "registrationNumber": "SYN-EVAL-2002",
+        "institutionName": null,
+        "gpa": {
+          "value": 3.45,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "dateOfBirth": "1998-09-20",
+          "registrationNumber": "SYN-EVAL-2002",
+          "institutionName": null,
+          "gpa": {
+            "value": 3.45,
+            "scale": 4
+          }
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "missing-institution-details"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EVAL-BADDATE-01",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "invalid-dates",
+      "relativePath": "transcripts/TRN-EVAL-BADDATE-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1246,
+      "sha256": "b719f4b614c37cf39142237cde5f7649dda96d1cde06129427ddd1fddc1d7701",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 32/13/1998",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.30 / 4.0",
+        "Issue Date: 2025-99-40"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "32/13/1998",
+        "registrationNumber": "SYN-EVAL-2002",
+        "institutionName": "Synthetic Harbor Institute",
+        "gpa": {
+          "value": 3.3,
+          "scale": 4
+        },
+        "issueDate": "2025-99-40"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "dateOfBirth": "32/13/1998",
+          "registrationNumber": "SYN-EVAL-2002",
+          "institutionName": "Synthetic Harbor Institute",
+          "gpa": {
+            "value": 3.3,
+            "scale": 4
+          },
+          "issueDate": "2025-99-40"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "invalid-dates"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED"
+      },
+      "notes": [
+        "Visible dates are calendrically invalid. Current normalizeDateString does not reject impossible day/month values."
+      ]
+    },
+    {
+      "id": "TRN-EVAL-NOGRADES-01",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "missing-grades",
+      "relativePath": "transcripts/TRN-EVAL-NOGRADES-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1126,
+      "sha256": "412019f5aaa391ec4c3deea7c6c93fe158b8945ec2729a0c3deab25325f12b39",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms  ",
+        "CS202 Databases  ",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "registrationNumber": "SYN-EVAL-2002",
+        "institutionName": "Synthetic Harbor Institute",
+        "gpa": null
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "dateOfBirth": "1998-09-20",
+          "registrationNumber": "SYN-EVAL-2002",
+          "institutionName": "Synthetic Harbor Institute",
+          "gpa": null
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "missing-grades"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "NEEDS_REVIEW"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EVAL-INCONSISTENT-01",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "inconsistent-marks-and-grades",
+      "relativePath": "transcripts/TRN-EVAL-INCONSISTENT-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1191,
+      "sha256": "ab2dd6cabe75a12c8469d538d2d2bca8e4ced282ca408278e126899fa25fe845",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 92 F",
+        "CS202 Databases 41 A",
+        "Cumulative GPA: 3.70 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "registrationNumber": "SYN-EVAL-2002",
+        "institutionName": "Synthetic Harbor Institute",
+        "gpa": {
+          "value": 3.7,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "dateOfBirth": "1998-09-20",
+          "registrationNumber": "SYN-EVAL-2002",
+          "institutionName": "Synthetic Harbor Institute",
+          "gpa": {
+            "value": 3.7,
+            "scale": 4
+          }
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "inconsistent-marks-and-grades"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED"
+      },
+      "notes": [
+        "Course CS101 shows marks 92 with grade F. Current verification checks GPA text and does not audit per-course mark/grade consistency."
+      ]
+    },
+    {
+      "id": "TRN-EVAL-INCOMPLETE-01",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "invalid-or-incomplete-transcript",
+      "relativePath": "transcripts/TRN-EVAL-INCOMPLETE-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 751,
+      "sha256": "9adcdbdfe740d4e399e97eca36f9ce5ade124561703cfb64155f3a1ab29e7a2a",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "Student Name: Jordan Synthetic",
+        "This page is incomplete and lists no courses or GPA."
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": null,
+        "registrationNumber": null,
+        "institutionName": null,
+        "gpa": null
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "dateOfBirth": null,
+          "registrationNumber": null,
+          "institutionName": null,
+          "gpa": null
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "incomplete-transcript",
+          "missing-grades",
+          "missing-institution-details"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "NEEDS_REVIEW"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EVAL-GPA-BAND-01",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "gpa-manual-review-band",
+      "relativePath": "transcripts/TRN-EVAL-GPA-BAND-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1246,
+      "sha256": "e3d4dcca07e4f47e162c57d161da6b5427c2e7a7d4553f1f5363e9b4a930a4f7",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 2.85 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "institutionName": "Synthetic Harbor Institute",
+        "gpa": {
+          "value": 2.85,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "dateOfBirth": "1998-09-20",
+          "institutionName": "Synthetic Harbor Institute",
+          "gpa": {
+            "value": 2.85,
+            "scale": 4
+          }
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": [
+          "gpa-in-manual-review-band"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "NEEDS_REVIEW"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EVAL-GPA-LOW-01",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "gpa-below-minimum",
+      "relativePath": "transcripts/TRN-EVAL-GPA-LOW-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1246,
+      "sha256": "829d71c476fe374a0f80f98b93484a90245c3b1fb1fc06220de8e096365018d4",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 2.40 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "institutionName": "Synthetic Harbor Institute",
+        "gpa": {
+          "value": 2.4,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "dateOfBirth": "1998-09-20",
+          "institutionName": "Synthetic Harbor Institute",
+          "gpa": {
+            "value": 2.4,
+            "scale": 4
+          }
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "gpa-below-minimum"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "FAILED"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EVAL-DUP-A",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "duplicate-document",
+      "relativePath": "edge-cases/TRN-EVAL-DUP-A.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1246,
+      "sha256": "39b0490c7cbc46d27a3dc4fb741e84ddecc8a59e10f607363af0426e7e5430b5",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.55 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "gpa": {
+          "value": 3.55,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "gpa": {
+            "value": 3.55,
+            "scale": 4
+          }
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": [
+          "duplicate-of:TRN-EVAL-DUP-B"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EVAL-DUP-B",
+      "split": "evaluation",
+      "category": "transcript",
+      "scenario": "duplicate-document",
+      "relativePath": "edge-cases/TRN-EVAL-DUP-B.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1246,
+      "sha256": "39b0490c7cbc46d27a3dc4fb741e84ddecc8a59e10f607363af0426e7e5430b5",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.55 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "gpa": {
+          "value": 3.55,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "gpa": {
+            "value": 3.55,
+            "scale": 4
+          }
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": [
+          "duplicate-of:TRN-EVAL-DUP-A"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-EVAL-IELTS-VALID-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "valid-language-certificate",
+      "relativePath": "language-certificates/LNG-EVAL-IELTS-VALID-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1144,
+      "sha256": "d01df4317a4061cae958bcede9570eac0c12ac2b598501cc78dc3539303114ef",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Certificate ID: SYN-IELTS-EVAL-2002",
+        "Proficiency Level: C1",
+        "Overall Band Score: 7.5",
+        "Test Date: 2026-04-01",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "dateOfBirth": "1998-09-20",
+        "certificateId": "SYN-IELTS-EVAL-2002",
+        "languageTestName": "IELTS",
+        "languageScore": 7.5,
+        "proficiencyLevel": "C1",
+        "issueDate": "2026-04-01"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "dateOfBirth": "1998-09-20",
+          "certificateId": "SYN-IELTS-EVAL-2002",
+          "languageTestName": "IELTS",
+          "languageScore": 7.5,
+          "proficiencyLevel": "C1",
+          "issueDate": "2026-04-01"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": []
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "PASSED",
+        "languageCertificateValidity": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-EVAL-TOEFL-VALID-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "valid-language-certificate",
+      "relativePath": "language-certificates/LNG-EVAL-TOEFL-VALID-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1133,
+      "sha256": "f6fdb2a876fac8ca26af0e82593382e50358cf0373e227ebc25bf0dd40d76ca2",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "TOEFL iBT",
+        "Candidate Name: Riley Placeholder",
+        "Date of Birth: 2000-01-08",
+        "Certificate ID: SYN-TOEFL-EVAL-2003",
+        "Proficiency Level: C1",
+        "Total Score: 100",
+        "Test Date: 2026-03-12",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Riley Placeholder",
+        "dateOfBirth": "2000-01-08",
+        "certificateId": "SYN-TOEFL-EVAL-2003",
+        "languageTestName": "TOEFL",
+        "languageScore": 100,
+        "proficiencyLevel": "C1",
+        "issueDate": "2026-03-12"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Riley Placeholder",
+          "dateOfBirth": "2000-01-08",
+          "certificateId": "SYN-TOEFL-EVAL-2003",
+          "languageTestName": "TOEFL",
+          "languageScore": 100,
+          "proficiencyLevel": "C1",
+          "issueDate": "2026-03-12"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": []
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "PASSED",
+        "languageCertificateValidity": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-EVAL-CAM-VALID-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "valid-language-certificate",
+      "relativePath": "language-certificates/LNG-EVAL-CAM-VALID-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1073,
+      "sha256": "fc5ab1a779c0feb2a285a8f36b995cfaefea06caeeb607ac6f3dca6716ada301",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "Cambridge C1 Advanced",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Certificate ID: SYN-CAM-EVAL-2002",
+        "Proficiency Level: C1",
+        "Overall Score: 180",
+        "Test Date: 2026-02-18"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "certificateId": "SYN-CAM-EVAL-2002",
+        "languageTestName": "CAMBRIDGE_C1",
+        "languageScore": 180,
+        "proficiencyLevel": "C1",
+        "issueDate": "2026-02-18"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "certificateId": "SYN-CAM-EVAL-2002",
+          "languageTestName": "CAMBRIDGE_C1",
+          "languageScore": 180,
+          "proficiencyLevel": "C1",
+          "issueDate": "2026-02-18"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": []
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "PASSED",
+        "languageCertificateValidity": "PASSED"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-EVAL-EXPIRED-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "expired-language-certificate",
+      "relativePath": "language-certificates/LNG-EVAL-EXPIRED-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1148,
+      "sha256": "70b1580babc4578c1b8b44552fa7e268413bbd7791518e779474aca7611cbf82",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Certificate ID: SYN-IELTS-EVAL-EXP-2002",
+        "Proficiency Level: C1",
+        "Overall Band Score: 7.0",
+        "Test Date: 2023-01-15",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "certificateId": "SYN-IELTS-EVAL-EXP-2002",
+        "languageTestName": "IELTS",
+        "languageScore": 7,
+        "proficiencyLevel": "C1",
+        "issueDate": "2023-01-15"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "certificateId": "SYN-IELTS-EVAL-EXP-2002",
+          "languageTestName": "IELTS",
+          "languageScore": 7,
+          "proficiencyLevel": "C1",
+          "issueDate": "2023-01-15"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "expired-language-certificate"
+        ]
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "PASSED",
+        "languageCertificateValidity": "FAILED"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-EVAL-NOSCORE-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "missing-test-scores",
+      "relativePath": "language-certificates/LNG-EVAL-NOSCORE-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1092,
+      "sha256": "f12e5ec3c2adf21d3f057aa6bdbf3b71fb5e4f7d43ba3616d865ee33144fe3a4",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Certificate ID: SYN-IELTS-EVAL-NOSCORE",
+        "Proficiency Level: C1",
+        "Test Date: 2026-04-01",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "certificateId": "SYN-IELTS-EVAL-NOSCORE",
+        "languageTestName": "IELTS",
+        "languageScore": null,
+        "proficiencyLevel": "C1",
+        "issueDate": "2026-04-01"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "certificateId": "SYN-IELTS-EVAL-NOSCORE",
+          "languageTestName": "IELTS",
+          "languageScore": null,
+          "proficiencyLevel": "C1",
+          "issueDate": "2026-04-01"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "missing-test-scores"
+        ]
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "NEEDS_REVIEW"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-EVAL-NOLEVEL-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "missing-proficiency-levels",
+      "relativePath": "language-certificates/LNG-EVAL-NOLEVEL-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1094,
+      "sha256": "149b1e2cf901e8c81a53ae528f2099975973ee08dbeed045b069d7e98dc19f08",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Certificate ID: SYN-IELTS-EVAL-NOLEVEL",
+        "Overall Band Score: 7.0",
+        "Test Date: 2026-04-01",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "certificateId": "SYN-IELTS-EVAL-NOLEVEL",
+        "languageTestName": "IELTS",
+        "languageScore": 7,
+        "proficiencyLevel": null,
+        "issueDate": "2026-04-01"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "certificateId": "SYN-IELTS-EVAL-NOLEVEL",
+          "languageTestName": "IELTS",
+          "languageScore": 7,
+          "proficiencyLevel": null,
+          "issueDate": "2026-04-01"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "missing-proficiency-levels"
+        ]
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "PASSED",
+        "languageCertificateValidity": "PASSED"
+      },
+      "notes": [
+        "Current verification uses numeric scores and does not require a CEFR proficiency-level field."
+      ]
+    },
+    {
+      "id": "LNG-EVAL-BADID-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "invalid-certificate-identifiers",
+      "relativePath": "language-certificates/LNG-EVAL-BADID-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1127,
+      "sha256": "98577a9b18b5912bbf8718795b9470adb7c74d44872659564815937c31971765",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Certificate ID: 12",
+        "Proficiency Level: B2",
+        "Overall Band Score: 7.0",
+        "Test Date: 2026-04-01",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "certificateId": "12",
+        "languageTestName": "IELTS",
+        "languageScore": 7,
+        "proficiencyLevel": "B2",
+        "issueDate": "2026-04-01"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "certificateId": "12",
+          "languageTestName": "IELTS",
+          "languageScore": 7,
+          "proficiencyLevel": "B2",
+          "issueDate": "2026-04-01"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "invalid-certificate-identifiers"
+        ]
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "PASSED",
+        "languageCertificateValidity": "PASSED"
+      },
+      "notes": [
+        "Current field parser does not extract or validate certificate identifiers."
+      ]
+    },
+    {
+      "id": "LNG-EVAL-IDMISMATCH-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "inconsistent-candidate-information",
+      "relativePath": "language-certificates/LNG-EVAL-IDMISMATCH-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1146,
+      "sha256": "9b24e1f8294fc097850ebda15ca944db5227ec4b41d86b27f7047ab424660f02",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Morgan Fixture",
+        "Date of Birth: 1997-11-30",
+        "Certificate ID: SYN-IELTS-EVAL-MISMATCH",
+        "Proficiency Level: C1",
+        "Overall Band Score: 7.0",
+        "Test Date: 2026-04-01",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Morgan Fixture",
+        "dateOfBirth": "1997-11-30",
+        "certificateId": "SYN-IELTS-EVAL-MISMATCH",
+        "languageTestName": "IELTS",
+        "languageScore": 7,
+        "proficiencyLevel": "C1",
+        "issueDate": "2026-04-01"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Morgan Fixture",
+          "dateOfBirth": "1997-11-30",
+          "certificateId": "SYN-IELTS-EVAL-MISMATCH",
+          "languageTestName": "IELTS",
+          "languageScore": 7,
+          "proficiencyLevel": "C1",
+          "issueDate": "2026-04-01"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "inconsistent-candidate-information"
+        ]
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "PASSED",
+        "applicantIdentityConsistency": "NEEDS_REVIEW"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-EVAL-LOWSCORE-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "language-score-below-minimum",
+      "relativePath": "language-certificates/LNG-EVAL-LOWSCORE-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1143,
+      "sha256": "c0b2ac2bdc06e8616244c3f943eb4456a47de6daa90c784b7ec2a5e53ed3a5a3",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Certificate ID: SYN-IELTS-EVAL-LOW",
+        "Proficiency Level: B2",
+        "Overall Band Score: 6.0",
+        "Test Date: 2026-04-01",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "languageTestName": "IELTS",
+        "languageScore": 6,
+        "proficiencyLevel": "B2",
+        "issueDate": "2026-04-01"
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "languageTestName": "IELTS",
+          "languageScore": 6,
+          "proficiencyLevel": "B2",
+          "issueDate": "2026-04-01"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "language-score-below-minimum"
+        ]
+      },
+      "expectedVerification": {
+        "languageScoreRequirement": "FAILED"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-EVAL-NODATE-01",
+      "split": "evaluation",
+      "category": "language-certificate",
+      "scenario": "missing-issue-date",
+      "relativePath": "language-certificates/LNG-EVAL-NODATE-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1093,
+      "sha256": "681fa39e6c50c8f6d1d4a7286bd75093c2bc6edd7d183fcf216ab0961de82c5e",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Certificate ID: SYN-IELTS-EVAL-NODATE",
+        "Proficiency Level: C1",
+        "Overall Band Score: 7.0",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "languageTestName": "IELTS",
+        "languageScore": 7,
+        "issueDate": null
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "languageTestName": "IELTS",
+          "languageScore": 7,
+          "issueDate": null
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "missing-issue-date"
+        ]
+      },
+      "expectedVerification": {
+        "languageCertificateValidity": "NEEDS_REVIEW"
+      },
+      "notes": []
+    },
+    {
+      "id": "TRN-EDGE-POOR-01",
+      "split": "evaluation",
+      "category": "edge-case",
+      "scenario": "poor-quality-scanned-document",
+      "relativePath": "edge-cases/TRN-EDGE-POOR-01.png",
+      "mimeType": "image/png",
+      "bytes": 115123,
+      "sha256": "043be0b9b41d63835682e3dd3eefa5319bb475db4350c3a12b3a8e5fe9d3c2fe",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.55 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "gpa": {
+          "value": 3.55,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "LOW_CONFIDENCE_OR_FAILED",
+        "method": "OCR_IMAGE",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "gpa": {
+            "value": 3.55,
+            "scale": 4
+          }
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": [
+          "poor-quality-scan"
+        ]
+      },
+      "expectedVerification": {
+        "requiredDocumentCompleteness": "NEEDS_REVIEW"
+      },
+      "notes": [
+        "OCR outcome depends on local Tesseract availability and image quality."
+      ]
+    },
+    {
+      "id": "TRN-EDGE-ROT90-01",
+      "split": "evaluation",
+      "category": "edge-case",
+      "scenario": "rotated-document",
+      "relativePath": "edge-cases/TRN-EDGE-ROT90-01.png",
+      "mimeType": "image/png",
+      "bytes": 6836,
+      "sha256": "727247747800d4aac953f5231fb1d5c5dfb6fa4ab16a6661f6e4074ea73d873b",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.55 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "gpa": {
+          "value": 3.55,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED_OR_LOW_CONFIDENCE",
+        "method": "OCR_IMAGE",
+        "fields": {
+          "applicantName": "Jordan Synthetic"
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": [
+          "rotated-90-degrees"
+        ]
+      },
+      "expectedVerification": {},
+      "notes": []
+    },
+    {
+      "id": "LNG-EDGE-ROT180-01",
+      "split": "evaluation",
+      "category": "edge-case",
+      "scenario": "rotated-document",
+      "relativePath": "edge-cases/LNG-EDGE-ROT180-01.png",
+      "mimeType": "image/png",
+      "bytes": 6840,
+      "sha256": "7d4d9e7ebd229ca19579faded3eab735b8d2bb0d6703c9385b254a0f2c6f501f",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Certificate ID: SYN-IELTS-EVAL-SCAN",
+        "Proficiency Level: C1",
+        "Overall Band Score: 7.5",
+        "Test Date: 2026-04-01",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "languageScore": 7.5
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED_OR_LOW_CONFIDENCE",
+        "method": "OCR_IMAGE",
+        "fields": {
+          "languageScore": 7.5
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": [
+          "rotated-180-degrees"
+        ]
+      },
+      "expectedVerification": {},
+      "notes": []
+    },
+    {
+      "id": "TRN-EDGE-PARTIAL-01",
+      "split": "evaluation",
+      "category": "edge-case",
+      "scenario": "partially-unreadable-document",
+      "relativePath": "edge-cases/TRN-EDGE-PARTIAL-01.png",
+      "mimeType": "image/png",
+      "bytes": 6616,
+      "sha256": "9f2da4adfab52ab29fe1225cba4df6fe91fb591610e3544b905bc9bed732c955",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.55 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "gpa": null
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED_OR_LOW_CONFIDENCE",
+        "method": "OCR_IMAGE",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "gpa": null
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "partially-unreadable",
+          "missing-grades"
+        ]
+      },
+      "expectedVerification": {
+        "academicRequirements": "NEEDS_REVIEW"
+      },
+      "notes": []
+    },
+    {
+      "id": "LNG-EDGE-LOWCONTRAST-01",
+      "split": "evaluation",
+      "category": "edge-case",
+      "scenario": "poor-quality-scanned-document",
+      "relativePath": "edge-cases/LNG-EDGE-LOWCONTRAST-01.png",
+      "mimeType": "image/png",
+      "bytes": 6546,
+      "sha256": "a2539202077b8e608b3804edd6c2af748d8943258aadcc53f0d5939f7cc1dea0",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "LANGUAGE_CERTIFICATE",
+      "sourceLines": [
+        "SYNTHETIC LANGUAGE PROFICIENCY CERTIFICATE",
+        "DocVerify AI Phase 4 fixture",
+        "IELTS Academic",
+        "Candidate Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Certificate ID: SYN-IELTS-EVAL-SCAN",
+        "Proficiency Level: C1",
+        "Overall Band Score: 7.5",
+        "Test Date: 2026-04-01",
+        "Institution: Synthetic Harbor Institute"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "languageScore": 7.5
+      },
+      "expectedExtraction": {
+        "status": "LOW_CONFIDENCE_OR_FAILED",
+        "method": "OCR_IMAGE",
+        "fields": {
+          "languageScore": 7.5
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": [
+          "low-contrast-scan"
+        ]
+      },
+      "expectedVerification": {},
+      "notes": []
+    },
+    {
+      "id": "TRN-EDGE-SCANPDF-01",
+      "split": "evaluation",
+      "category": "edge-case",
+      "scenario": "poor-quality-scanned-document",
+      "relativePath": "edge-cases/TRN-EDGE-SCANPDF-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 543,
+      "sha256": "bfb31ad62fda28c15544ad5c11fdfe69a88c7d10792b4f5ba0bad6b79adfbc34",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [],
+      "visibleFields": {
+        "applicantName": null,
+        "gpa": null
+      },
+      "expectedExtraction": {
+        "status": "FAILED",
+        "method": "OCR_SCANNED_PDF",
+        "fields": {
+          "applicantName": null,
+          "gpa": null
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "scanned-pdf-without-embedded-text"
+        ]
+      },
+      "expectedVerification": {
+        "requiredDocumentCompleteness": "NEEDS_REVIEW"
+      },
+      "notes": [
+        "Digital PDF contains no embedded text. Current scanned-PDF OCR fails until pages are rasterised."
+      ]
+    },
+    {
+      "id": "TRN-EDGE-ROTATED-PDF-01",
+      "split": "evaluation",
+      "category": "edge-case",
+      "scenario": "rotated-document",
+      "relativePath": "edge-cases/TRN-EDGE-ROTATED-PDF-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1257,
+      "sha256": "543044f026ec61dd6020d53a094444c88ee1469cd1e27a8ef28f498723889266",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "TRANSCRIPT",
+      "sourceLines": [
+        "SYNTHETIC ACADEMIC TRANSCRIPT",
+        "DocVerify AI Phase 4 fixture",
+        "Student Name: Jordan Synthetic",
+        "Date of Birth: 1998-09-20",
+        "Registration Number: SYN-EVAL-2002",
+        "Institution: Synthetic Harbor Institute",
+        "Course  Marks  Grade",
+        "CS101 Algorithms 78 B",
+        "CS202 Databases 85 A",
+        "MA110 DiscreteMath 73 B",
+        "Cumulative GPA: 3.55 / 4.0",
+        "Issue Date: 2025-07-01"
+      ],
+      "visibleFields": {
+        "applicantName": "Jordan Synthetic",
+        "gpa": {
+          "value": 3.55,
+          "scale": 4
+        }
+      },
+      "expectedExtraction": {
+        "status": "COMPLETED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {
+          "applicantName": "Jordan Synthetic",
+          "gpa": {
+            "value": 3.55,
+            "scale": 4
+          }
+        }
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": true,
+        "issues": [
+          "pdf-page-rotate-90"
+        ]
+      },
+      "expectedVerification": {},
+      "notes": []
+    },
+    {
+      "id": "INV-CORRUPT-PDF-01",
+      "split": "evaluation",
+      "category": "invalid-document",
+      "scenario": "corrupt-pdf",
+      "relativePath": "invalid-documents/INV-CORRUPT-PDF-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 40,
+      "sha256": "06a172f5b152952a6b7615b12931ebed633ad5f802ca5ae7498d34d6e9504f02",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "UNKNOWN",
+      "sourceLines": [],
+      "visibleFields": {},
+      "expectedExtraction": {
+        "status": "FAILED",
+        "method": "PDF_EMBEDDED_TEXT",
+        "fields": {}
+      },
+      "expectedValidation": {
+        "uploadAccepted": true,
+        "contentValid": false,
+        "issues": [
+          "corrupt-pdf"
+        ]
+      },
+      "expectedVerification": {},
+      "notes": []
+    },
+    {
+      "id": "INV-EMPTY-01",
+      "split": "evaluation",
+      "category": "invalid-document",
+      "scenario": "empty-file",
+      "relativePath": "invalid-documents/INV-EMPTY-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "UNKNOWN",
+      "sourceLines": [],
+      "visibleFields": {},
+      "expectedExtraction": {
+        "status": "FAILED",
+        "method": null,
+        "fields": {}
+      },
+      "expectedValidation": {
+        "uploadAccepted": false,
+        "contentValid": false,
+        "issues": [
+          "empty-file"
+        ]
+      },
+      "expectedVerification": {},
+      "notes": []
+    },
+    {
+      "id": "INV-FAKE-PDF-01",
+      "split": "evaluation",
+      "category": "invalid-document",
+      "scenario": "signature-mismatch",
+      "relativePath": "invalid-documents/INV-FAKE-PDF-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 19,
+      "sha256": "22bdf72de700d3e6b56e134bc90cffce2b154edfc65dd6b31cdea8f53aef8b30",
+      "declaredDocumentType": "LANGUAGE_CERTIFICATE",
+      "expectedClassification": "UNKNOWN",
+      "sourceLines": [],
+      "visibleFields": {},
+      "expectedExtraction": {
+        "status": "FAILED",
+        "method": null,
+        "fields": {}
+      },
+      "expectedValidation": {
+        "uploadAccepted": false,
+        "contentValid": false,
+        "issues": [
+          "content-is-not-pdf"
+        ]
+      },
+      "expectedVerification": {},
+      "notes": []
+    },
+    {
+      "id": "INV-MIME-MISMATCH-01",
+      "split": "evaluation",
+      "category": "invalid-document",
+      "scenario": "mime-mismatch",
+      "relativePath": "invalid-documents/INV-MIME-MISMATCH-01.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 22,
+      "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab",
+      "declaredDocumentType": "TRANSCRIPT",
+      "expectedClassification": "UNKNOWN",
+      "sourceLines": [],
+      "visibleFields": {},
+      "expectedExtraction": {
+        "status": "FAILED",
+        "method": null,
+        "fields": {}
+      },
+      "expectedValidation": {
+        "uploadAccepted": false,
+        "contentValid": false,
+        "issues": [
+          "jpeg-bytes-declared-as-pdf"
+        ]
+      },
+      "expectedVerification": {},
+      "notes": []
+    }
+  ]
+}

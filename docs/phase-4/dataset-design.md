@@ -3,6 +3,7 @@
 This document defines the datasets required to evaluate transcripts, language certificates, and the supporting degree certificates and policy text used by Member 1 verification. All items are **synthetic**. No real applicant files, names, or university policies may be added.
 
 Machine-readable labels: `backend/evaluation/gold-labels.v1.json`  
+Generated transcript and language-certificate fixtures: `backend/tests/fixtures/phase-4/`  
 Approved policy text: `backend/data/synthetic-admissions-rules.v1.md`
 
 The gold-label file stores expected values for later scoring. It is **not** a record of system output.
