@@ -354,6 +354,8 @@ Measured OCR, extraction, and classification results are produced by `npm run ev
 
 Measured verification accuracy for US-05 through US-08 is produced by `npm run eval:phase4:verification`. That runner submits synthetic applications, extracts documents, runs verification, records reviewer corrections, document requests, and decisions, then writes `reports/phase-4/verification-accuracy-summary.md`. Metric tests: `npm run test:evaluation`. Formulas: [`scripts/evaluation/METRICS.md`](scripts/evaluation/METRICS.md) and [`scripts/evaluation/VERIFICATION_METRICS.md`](scripts/evaluation/VERIFICATION_METRICS.md).
 
+Measured US-10 RAG Q&A results are produced by `npm run eval:phase4:rag`. That runner ingests the synthetic policy and evaluation procedure sources through `KnowledgeBaseService`, asks the gold questions through `ReviewerQaService`, and writes actual retrieval and answer outputs to `reports/phase-4/rag-evaluation/`. Formulas: [`scripts/evaluation/RAG_METRICS.md`](scripts/evaluation/RAG_METRICS.md).
+
 ---
 
 ## Further documentation
