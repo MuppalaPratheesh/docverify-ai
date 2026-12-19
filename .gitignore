@@ -62,6 +62,8 @@ uploads/
 **/uploads/
 uploads-test/
 **/uploads-test/
+backend/evaluation/runs/
+**/evaluation/runs/
 storage/
 **/storage/
 *.tmp
