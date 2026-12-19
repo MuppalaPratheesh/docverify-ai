@@ -1,6 +1,6 @@
-# Phase 4 extraction and classification evaluation
+# Phase 4 extraction, classification, and verification evaluation
 
-This folder contains the reusable Member 1 evaluation runner for academic transcripts and language certificates.
+This folder contains the reusable Member 1 evaluation runners for academic transcripts, language certificates, and the verification decision workflow.
 
 ## What is executed
 
@@ -20,8 +20,11 @@ Metric formulas and assumptions: [`METRICS.md`](METRICS.md).
 # metric unit tests
 npm run test:evaluation
 
-# full evaluation against the held-out evaluation split
+# extraction evaluation against the held-out evaluation split
 cd backend && OCR_ADAPTER=tesseract-local npx tsx ../scripts/evaluation/runExtractionClassificationEval.ts
+
+# verification accuracy evaluation for US-05 through US-08
+cd backend && OCR_ADAPTER=tesseract-local npx tsx ../scripts/evaluation/runVerificationAccuracyEval.ts
 ```
 
 Outputs:
@@ -33,6 +36,10 @@ Outputs:
 - `reports/phase-4/language-certificates-extraction-results.json`
 - `reports/phase-4/extraction-failures.json`
 - `reports/phase-4/evaluation-metrics-and-assumptions.md`
+- `reports/phase-4/verification-accuracy-results.json`
+- `reports/phase-4/verification-accuracy-results.csv`
+- `reports/phase-4/verification-accuracy-summary.md`
+- `reports/phase-4/verification-metrics-and-assumptions.md`
 
 ## Assumptions
 

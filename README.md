@@ -350,7 +350,9 @@ Configuration and gold labels (expected values, not measured results):
 
 Default evaluation stays offline (`AI_PROVIDER=stub`, `EMBEDDING_PROVIDER=stub`, `OCR_ADAPTER=disabled`). Run `npm run test:phase4` to check that the evaluation config, gold labels, prompt versions, and synthetic policy stay aligned.
 
-Measured OCR, extraction, and classification results are produced by `npm run eval:phase4:extraction`. The runner calls the existing extraction service, local Tesseract adapter, `parseDocumentFields`, and `AiService.executeOperation`, then writes `reports/phase-4/`. Classification accuracy is reported only when the AI service returns a predicted document type. Metric tests: `npm run test:evaluation`. Formulas: [`scripts/evaluation/METRICS.md`](scripts/evaluation/METRICS.md).
+Measured OCR, extraction, and classification results are produced by `npm run eval:phase4:extraction`. The runner calls the existing extraction service, local Tesseract adapter, `parseDocumentFields`, and `AiService.executeOperation`, then writes `reports/phase-4/`. Classification accuracy is reported only when the AI service returns a predicted document type.
+
+Measured verification accuracy for US-05 through US-08 is produced by `npm run eval:phase4:verification`. That runner submits synthetic applications, extracts documents, runs verification, records reviewer corrections, document requests, and decisions, then writes `reports/phase-4/verification-accuracy-summary.md`. Metric tests: `npm run test:evaluation`. Formulas: [`scripts/evaluation/METRICS.md`](scripts/evaluation/METRICS.md) and [`scripts/evaluation/VERIFICATION_METRICS.md`](scripts/evaluation/VERIFICATION_METRICS.md).
 
 ---
 

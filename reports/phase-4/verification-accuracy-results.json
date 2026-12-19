@@ -1,0 +1,2358 @@
+{
+  "generatedAt": "2026-12-19T06:52:29.906Z",
+  "evaluationReferenceDate": "2026-12-19",
+  "scenarioCount": 17,
+  "pipeline": {
+    "submission": "HTTP /api/applications, upload, extract, submit",
+    "verificationHttp": "POST /api/reviewer/applications/:id/verify",
+    "verificationMeasured": "RagVerificationService.verifyApplication with Layer B retrieval",
+    "liveEmbeddingProvider": "stub",
+    "liveRetrieval": {
+      "attempted": true,
+      "ok": false,
+      "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+    },
+    "layerBIngestChunks": 4,
+    "liveIngestStatus": 503,
+    "liveIngestError": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+  },
+  "limitations": [
+    "Live knowledge-base retrieval was unavailable: Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings.",
+    "Measured rule execution used Layer B lexical retrieval because live embeddings are required for the default verification service.",
+    "AiService still records stub prompt metadata; check statuses come from the deterministic verification engine.",
+    "Document requests are reviewer-initiated. Automatic request generation is measured and expected to be absent unless the product creates them.",
+    "Verification business rules were not modified for this evaluation."
+  ],
+  "metrics": {
+    "checkAcceptance": {
+      "truePositive": 11,
+      "falsePositive": 1,
+      "falseNegative": 0,
+      "trueNegative": 14,
+      "precision": 0.9166666666666666,
+      "recall": 1,
+      "f1": 0.9565217391304348,
+      "falseAcceptanceRate": 0.06666666666666667,
+      "falseRejectionRate": 0
+    },
+    "overallAcceptance": {
+      "truePositive": 3,
+      "falsePositive": 1,
+      "falseNegative": 0,
+      "trueNegative": 13,
+      "precision": 0.75,
+      "recall": 1,
+      "f1": 0.8571428571428571,
+      "falseAcceptanceRate": 0.07142857142857142,
+      "falseRejectionRate": 0
+    },
+    "checkStatusAgreement": {
+      "numerator": 25,
+      "denominator": 26,
+      "value": 0.9615384615384616
+    },
+    "overallStatusAgreement": {
+      "numerator": 16,
+      "denominator": 17,
+      "value": 0.9411764705882353
+    },
+    "manualReviewClassificationAccuracy": {
+      "numerator": 9,
+      "denominator": 10,
+      "value": 0.9
+    },
+    "missingDocumentDetectionAccuracy": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1
+    },
+    "ruleExecutionCorrectness": {
+      "numerator": 17,
+      "denominator": 17,
+      "value": 1
+    },
+    "citationEvidenceRate": {
+      "numerator": 51,
+      "denominator": 51,
+      "value": 1
+    },
+    "advisorySafetyRate": {
+      "numerator": 17,
+      "denominator": 17,
+      "value": 1
+    },
+    "permissionChecksPassed": {
+      "numerator": 11,
+      "denominator": 11,
+      "value": 1
+    }
+  },
+  "permissionChecks": [
+    {
+      "name": "applicant cannot run reviewer verification",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "applicant cannot list verification rules",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "reviewer cannot list verification rules",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "admin can list verification rules",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "admin can create a verification rule",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "admin can create a reference source",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "applicant cannot persist a reviewer correction",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "applicant cannot record a review decision",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "applicant cannot record a review decision",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "applicant cannot record a review decision",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "applicant cannot record a review decision",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    }
+  ],
+  "failedScenarios": [
+    {
+      "id": "APP-NONAME",
+      "category": "missing-transcript-fields",
+      "title": "Transcript missing student name",
+      "applicationId": "cmxu2832s0058tswr68dm5vq2",
+      "applicationNumber": "APP-20261219-98FC91",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu2832v005ctswrsl4lhqjx",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-NONAME-01.pdf",
+          "status": 201,
+          "documentId": "cmxu28333005ktswrgud2eqwr",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2833b005stswr4nyoso6y",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu2832v005ctswrsl4lhqjx",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu28333005ktswrgud2eqwr",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2833b005stswr4nyoso6y",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu2833r0064tswr4upmvufq",
+        "overallStatus": "PASSED",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "PASSED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (3.4) meets the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "applicant-identity-consistency": "NEEDS_REVIEW",
+        "academic-requirements": "PASSED"
+      },
+      "expectedOverall": "NEEDS_REVIEW",
+      "checkComparisons": [
+        {
+          "checkName": "applicant-identity-consistency",
+          "expected": "NEEDS_REVIEW",
+          "actual": "PASSED",
+          "match": false
+        },
+        {
+          "checkName": "academic-requirements",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        }
+      ],
+      "overallMatch": false,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu2833u0068tswrd0sy8j4u",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": [
+        "applicant-identity-consistency: expected NEEDS_REVIEW, actual PASSED",
+        "overall: expected NEEDS_REVIEW, actual PASSED"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "APP-OK-TRANSCRIPT",
+      "category": "correct-transcript",
+      "title": "Correctly verified academic transcript with matching degree and language certificate",
+      "applicationId": "cmxu282tp000gtswr9yd64r0d",
+      "applicationNumber": "APP-20261219-728422",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu282u1000ktswr1dq39cxm",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu282w8000stswr3cn0b2x1",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu282wp0010tswrx5315bif",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu282u1000ktswr1dq39cxm",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu282w8000stswr3cn0b2x1",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu282wp0010tswrx5315bif",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu282xn001ctswrr3pqe0z1",
+        "overallStatus": "PASSED",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "PASSED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (3.55) meets the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "required-document-completeness": "PASSED",
+        "applicant-identity-consistency": "PASSED",
+        "language-score-requirement": "PASSED",
+        "language-certificate-validity": "PASSED",
+        "academic-requirements": "PASSED"
+      },
+      "expectedOverall": "PASSED",
+      "checkComparisons": [
+        {
+          "checkName": "required-document-completeness",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        },
+        {
+          "checkName": "applicant-identity-consistency",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        },
+        {
+          "checkName": "language-score-requirement",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        },
+        {
+          "checkName": "language-certificate-validity",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        },
+        {
+          "checkName": "academic-requirements",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": null,
+      "correctionId": "cmxu282xs001gtswrpi8fb6e7",
+      "correctionPersisted": true,
+      "decision": "APPROVED",
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-GPA-LOW",
+      "category": "incorrect-transcript",
+      "title": "Transcript GPA below the synthetic minimum",
+      "applicationId": "cmxu282y9001otswr5lnpdowy",
+      "applicationNumber": "APP-20261219-71ADF6",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu282yd001stswrs8s2o8tc",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-GPA-LOW-01.pdf",
+          "status": 201,
+          "documentId": "cmxu282ys0020tswr2radk208",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu282z70028tswrurwvijoz",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu282yd001stswrs8s2o8tc",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu282ys0020tswr2radk208",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu282z70028tswrurwvijoz",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu282zr002ktswrzch20ks2",
+        "overallStatus": "FAILED",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "FAILED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (2.4) is below the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "academic-requirements": "FAILED"
+      },
+      "expectedOverall": "FAILED",
+      "checkComparisons": [
+        {
+          "checkName": "academic-requirements",
+          "expected": "FAILED",
+          "actual": "FAILED",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": null,
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": "APPROVED",
+      "overridePersisted": true,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-NOGRADES",
+      "category": "missing-transcript-fields",
+      "title": "Transcript missing grades and GPA",
+      "applicationId": "cmxu28301002stswrpvphj1ht",
+      "applicationNumber": "APP-20261219-991D2D",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu28305002wtswruevlf0jm",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-NOGRADES-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2830f0034tswrmd6k2duq",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2830q003ctswrl0l9pqzo",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu28305002wtswruevlf0jm",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2830f0034tswrmd6k2duq",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2830q003ctswrl0l9pqzo",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu28317003otswrhpcji4zl",
+        "overallStatus": "NEEDS_REVIEW",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Retrieved sources specify a minimum GPA of 3, but no GPA was extracted from the transcript.",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "academic-requirements": "NEEDS_REVIEW"
+      },
+      "expectedOverall": "NEEDS_REVIEW",
+      "checkComparisons": [
+        {
+          "checkName": "academic-requirements",
+          "expected": "NEEDS_REVIEW",
+          "actual": "NEEDS_REVIEW",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu2831b003stswrw9sxtv3f",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-INCOMPLETE-TRANSCRIPT",
+      "category": "missing-transcript-fields",
+      "title": "Incomplete transcript with no courses or GPA",
+      "applicationId": "cmxu2831i0040tswrvgq6pviy",
+      "applicationNumber": "APP-20261219-B9714D",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu2831m0044tswraf8db0hz",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-INCOMPLETE-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2831u004ctswrfa3jbwsm",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu28321004ktswryzvbfhyh",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu2831m0044tswraf8db0hz",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2831u004ctswrfa3jbwsm",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu28321004ktswryzvbfhyh",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu2832i004wtswrdd95kn13",
+        "overallStatus": "NEEDS_REVIEW",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Inconsistent applicant identity details detected across documents: name mismatch (LANGUAGE_CERTIFICATE: \"Jordan Synthetic\nDate of Birth\"; TRANSCRIPT: \"Jordan Synthetic\nThis page is\"; DEGREE_CERTIFICATE: \"Jordan Synthetic\nDate of Birth\"). Manual reviewer verification is required.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Retrieved sources specify a minimum GPA of 3, but no GPA was extracted from the transcript.",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "academic-requirements": "NEEDS_REVIEW"
+      },
+      "expectedOverall": "NEEDS_REVIEW",
+      "checkComparisons": [
+        {
+          "checkName": "academic-requirements",
+          "expected": "NEEDS_REVIEW",
+          "actual": "NEEDS_REVIEW",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu2832m0050tswrjbjhqa4l",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-NONAME",
+      "category": "missing-transcript-fields",
+      "title": "Transcript missing student name",
+      "applicationId": "cmxu2832s0058tswr68dm5vq2",
+      "applicationNumber": "APP-20261219-98FC91",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu2832v005ctswrsl4lhqjx",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-NONAME-01.pdf",
+          "status": 201,
+          "documentId": "cmxu28333005ktswrgud2eqwr",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2833b005stswr4nyoso6y",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu2832v005ctswrsl4lhqjx",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu28333005ktswrgud2eqwr",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2833b005stswr4nyoso6y",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu2833r0064tswr4upmvufq",
+        "overallStatus": "PASSED",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "PASSED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (3.4) meets the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "applicant-identity-consistency": "NEEDS_REVIEW",
+        "academic-requirements": "PASSED"
+      },
+      "expectedOverall": "NEEDS_REVIEW",
+      "checkComparisons": [
+        {
+          "checkName": "applicant-identity-consistency",
+          "expected": "NEEDS_REVIEW",
+          "actual": "PASSED",
+          "match": false
+        },
+        {
+          "checkName": "academic-requirements",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        }
+      ],
+      "overallMatch": false,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu2833u0068tswrd0sy8j4u",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": [
+        "applicant-identity-consistency: expected NEEDS_REVIEW, actual PASSED",
+        "overall: expected NEEDS_REVIEW, actual PASSED"
+      ]
+    },
+    {
+      "id": "APP-INCONSISTENT-MARKS",
+      "category": "invalid-grades",
+      "title": "Transcript with inconsistent marks and grades",
+      "applicationId": "cmxu28340006gtswr7emgy8kt",
+      "applicationNumber": "APP-20261219-45E17F",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu28344006ktswr0zqxtnwu",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-INCONSISTENT-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2834b006stswrb57adwmm",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2834i0070tswr260ezn2z",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu28344006ktswr0zqxtnwu",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2834b006stswrb57adwmm",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2834i0070tswr260ezn2z",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu2834z007ctswr5pr1pb44",
+        "overallStatus": "PASSED",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "PASSED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (3.7) meets the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "academic-requirements": "PASSED"
+      },
+      "expectedOverall": "PASSED",
+      "checkComparisons": [
+        {
+          "checkName": "academic-requirements",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": null,
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": "APPROVED",
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-ID-MISMATCH",
+      "category": "incorrect-student-information",
+      "title": "Language certificate candidate does not match the degree and transcript identity",
+      "applicationId": "cmxu28357007ktswrb5mg08nf",
+      "applicationNumber": "APP-20261219-676ECF",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu2835c007otswrfmfzfcxw",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2835j007wtswrsm7l16jk",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IDMISMATCH-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2835r0084tswrf6hpfmnj",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu2835c007otswrfmfzfcxw",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2835j007wtswrsm7l16jk",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2835r0084tswrf6hpfmnj",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu28367008gtswrdhmn9wcn",
+        "overallStatus": "NEEDS_REVIEW",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Inconsistent applicant identity details detected across documents: name mismatch (LANGUAGE_CERTIFICATE: \"Morgan Fixture\nDate of Birth\"; TRANSCRIPT: \"Jordan Synthetic\nDate of Birth\"; DEGREE_CERTIFICATE: \"Jordan Synthetic\nDate of Birth\") and date-of-birth mismatch (LANGUAGE_CERTIFICATE: 1997-11-30; TRANSCRIPT: 1998-09-20; DEGREE_CERTIFICATE: 1998-09-20). Manual reviewer verification is required.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "PASSED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (3.55) meets the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "applicant-identity-consistency": "NEEDS_REVIEW",
+        "language-score-requirement": "PASSED"
+      },
+      "expectedOverall": "NEEDS_REVIEW",
+      "checkComparisons": [
+        {
+          "checkName": "applicant-identity-consistency",
+          "expected": "NEEDS_REVIEW",
+          "actual": "NEEDS_REVIEW",
+          "match": true
+        },
+        {
+          "checkName": "language-score-requirement",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu2836a008ktswrtmuodkdj",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-EXPIRED-LANG",
+      "category": "expired-language-certificate",
+      "title": "Language certificate older than the 24-month validity window",
+      "applicationId": "cmxu2836g008stswrtxhalhoz",
+      "applicationNumber": "APP-20261219-73D97A",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu2836k008wtswrb4zsghbq",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2836r0094tswru7jol7im",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-EXPIRED-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2836y009ctswr7hcdjgbp",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu2836k008wtswrb4zsghbq",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2836r0094tswru7jol7im",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2836y009ctswr7hcdjgbp",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu2837e009otswrguzjn4ge",
+        "overallStatus": "FAILED",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "FAILED",
+            "explanation": "Language certificate issued on 2023-01-15 (47.1 months old) exceeds the retrieved 24-month validity window. Flagged for reviewer follow-up.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "PASSED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (3.55) meets the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "language-score-requirement": "PASSED",
+        "language-certificate-validity": "FAILED"
+      },
+      "expectedOverall": "FAILED",
+      "checkComparisons": [
+        {
+          "checkName": "language-score-requirement",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        },
+        {
+          "checkName": "language-certificate-validity",
+          "expected": "FAILED",
+          "actual": "FAILED",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu2837i009stswrv4gdpr0a",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-LOW-SCORE",
+      "category": "invalid-language-score",
+      "title": "IELTS score below the synthetic minimum",
+      "applicationId": "cmxu2837n00a0tswrlf57667e",
+      "applicationNumber": "APP-20261219-F3C7B8",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu2837r00a4tswre04udglr",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2837z00actswrfanuh0cz",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-LOWSCORE-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2838800aktswr5cm0wht1",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu2837r00a4tswre04udglr",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2837z00actswrfanuh0cz",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2838800aktswr5cm0wht1",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu2838q00awtswr14aq991e",
+        "overallStatus": "FAILED",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "FAILED",
+            "explanation": "Extracted IELTS score (6) is below the retrieved minimum requirement (6.5). Flagged for reviewer evaluation.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "PASSED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (3.55) meets the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "language-score-requirement": "FAILED"
+      },
+      "expectedOverall": "FAILED",
+      "checkComparisons": [
+        {
+          "checkName": "language-score-requirement",
+          "expected": "FAILED",
+          "actual": "FAILED",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu2838t00b0tswrwz09jnyq",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-BAD-CERT-ID",
+      "category": "missing-certificate-identifier",
+      "title": "Language certificate with an invalid identifier",
+      "applicationId": "cmxu2839000b8tswrisy5wq17",
+      "applicationNumber": "APP-20261219-AF8241",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu2839400bctswrmqv106ss",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2839c00bktswrxao2hjfe",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-BADID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu2839l00bstswry1l87sng",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu2839400bctswrmqv106ss",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2839c00bktswrxao2hjfe",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu2839l00bstswry1l87sng",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu283a200c4tswr71nvvcfy",
+        "overallStatus": "PASSED",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "PASSED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (3.55) meets the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "language-score-requirement": "PASSED",
+        "language-certificate-validity": "PASSED"
+      },
+      "expectedOverall": "PASSED",
+      "checkComparisons": [
+        {
+          "checkName": "language-score-requirement",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        },
+        {
+          "checkName": "language-certificate-validity",
+          "expected": "PASSED",
+          "actual": "PASSED",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu283a500c8tswr3mons291",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-GPA-BAND",
+      "category": "manual-review",
+      "title": "GPA in the manual-review band",
+      "applicationId": "cmxu283ab00cgtswr896wpjq6",
+      "applicationNumber": "APP-20261219-BD9A45",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu283af00cktswrh48czbkv",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-GPA-BAND-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283am00cstswraj9f85k1",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283aw00d0tswr6bma2b2c",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu283af00cktswrh48czbkv",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu283am00cstswraj9f85k1",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu283aw00d0tswr6bma2b2c",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu283bc00dctswr0xq4qmnf",
+        "overallStatus": "NEEDS_REVIEW",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (2.85) falls in the manual-review band (2.7-3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "academic-requirements": "NEEDS_REVIEW"
+      },
+      "expectedOverall": "NEEDS_REVIEW",
+      "checkComparisons": [
+        {
+          "checkName": "academic-requirements",
+          "expected": "NEEDS_REVIEW",
+          "actual": "NEEDS_REVIEW",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": null,
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": "APPROVED",
+      "overridePersisted": true,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-NOSCORE",
+      "category": "manual-review",
+      "title": "Language certificate missing a test score",
+      "applicationId": "cmxu283bl00dktswriv5jkdc0",
+      "applicationNumber": "APP-20261219-CB8992",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu283bp00dotswr27d5f6ie",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283bv00dwtswrs7fgov5u",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-NOSCORE-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283c300e4tswrc9418l0y",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu283bp00dotswr27d5f6ie",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu283bv00dwtswrs7fgov5u",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu283c300e4tswrc9418l0y",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu283cj00egtswr0polpusm",
+        "overallStatus": "NEEDS_REVIEW",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "PASSED",
+            "explanation": "All required admission documents (degree certificate, academic transcript, and language certificate) are present with extracted text.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Language test name or score could not be extracted from the language certificate. Manual review is required.",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "PASSED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (3.55) meets the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "language-score-requirement": "NEEDS_REVIEW"
+      },
+      "expectedOverall": "NEEDS_REVIEW",
+      "checkComparisons": [
+        {
+          "checkName": "language-score-requirement",
+          "expected": "NEEDS_REVIEW",
+          "actual": "NEEDS_REVIEW",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu283cn00ektswrijq5t478",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-POOR-OCR",
+      "category": "manual-review",
+      "title": "Poor-quality scanned transcript requiring OCR review",
+      "applicationId": "cmxu283cs00estswrsw7stj6l",
+      "applicationNumber": "APP-20261219-8944AB",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu283cw00ewtswr6bsahp7n",
+          "error": null
+        },
+        {
+          "filename": "TRN-EDGE-POOR-01.png",
+          "status": 201,
+          "documentId": "cmxu283d400f4tswrakumh3fv",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283nd00fctswrhgtr2tvb",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu283cw00ewtswr6bsahp7n",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu283d400f4tswrakumh3fv",
+          "status": "LOW_CONFIDENCE",
+          "failureReason": "OCR confidence (0.27) is below the required threshold (0.65)"
+        },
+        {
+          "documentId": "cmxu283nd00fctswrhgtr2tvb",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu283o900fotswr0wydhds6",
+        "overallStatus": "NEEDS_REVIEW",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "NEEDS_REVIEW",
+            "explanation": "All required documents are present, but OCR extraction confidence was low for: TRANSCRIPT.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Retrieved sources specify a minimum GPA of 3, but no GPA was extracted from the transcript.",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "required-document-completeness": "NEEDS_REVIEW"
+      },
+      "expectedOverall": "NEEDS_REVIEW",
+      "checkComparisons": [
+        {
+          "checkName": "required-document-completeness",
+          "expected": "NEEDS_REVIEW",
+          "actual": "NEEDS_REVIEW",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu283oe00fstswr4p5l28ym",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-MISSING-LANGUAGE",
+      "category": "resubmission",
+      "title": "Application missing the required language certificate",
+      "applicationId": "cmxu283oo00g0tswra1b2fvyr",
+      "applicationNumber": "APP-20261219-304BB0",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu283ou00g4tswrmgbxbdg8",
+          "error": null
+        },
+        {
+          "filename": "TRN-EVAL-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283p500gctswr5r56arr0",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu283ou00g4tswrmgbxbdg8",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu283p500gctswr5r56arr0",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu283pn00gotswrfu8pk93g",
+        "overallStatus": "FAILED",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "FAILED",
+            "explanation": "Missing required admission document(s): LANGUAGE_CERTIFICATE. Reviewer follow-up is required.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "NEEDS_REVIEW",
+            "explanation": "No readable language certificate text is available to evaluate against admission language requirements.",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 0,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Retrieved rules require a language certificate issued within 24 months, but no issue or test date could be extracted.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 0,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "PASSED",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Extracted GPA (3.55) meets the retrieved minimum GPA (3).",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "required-document-completeness": "FAILED"
+      },
+      "expectedOverall": "FAILED",
+      "checkComparisons": [
+        {
+          "checkName": "required-document-completeness",
+          "expected": "FAILED",
+          "actual": "FAILED",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu283pr00gstswrjwbdxvms",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-MISSING-TRANSCRIPT",
+      "category": "resubmission",
+      "title": "Application missing the required academic transcript",
+      "applicationId": "cmxu283pw00h0tswresin9vcc",
+      "applicationNumber": "APP-20261219-C7FB04",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu283q000h4tswr4cv3oueg",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283q800hctswr8kazdulc",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu283q000h4tswr4cv3oueg",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu283q800hctswr8kazdulc",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu283qo00hotswr9kipa061",
+        "overallStatus": "FAILED",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "FAILED",
+            "explanation": "Missing required admission document(s): TRANSCRIPT. Reviewer follow-up is required.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Retrieved sources specify a minimum GPA of 3, but no GPA was extracted from the transcript.",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "required-document-completeness": "FAILED",
+        "academic-requirements": "NEEDS_REVIEW"
+      },
+      "expectedOverall": "FAILED",
+      "checkComparisons": [
+        {
+          "checkName": "required-document-completeness",
+          "expected": "FAILED",
+          "actual": "FAILED",
+          "match": true
+        },
+        {
+          "checkName": "academic-requirements",
+          "expected": "NEEDS_REVIEW",
+          "actual": "NEEDS_REVIEW",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu283qr00hstswrnscqxic9",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-CORRUPT-TRANSCRIPT",
+      "category": "resubmission",
+      "title": "Corrupt transcript upload",
+      "applicationId": "cmxu283qx00i0tswr5qrlhwnv",
+      "applicationNumber": "APP-20261219-CC89F6",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu283r000i4tswr6logb47b",
+          "error": null
+        },
+        {
+          "filename": "INV-CORRUPT-PDF-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283r800ictswrsu0amzs6",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283rh00iktswrcmbvy60l",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu283r000i4tswr6logb47b",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu283r800ictswrsu0amzs6",
+          "status": "FAILED",
+          "failureReason": "Unreadable or corrupted PDF file: Invalid PDF structure"
+        },
+        {
+          "documentId": "cmxu283rh00iktswrcmbvy60l",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu283ry00iwtswr38mentue",
+        "overallStatus": "NEEDS_REVIEW",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Required document(s) lack usable extracted text: TRANSCRIPT. Manual review is required.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Retrieved sources specify a minimum GPA of 3, but no GPA was extracted from the transcript.",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "required-document-completeness": "NEEDS_REVIEW"
+      },
+      "expectedOverall": "NEEDS_REVIEW",
+      "checkComparisons": [
+        {
+          "checkName": "required-document-completeness",
+          "expected": "NEEDS_REVIEW",
+          "actual": "NEEDS_REVIEW",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu283s100j0tswr179s3ofk",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    },
+    {
+      "id": "APP-SCANNED-TRANSCRIPT",
+      "category": "resubmission",
+      "title": "Scanned transcript PDF without embedded text",
+      "applicationId": "cmxu283s700j8tswrx59pnvt4",
+      "applicationNumber": "APP-20261219-0D8E86",
+      "uploadOutcomes": [
+        {
+          "filename": "synthetic-degree.pdf",
+          "status": 201,
+          "documentId": "cmxu283sa00jctswra3059ifo",
+          "error": null
+        },
+        {
+          "filename": "TRN-EDGE-SCANPDF-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283si00jktswr9fx85sjv",
+          "error": null
+        },
+        {
+          "filename": "LNG-EVAL-IELTS-VALID-01.pdf",
+          "status": 201,
+          "documentId": "cmxu283sq00jstswrmp1imavk",
+          "error": null
+        }
+      ],
+      "extractionOutcomes": [
+        {
+          "documentId": "cmxu283sa00jctswra3059ifo",
+          "status": "COMPLETED",
+          "failureReason": null
+        },
+        {
+          "documentId": "cmxu283si00jktswr9fx85sjv",
+          "status": "FAILED",
+          "failureReason": "OCR extraction failed: Scanned PDF OCR requires rasterizing PDF pages to images before passing to local tesseract CLI"
+        },
+        {
+          "documentId": "cmxu283sq00jstswrmp1imavk",
+          "status": "COMPLETED",
+          "failureReason": null
+        }
+      ],
+      "submittedStatus": "SUBMITTED",
+      "statusAfterVerification": "UNDER_REVIEW",
+      "httpVerification": {
+        "status": 503,
+        "error": "Embedding provider is set to \"stub\". Configure EMBEDDING_PROVIDER=openai-compatible and EMBEDDING_API_KEY to generate live embeddings."
+      },
+      "report": {
+        "reportId": "cmxu283t600k4tswr59lyxs6w",
+        "overallStatus": "NEEDS_REVIEW",
+        "authenticityClaimed": false,
+        "autoDecisionApplied": false,
+        "checks": [
+          {
+            "checkName": "required-document-completeness",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Required document(s) lack usable extracted text: TRANSCRIPT. Manual review is required.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "applicant-identity-consistency",
+            "status": "PASSED",
+            "explanation": "Extracted applicant name and date of birth are consistent across the available admission documents.",
+            "citationCount": 0,
+            "sourceDocumentReferenceCount": 3,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-score-requirement",
+            "status": "PASSED",
+            "explanation": "Extracted IELTS score (7.5) meets the retrieved minimum requirement (6.5).",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "language-certificate-validity",
+            "status": "PASSED",
+            "explanation": "Language certificate issued on 2026-04-01 (8.6 months old) is within the retrieved 24-month validity window.",
+            "citationCount": 1,
+            "sourceDocumentReferenceCount": 1,
+            "evidenceComplete": true
+          },
+          {
+            "checkName": "academic-requirements",
+            "status": "NEEDS_REVIEW",
+            "explanation": "Extracted degree (\"Bachelor of Science in Software Engineering\") matches required bachelor level. Retrieved sources specify a minimum GPA of 3, but no GPA was extracted from the transcript.",
+            "citationCount": 2,
+            "sourceDocumentReferenceCount": 2,
+            "evidenceComplete": true
+          }
+        ]
+      },
+      "expectedChecks": {
+        "required-document-completeness": "NEEDS_REVIEW"
+      },
+      "expectedOverall": "NEEDS_REVIEW",
+      "checkComparisons": [
+        {
+          "checkName": "required-document-completeness",
+          "expected": "NEEDS_REVIEW",
+          "actual": "NEEDS_REVIEW",
+          "match": true
+        }
+      ],
+      "overallMatch": true,
+      "autoRequestsBeforeReviewer": 0,
+      "documentRequestId": "cmxu283ta00k8tswrerfk4f5x",
+      "correctionId": null,
+      "correctionPersisted": null,
+      "decision": null,
+      "overridePersisted": null,
+      "silentApproval": false,
+      "failures": []
+    }
+  ]
+}
