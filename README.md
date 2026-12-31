@@ -3,7 +3,7 @@
 **Academic Document Verification Platform**  
 MIT 5.2 – Senior IT Project | Winter Semester 2026/27  
 Repository: https://github.com/MuppalaPratheesh/docverify-ai  
-Demo Video: **[TODO: Insert demo video URL here]** *(placeholder — will replace with the real link later)*
+Demo Video: https://drive.google.com/file/d/1kgLdqTYTgEm8n_5w-P2AJmQYtSldR0sp/view?usp=drive_link
 
 DocVerify AI is a TypeScript web app for collecting, reviewing, and verifying academic application documents like transcripts, degree certificates, and language certificates.
 
